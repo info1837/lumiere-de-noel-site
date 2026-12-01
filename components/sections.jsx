@@ -289,13 +289,9 @@ export function Reservation({ source, redirectSrc, serviceInitial = null, titre 
 
 // ── 8 · Les villes, en une rangée ────────────────────────────────────────
 // Remplace la liste « Zones desservies » qui prenait un écran entier sur
-// téléphone. Mêmes liens (maillage ville × service), une ligne qui défile
-// de côté sur téléphone.
-// `court` : la pastille ne porte que le nom de la ville, le service est dans
-// le titre. Sur les 18 pages ville × service, « Lumières de Noël
-// résidentielles à … » répété cinq fois faisait à lui seul une bonne part
-// du texte commun d'une page à l'autre.
-export function PucesVilles({ service = null, exclure = null, titre = "Aussi dans votre secteur", court = false, fond = MARINE }) {
+// téléphone. Une ligne qui défile de côté sur téléphone ; chaque pastille
+// mène à la page de la ville.
+export function PucesVilles({ exclure = null, titre = "Aussi dans votre secteur", fond = MARINE }) {
   const villes = cities.filter((c) => c.slug !== exclure);
   return (
     <section className="section-puces" style={{ background: fond }}>
@@ -304,9 +300,9 @@ export function PucesVilles({ service = null, exclure = null, titre = "Aussi dan
         <ul className="puces-villes">
           {villes.map((c) => (
             <li key={c.slug}>
-              <Link href={service ? `/secteur/${c.slug}/${service.slug}` : `/secteur/${c.slug}`}>
-                {service && !court ? `${service.seoTitle || service.title} ${inCity(c.name)}` : c.name}
-              </Link>
+              {/* Toujours la page de la ville : les pages ville × service n'existent
+                  plus (301 depuis le 2026-12-01). */}
+              <Link href={`/secteur/${c.slug}`}>{c.name}</Link>
             </li>
           ))}
         </ul>
@@ -369,7 +365,7 @@ export function CartesServices({ ville, fond = MARINE_PROFOND }) {
             const ph = carteServiceVille(cle, ville.slug);
             return (
               <li key={s.slug}>
-                <Link href={`/secteur/${ville.slug}/${s.slug}`} className="carte-service">
+                <Link href={`/services/${s.slug}`} className="carte-service">
                   <span className="carte-service__photo">
                     <PhotoCadree photo={ph} portraitSi="(max-width: 900px)"
                       sizes="(max-width: 900px) 34vw, 380px" />

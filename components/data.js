@@ -529,7 +529,7 @@ const villesBrutes = [
       { q: "Venez-vous à Bellefeuille et Saint-Antoine?", a: "Oui, dans tous les secteurs de Saint-Jérôme : le centre-ville, Bellefeuille, Lafontaine et Saint-Antoine." },
       { q: "Combien coûte une maison à Saint-Jérôme?", a: "À partir de 1 000 $, pose, entretien et retrait inclus. Sur un grand terrain, ce sont surtout les arbres à enrubanner qui font varier le prix. Le montant exact est confirmé après un court appel." },
       { q: "La neige arrive tôt ici. Est-ce trop tard en novembre?", a: "Pas forcément : on planifie Saint-Jérôme avant les secteurs plus au sud, justement à cause de la neige. Mais les dates partent vite, et octobre reste le plus sûr." },
-      { q: "Pouvez-vous enrubanner de grands arbres?", a: "Oui. Arbres et arbustes font partie du service, travaillés par une équipe formée pour le travail en hauteur." },
+      { q: "Pouvez-vous enrubanner de grands arbres?", a: "Oui. Les arbres font partie du service, comme la toiture. On monte à l'échelle, ou à la nacelle pour les plus hauts, et on vous dit d'avance jusqu'où on peut aller." },
     ],
   },
   {
@@ -946,18 +946,6 @@ export const cities = villesBrutes.map((v) => {
 // La clé courte d'un service, pour `villesBrutes[].parService`.
 export const cleService = (slug) =>
   slug.includes("commercial") ? "commercial" : slug.includes("permanent") ? "permanent" : "residentiel";
-
-// La FAQ d'une page ville × service : deux questions de LA ville, une du
-// service. Pour le commercial, la question de ville qui parle de commerce
-// passe devant quand il y en a une.
-export function faqVilleService(ville, service) {
-  const [couverture, prix, ...autres] = ville.faq;
-  const cle = cleService(service.slug);
-  const locale = cle === "commercial"
-    ? (autres.find((f) => /commerce|boulevard/i.test(f.q)) || autres[0])
-    : autres[0];
-  return [couverture, ...(cle === "residentiel" ? [prix] : []), locale, service.faqService].filter(Boolean);
-}
 
 // Helper : retrouve un service ou une ville par slug (utilisé dans les routes)
 export const findService = (slug) => services.find((s) => s.slug === slug);

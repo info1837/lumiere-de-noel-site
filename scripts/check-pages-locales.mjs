@@ -107,7 +107,7 @@ t(`un serveur répond sur ${BASE}`, serveur);
 if (serveur) {
   for (const [gabarit, suffixe, seuil] of [
     ["/secteur/{ville}", "", SEUIL_VILLE],
-    ...services.map((s) => [`/secteur/{ville}/${s.slug}`, `/${s.slug}`, SEUIL_SERVICE]),
+    // Plus de pages /secteur/{ville}/{service} depuis le 2026-12-01 (301).
   ]) {
     const S = {};
     for (const c of cities) S[c.slug] = cinq(await mots(`/secteur/${c.slug}${suffixe}`));

@@ -1,3 +1,5 @@
+import { REDIRECTIONS_VILLE_SERVICE } from "./lib/redirections-secteur.mjs";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -30,6 +32,13 @@ const nextConfig = {
   // Redirige les anciens slugs Squarespace s'ils sont encore indexés.
   async redirects() {
     return [
+      // 2026-12-01 — les 57 pages /secteur/{ville}/{service} sont fusionnées
+      // (audit « scaled content » : 8 à 43 mots propres par page, 74 à 87 %
+      // identiques à une page sœur). Chaque URL va vers la page forte la plus
+      // proche : le résidentiel vers la page de LA ville, le commercial et le
+      // permanent vers leur page de service (Montréal commercial → Vieux-Montréal).
+      // Source unique : REDIRECTIONS_VILLE_SERVICE (lib/redirections-secteur.mjs).
+      ...REDIRECTIONS_VILLE_SERVICE,
       { source: "/home", destination: "/", permanent: true },
       // Liens courts du parrainage et de l'avis Google (CRM, palencia-crm
       // lib/parrainage-lumiere.js). La page et le suivi du clic vivent sur

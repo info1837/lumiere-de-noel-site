@@ -111,7 +111,7 @@ for (const c of chemins) {
 }
 console.log(`\n--- 1. 🚨 Le formulaire court, sur les ${avecForm.length} pages qui le portent ---`);
 t("le formulaire est sur l'accueil, /soumission, les services et les villes",
-  ["/", "/soumission", "/services/lumieres-de-noel-residentiel", "/secteur/blainville", "/secteur/laval/lumieres-de-noel-commercial"].every((c) => avecForm.includes(c)),
+  ["/", "/soumission", "/services/lumieres-de-noel-residentiel", "/secteur/blainville", "/secteur/laval"].every((c) => avecForm.includes(c)),
   `${avecForm.length} pages`);
 
 let premier = true;

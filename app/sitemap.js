@@ -36,18 +36,8 @@ export default function sitemap() {
     priority: 0.85,
   }));
 
-  // Matrice service × ville (long-tail SEO)
-  const cityServiceRoutes = [];
-  for (const c of cities) {
-    for (const s of services) {
-      cityServiceRoutes.push({
-        url: `${BASE}/secteur/${c.slug}/${s.slug}`,
-        lastModified: now,
-        changeFrequency: "monthly",
-        priority: 0.7,
-      });
-    }
-  }
+  // Plus de matrice service × ville (2026-12-01) : les 57 pages sont
+  // redirigées en 301 (next.config.mjs, lib/redirections-secteur.mjs).
 
   const blogRoutes = blogPosts.map((p) => ({
     url: `${BASE}/blog/${p.slug}`,
@@ -60,7 +50,6 @@ export default function sitemap() {
     ...staticRoutes,
     ...serviceRoutes,
     ...cityRoutes,
-    ...cityServiceRoutes,
     ...blogRoutes,
   ];
 }

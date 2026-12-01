@@ -112,7 +112,7 @@ export default function ServicePage({ params }) {
 
       <FaqCourte items={s.faq} titre={`Vos questions — ${s.seoTitle || s.title}`} />
 
-      <PucesVilles service={s} titre="Dans votre ville" fond={MARINE_PROFOND} />
+      <PucesVilles titre="Dans votre ville" fond={MARINE_PROFOND} />
 
       <Reservation source={`Page service — ${s.title}`} redirectSrc="service" serviceInitial={serviceInitial} />
     </>
