@@ -36,7 +36,7 @@ export const acier = "#A2B4CC";
 export const navy = marine;          // arrière-plans sombres
 export const ivory = creme;          // titres et texte sur fond sombre
 export const gold = ambre;           // accent — TEXTE et lueurs seulement
-export const charcoal = "#1C1C1C";   // texte sur fond clair
+export const charcoal = "#0A1524";   // texte sur fond clair = --encre (jetons, 2026-12-02)
 export const offWhite = "#FAFAFA";   // arrière-plans clairs (pages internes)
 export const heroScrim = "rgba(5,10,20,0.82)"; // voile sur image hero
 
@@ -52,9 +52,9 @@ export const navyDeep = "#060E18";
 // SOUS le minimum AA — Lighthouse l'a signalé sur l'accueil. La nouvelle
 // valeur passe sur les deux fonds : 5,09:1 sur crème, 5,85:1 sur #FAFAFA.
 // Ne pas l'éclaircir sans revérifier les DEUX.
-export const goldText = "#7A5E17";
+export const goldText = "#0A1524"; // sur fond clair : l'encre (4 couleurs de texte, 2026-12-02)
 export const line = "rgba(240,234,222,0.20)"; // séparateurs sur fond sombre
-export const textMuted = "#5A5A5A";
+export const textMuted = "#0A1524";
 
 // --- Coordonnées de l'entreprise ---------------------------------------------
 // Domaine de Solution Lumière de Noël Inc. — SOURCE UNIQUE pour les adresses
@@ -84,11 +84,14 @@ export const company = {
   // leur, et ils ne doivent jamais se croiser.
   phoneDisplay: "450 400-6635",
   phoneHref: "tel:+14504006635",
-  // Numéro unique 450 400-NOEL depuis le 2026-11-24 (remplace l'ancien 438).
+  // LE numéro public, depuis le 2026-11-24 : celui de la fiche Google
+  // Business et la ligne de Sophie (confirmé par Yahir le 2026-12-02).
+  // L'ancien numéro en 438 ne doit JAMAIS revenir : check:telephone le refuse
+  // dans le code, les publications Google et les pages construites.
   // Le même numéro, en lettres, pour les boutons et liens (2026-11-11) :
   // N-O-E-L = 6-6-3-5. Le lien compose toujours les chiffres ; JSON-LD,
   // meta et phrases sans lien gardent phoneDisplay. Voir LienTelephone.
-  phoneVanity: "450 400-NOEL",
+  phoneVanity: "(450) 400-NOEL",
   phoneAria: "Appeler le 450 400-6635",
   // ── DOMAINE — UNE SEULE VALEUR ────────────────────────────────────
   // Tout ce qui suit en dérive : courriel, mailto, affichage, baseUrl,
@@ -266,6 +269,14 @@ export const processSteps = [
   { num: "04", title: "Installation", court: "Installation", when: "Octobre–novembre", desc: "Notre équipe installe tout en sécurité avant la date convenue — matériel professionnel fourni." },
   { num: "05", title: "Entretien pendant la saison", court: "Entretien", when: "Décembre", desc: "Une lumière qui brûle ? Un appel et on repasse sans frais. Service après-vente inclus." },
   { num: "06", title: "Retrait et entreposage", court: "Retrait", when: "Janvier", desc: "Lumières saisonnières : on désinstalle après les Fêtes et on garde le matériel chez nous jusqu'à la prochaine saison. Rien à ranger." },
+];
+
+// Le parcours en TROIS temps (accueil et pages, 2026-12-02) : les mêmes six
+// étapes, regroupées — rien de nouveau, les mots viennent de processSteps.
+export const processEnTrois = [
+  { num: "1", court: `${processSteps[0].court} · ${processSteps[1].court}`, when: processSteps[0].when },
+  { num: "2", court: processSteps[2].court, when: processSteps[2].when },
+  { num: "3", court: `${processSteps[3].court} · ${processSteps[4].court} · ${processSteps[5].court}`, when: `${processSteps[3].when} → ${processSteps[5].when}` },
 ];
 
 // (Pas de section témoignages : aucune avis client réel pour l'instant —

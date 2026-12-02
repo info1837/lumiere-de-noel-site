@@ -72,6 +72,21 @@ export default function QuoteForm({ compact = false, source = "Formulaire de sou
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [erreurConsent, setErreurConsent] = useState(false);
   const [erreurChamps, setErreurChamps] = useState(false);
+  // DEUX ÉTAPES AU TÉLÉPHONE (2026-12-02). Mêmes champs, même envoi :
+  //   1 · vos coordonnées — Nom, Téléphone, Adresse (les trois obligatoires)
+  //   2 · votre projet    — Courriel, Service, Détails, consentement, envoi
+  // Au bureau, les deux étapes s'affichent ensemble (globals.css cache
+  // l'indicateur et « Continuer » à partir de 768 px). Les données vivent
+  // dans l'état : une étape cachée n'empêche rien de partir.
+  const [etape, setEtape] = useState(1);
+  const etape1Valide = !!data.nom && !!data.telephone && adresseValide(data.adresse);
+  const continuer = () => {
+    if (!etape1Valide) { setErreurChamps(true); return; }
+    setErreurChamps(false);
+    setEtape(2);
+    // Le focus suit : le clavier reste ouvert sur le champ suivant.
+    requestAnimationFrame(() => document.getElementById("qf-mail")?.focus({ preventScroll: true }));
+  };
 
   const set = (k) => (e) => setData((p) => ({ ...p, [k]: e.target.value }));
 
@@ -84,6 +99,7 @@ export default function QuoteForm({ compact = false, source = "Formulaire de sou
     // ne permet ni de mesurer la toiture, ni à Sophie de confirmer.
     if (!data.nom || !data.telephone || !adresseValide(data.adresse)) {
       setErreurChamps(true);
+      setEtape(1);
       return;
     }
     setErreurChamps(false);
@@ -130,17 +146,23 @@ export default function QuoteForm({ compact = false, source = "Formulaire de sou
 
   const sombre = variante === "sombre";
   return (
-    <form onSubmit={submit} noValidate data-barre-masque
+    <form onSubmit={submit} noValidate data-barre-masque data-etape={etape}
       className={`formulaire${sombre ? " formulaire--sombre" : ""}`}
-      style={{ padding: compact ? 24 : "clamp(24px, 4vw, 40px)" }}>
+      style={{ padding: compact ? 24 : undefined }}>
+      {/* L'indicateur d'avancement : téléphone seulement. */}
+      <p className="formulaire__progression" aria-live="polite">
+        <span className="formulaire__progression-barre" aria-hidden="true"><span style={{ transform: `scaleX(${etape === 1 ? 0.5 : 1})` }} /></span>
+        Étape {etape} sur 2 · {etape === 1 ? "Vos coordonnées" : "Votre projet"}
+      </p>
+      <div className="formulaire__etape formulaire__etape--1">
       <div className="grid-2" style={{ gap: 16, alignItems: "start" }}>
         <div>
           <label htmlFor="qf-nom">Nom *</label>
-          <input id="qf-nom" type="text" autoComplete="name" value={data.nom} onChange={set("nom")} placeholder="Votre nom" required aria-required="true" />
+          <input id="qf-nom" name="name" type="text" autoComplete="name" autoCapitalize="words" enterKeyHint="next" value={data.nom} onChange={set("nom")} placeholder="Votre nom" required aria-required="true" />
         </div>
         <div>
           <label htmlFor="qf-tel">Téléphone *</label>
-          <input id="qf-tel" type="tel" autoComplete="tel" value={data.telephone} onChange={set("telephone")} placeholder="(514) 000-0000" required aria-required="true" />
+          <input id="qf-tel" name="tel" type="tel" inputMode="tel" autoComplete="tel" enterKeyHint="next" value={data.telephone} onChange={set("telephone")} placeholder="(514) 000-0000" required aria-required="true" />
         </div>
       </div>
 
@@ -158,10 +180,24 @@ export default function QuoteForm({ compact = false, source = "Formulaire de sou
           invalide={erreurChamps && !adresseValide(data.adresse)}
         />
       </div>
+      {erreurChamps && (
+        <p role="alert" className="formulaire__erreur">
+          Il nous faut votre nom, votre téléphone et l&apos;adresse de la propriété (numéro et rue).
+        </p>
+      )}
+      <div className="formulaire__continuer">
+        <CTAButton type="button" onClick={continuer} style={{ width: "100%" }}>Continuer</CTAButton>
+      </div>
+      </div>
+
+      <div className="formulaire__etape formulaire__etape--2">
+      <p className="formulaire__retour">
+        <button type="button" className="lien-texte" onClick={() => setEtape(1)}>← Vos coordonnées</button>
+      </p>
 
       <div style={{ marginTop: 16 }}>
         <label htmlFor="qf-mail">Courriel <span className="facultatif">(facultatif)</span></label>
-        <input id="qf-mail" type="email" autoComplete="email" value={data.courriel} onChange={set("courriel")} placeholder="vous@exemple.com" />
+        <input id="qf-mail" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="off" spellCheck={false} value={data.courriel} onChange={set("courriel")} placeholder="vous@exemple.com" />
       </div>
 
       <div style={{ marginTop: 16 }}>
@@ -199,11 +235,6 @@ export default function QuoteForm({ compact = false, source = "Formulaire de sou
         <CaseConsentement id="qf-consent" checked={data.consent}
           onChange={(v) => setData((p) => ({ ...p, consent: v }))}
           erreur={erreurConsent ? "Votre consentement est requis pour vous répondre." : ""} />
-        {erreurChamps && (
-          <p role="alert" className="formulaire__erreur">
-            Il nous faut votre nom, votre téléphone et l&apos;adresse de la propriété (numéro et rue).
-          </p>
-        )}
         <div style={{ marginTop: 16 }}>
           <CTAButton type="submit" variant={sombre ? "creme" : "primary"} style={{ width: "100%" }}>
             {status === "sending" ? "Envoi en cours…" : "Réserver ma date"}
@@ -226,6 +257,7 @@ export default function QuoteForm({ compact = false, source = "Formulaire de sou
         <p className="formulaire__petit">
           * Champs obligatoires. La consultation est gratuite et sans obligation.
         </p>
+      </div>
       </div>
     </form>
   );

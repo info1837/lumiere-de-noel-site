@@ -1,6 +1,8 @@
 import Link from "next/link";
 import QuoteForm from "@/components/QuoteForm";
 import Testimonials from "@/components/Testimonials";
+import { ListeAvis } from "@/components/AvisGoogle";
+import { AVIS_GOOGLE, avisPar, AVIS_SOUMISSION } from "@/data/avis-google";
 import { SectionTag } from "@/components/ui";
 import { company, navy, ivory, serviceOptions, processSteps } from "@/components/data";
 import { PHOTOS } from "@/components/photos";
@@ -67,7 +69,7 @@ export default function Soumission({ searchParams }) {
   // formulaire — puis ce qui rassure, pour qui hésite encore.
   return (
     <>
-      <section style={{ background: navy, paddingTop: "calc(var(--entete-total) + 40px)" }}>
+      <section className="page-entete" style={{ background: navy }}>
         <div className="container bloc-formulaire">
           <div style={{ marginBottom: 14 }}>
             <Link href="/renouvellement" className="lien-pastille">
@@ -78,9 +80,17 @@ export default function Soumission({ searchParams }) {
           <h1 style={{ color: ivory, marginBottom: 14 }}>
             Réservez votre date
           </h1>
-          <p style={{ color: "rgba(243,233,210,0.86)", fontSize: 18, marginBottom: 26 }}>
+          <p style={{ color: "var(--texte-2)", fontSize: "var(--t-3)", marginBottom: 26 }}>
             Nous confirmons votre place et votre prix après un court appel.
           </p>
+          {/* Deux avis courts, au-dessus du formulaire (data/avis-google.js). */}
+          <div className="soumission-avis">
+            <p className="avis-note avis-note--gauche">
+              <span className="avis-etoiles" aria-hidden="true">★★★★★</span>{" "}
+              {AVIS_GOOGLE.note} sur Google · {AVIS_GOOGLE.total} avis
+            </p>
+            <ListeAvis avis={avisPar(AVIS_SOUMISSION)} />
+          </div>
           <QuoteForm source={sourceFinale} serviceInitial={serviceInitial} prerempli={prerempli} variante="sombre" />
         </div>
       </section>

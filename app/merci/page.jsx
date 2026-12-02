@@ -66,22 +66,22 @@ export default function MerciPage() {
       <section className="snowy" style={{ background: navy, paddingTop: 140, paddingBottom: 100 }}>
         <div className="container" style={{ textAlign: "center", maxWidth: 780 }}>
           <div style={{
-            width: 76, height: 76, borderRadius: "50%",
+            width: 76, height: 76, borderRadius: "var(--r-pilule)",
             background: gold, color: charcoal,
             display: "inline-flex", alignItems: "center", justifyContent: "center",
-            fontSize: 40, fontWeight: 700, marginBottom: 22,
+            fontSize: "var(--t-6)", fontWeight: 700, marginBottom: 22,
             boxShadow: "0 10px 30px rgba(233,220,192,0.3)",
           }}>✓</div>
           <div style={{
-            fontSize: 13, fontWeight: 700, letterSpacing: "0.2em",
-            textTransform: "uppercase", color: "#E9DCC0", marginBottom: 16,
+            fontSize: "var(--t-1)", fontWeight: 700, letterSpacing: "0.2em",
+            textTransform: "uppercase", color: "var(--texte)", marginBottom: 16,
           }}>
             Demande reçue
           </div>
           <h1 style={{ color: ivory, marginBottom: 20 }}>
             Merci — on vous écrit<br />par texto
           </h1>
-          <p style={{ color: "rgba(243,233,210,0.88)", fontSize: 19, margin: "0 auto 34px", maxWidth: 620 }}>
+          <p style={{ color: "var(--texte)", fontSize: "var(--t-4)", margin: "0 auto 34px", maxWidth: 620 }}>
             Votre demande est bien arrivée. Un membre de l'équipe Solution Lumière de Noël inc.
             On vous écrit par texto en moins d&apos;une minute (de 8 h à 20 h 30 ; le soir,
             dès le lendemain matin) pour confirmer votre adresse et fixer un court appel avec Yahir.
@@ -89,9 +89,9 @@ export default function MerciPage() {
           <div style={{ display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "center" }}>
             <a href={company.phoneHref} aria-label={`Ou appelez-nous au ${company.phoneDisplay}`} style={{
               display: "inline-flex", alignItems: "center", gap: 10,
-              padding: "14px 26px", borderRadius: 300,
+              padding: "14px 26px", borderRadius: "var(--r-pilule)",
               background: gold, color: charcoal, textDecoration: "none",
-              fontWeight: 700, fontSize: 16, letterSpacing: "0.03em",
+              fontWeight: 700, fontSize: "var(--t-3)", letterSpacing: "0.03em",
             }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.24 1.02z" />
@@ -105,7 +105,7 @@ export default function MerciPage() {
       <section style={{ background: "#060E18" }}>
         <div className="container" style={{ maxWidth: 900 }}>
           <div style={{
-            fontSize: 13, fontWeight: 700, letterSpacing: "0.2em",
+            fontSize: "var(--t-1)", fontWeight: 700, letterSpacing: "0.2em",
             textTransform: "uppercase", color: gold, marginBottom: 10, textAlign: "center",
           }}>
             Ce qui se passe ensuite
@@ -120,19 +120,19 @@ export default function MerciPage() {
             {steps.map((s) => (
               <li key={s.n} style={{
                 display: "grid", gridTemplateColumns: "auto 1fr", gap: 20,
-                background: "#0F1E33", borderRadius: 14, padding: "22px 24px",
+                background: "#0F1E33", borderRadius: "var(--r-carte)", padding: "22px 24px",
                 border: "1px solid rgba(240,234,222,0.12)",
               }}>
                 <div style={{
-                  width: 48, height: 48, borderRadius: "50%",
+                  width: 48, height: 48, borderRadius: "var(--r-pilule)",
                   background: gold, color: charcoal,
                   display: "inline-flex", alignItems: "center", justifyContent: "center",
-                  fontWeight: 700, fontFamily: "'Bebas Neue', 'Bebas Repli', sans-serif", fontSize: 22,
+                  fontWeight: 700, fontFamily: "'Bebas Neue', 'Bebas Repli', sans-serif", fontSize: "var(--t-4)",
                   letterSpacing: "0.04em",
                 }}>{s.n}</div>
                 <div>
-                  <h3 style={{ color: ivory, fontSize: 22, marginBottom: 6 }}>{s.title}</h3>
-                  <p style={{ color: "rgba(240,234,222,0.78)", margin: 0 }}>{s.body}</p>
+                  <h3 style={{ color: ivory, fontSize: "var(--t-4)", marginBottom: 6 }}>{s.title}</h3>
+                  <p style={{ color: "var(--texte-2)", margin: 0 }}>{s.body}</p>
                 </div>
               </li>
             ))}
@@ -140,7 +140,7 @@ export default function MerciPage() {
 
           <div style={{ textAlign: "center", marginTop: 40 }}>
             <Link href="/" style={{
-              color: ivory, textDecoration: "underline", fontWeight: 600, fontSize: 15,
+              color: ivory, textDecoration: "underline", fontWeight: 600, fontSize: "var(--t-2)",
             }}>
               Retour à l'accueil
             </Link>

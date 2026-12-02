@@ -25,7 +25,7 @@ export default function NotFound() {
         Oups !
       </div>
       <h1 style={{ color: ivory, marginTop: 14 }}>Cette page n'existe pas</h1>
-      <p style={{ color: "rgba(243,233,210,0.8)", fontSize: 18, margin: "16px auto 30px", maxWidth: 460 }}>
+      <p style={{ color: "var(--texte-2)", fontSize: "var(--t-3)", margin: "16px auto 30px", maxWidth: 460 }}>
         Mais on peut quand même illuminer votre propriété. 🎄
       </p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "center" }}>

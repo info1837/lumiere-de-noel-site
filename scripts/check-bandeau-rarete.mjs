@@ -47,7 +47,7 @@ console.log('\n--- 1. 🚨 Sans réponse du CRM, AUCUN bandeau ---');
   t('🚨 null → rien à dire', messageRarete(null) === null);
   t('undefined → rien à dire', messageRarete(undefined) === null);
   const composant = lire('components/BandeauRarete.jsx');
-  t('🚨 le composant rend null quand il n\'a pas de message', /if \(!msg\) return null;/.test(composant));
+  t('🚨 le composant rend null quand il n\'a pas de message', /if \(!msg( \|\| ferme)?\) return null;/.test(composant));
   t('🚨 aucun nombre écrit en dur dans le composant',
     !/\d+ dates? restantes?/.test(sansCommentaires(composant)), 'pas de chiffre littéral');
   t('🚨 aucun texte de repli du genre « quelques dates »',
@@ -183,10 +183,10 @@ console.log('\n--- 8. 🚨 Lisible : ambre plein, marine, 15 px ---');
   t('🚨 la barre est marine, pas ambre — le même marine que le fond de l\'entête',
     /\.bandeau-rarete \{[\s\S]{0,400}background: #0A1524;/.test(css)
     && /\.entete-fond \{[\s\S]{0,200}background: #0A1524;/.test(css));
-  t('🚨 le texte est crème', /\.bandeau-rarete \{[\s\S]{0,460}color: #F0EADE;/.test(css));
+  t('🚨 le texte est crème', /\.bandeau-rarete \{[\s\S]{0,460}color: (#F0EADE|var\(--texte\));/.test(css));
   t('🚨 l\'ambre ne reste QUE sur la pastille',
     /\.bandeau-rarete__pastille \{[\s\S]{0,200}background: #F0BA54;/.test(css));
-  t('🚨 14 px — une ligne discrète', /\.bandeau-rarete \{[\s\S]{0,520}font-size: 14px;/.test(css));
+  t('🚨 une ligne discrète : 15 px au bureau, 13 au téléphone (jetons --t-2 / --t-1)', /\.bandeau-rarete \{[\s\S]{0,520}font-size: var\(--t-2\);/.test(css) && /\.bandeau-rarete \{ height: var\(--bandeau-h\); min-height: 0; font-size: var\(--t-1\);/.test(css));
   // Contraste mesuré du nouveau couple.
   const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
   const lum = (h) => { const n = parseInt(h, 16); return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255); };

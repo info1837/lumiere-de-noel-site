@@ -21,20 +21,20 @@ export default function CalculatricePage() {
         <div>
           <SectionTag dark>Estimer mon projet</SectionTag>
           <h1 style={{ color: ivory, marginBottom: 18 }}>Estimez votre projet</h1>
-          <p style={{ color: "rgba(243,233,210,0.85)", fontSize: 19, marginBottom: 22, maxWidth: 560 }}>
+          <p style={{ color: "var(--texte-2)", fontSize: "var(--t-4)", marginBottom: 22, maxWidth: 560 }}>
             Tracez votre ligne de toit sur l'image satellite. On vous donne la fourchette de
             départ — installation, entretien pendant la saison, retrait en janvier et
             entreposage compris.
           </p>
-          <p style={{ color: "rgba(243,233,210,0.7)", fontSize: 15, marginBottom: 26, maxWidth: 560 }}>
+          <p style={{ color: "var(--texte-2)", fontSize: "var(--t-2)", marginBottom: 26, maxWidth: 560 }}>
             Yahir confirme votre prix exact après un court appel. Colonnes, arbres et
             arbustes s'évaluent sur place.
           </p>
-          <div style={{ display: "grid", gap: 10, color: "rgba(243,233,210,0.85)", fontSize: 16 }}>
-            <a href={company.phoneHref} aria-label={company.phoneAria} style={{ color: "#E9DCC0", textDecoration: "none", fontWeight: 700 }}>
+          <div style={{ display: "grid", gap: 10, color: "var(--texte-2)", fontSize: "var(--t-3)" }}>
+            <a href={company.phoneHref} aria-label={company.phoneAria} style={{ color: "var(--texte)", textDecoration: "none", fontWeight: 700 }}>
               {company.phoneVanity}
             </a>
-            <div style={{ color: "rgba(243,233,210,0.6)" }}>{company.region}</div>
+            <div style={{ color: "var(--texte-2)" }}>{company.region}</div>
           </div>
         </div>
         <div style={{ paddingBottom: 24 }}>

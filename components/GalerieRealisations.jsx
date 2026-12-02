@@ -109,13 +109,30 @@ function CarteChantier({ chantier, rang, forme = "large", onOuvrir }) {
   );
 }
 
-export default function GalerieRealisations({ chantiers, categories }) {
+// LES FILTRES (2026-12-02) : Tout, Résidentiel, Commercial, Ville de
+// Montréal, Éclairage permanent. « Ville de Montréal » = le groupe du lot 3 ;
+// les chantiers « Arbres » restent sous « Tout ». Une étiquette = une règle.
+export const FILTRES_REALISATIONS = [
+  { nom: "Tout", garde: () => true },
+  { nom: "Résidentiel", garde: (c) => c.categorie === "Résidentiel" },
+  { nom: "Commercial", garde: (c) => c.categorie === "Commercial" },
+  { nom: "Ville de Montréal", garde: (c) => /^Ville de Montréal/.test(c.groupe || "") },
+  { nom: "Éclairage permanent", garde: (c) => c.categorie === "Permanent" },
+];
+// 12 cartes, puis « Voir plus » (12 de plus à chaque fois). Les cartes
+// suivantes restent dans le HTML (`hidden`) : robots et check:usage les
+// voient, le téléphone ne les télécharge pas avant le clic.
+export const PAR_PAGE = 12;
+
+export default function GalerieRealisations({ chantiers }) {
   const [filtre, setFiltre] = useState("Tout");
+  const [montres, setMontres] = useState(PAR_PAGE);
   const [vue, setVue] = useState(null);   // { c, p } : chantier et photo dans la visionneuse
   const declencheur = useRef(null);
   const fermer = useRef(null);
 
-  const filtres = filtre === "Tout" ? chantiers : chantiers.filter((c) => c.categorie === filtre);
+  const regle = (FILTRES_REALISATIONS.find((f) => f.nom === filtre) || FILTRES_REALISATIONS[0]).garde;
+  const filtres = chantiers.filter(regle);
   // PAR VILLE / PAR SITE (2026-11-24) : chaque chantier de la saison porte
   // un `groupe` (« Vieux-Montréal », « Lorraine »…) ; un groupe = un titre,
   // dans l'ordre de components/realisations.js. Les chantiers de la saison
@@ -206,24 +223,26 @@ export default function GalerieRealisations({ chantiers, categories }) {
   return (
     <>
       <div className="filtres" role="group" aria-label="Filtrer les réalisations">
-        {["Tout", ...categories].map((c) => (
-          <button key={c} type="button" className="filtre" aria-pressed={filtre === c}
-            onClick={() => { setFiltre(c); setVue(null); }}>
-            {c}
-            <span className="filtre__n" aria-label={`${c === "Tout" ? chantiers.length : chantiers.filter((x) => x.categorie === c).length} chantiers`}>
-              {c === "Tout" ? chantiers.length : chantiers.filter((x) => x.categorie === c).length}
-            </span>
-          </button>
-        ))}
+        {FILTRES_REALISATIONS.map(({ nom, garde }) => {
+          const n = chantiers.filter(garde).length;
+          return (
+            <button key={nom} type="button" className="filtre" aria-pressed={filtre === nom}
+              onClick={() => { setFiltre(nom); setVue(null); setMontres(PAR_PAGE); }}>
+              {nom}
+              <span className="filtre__n" aria-label={`${n} chantiers`}>{n}</span>
+            </button>
+          );
+        })}
       </div>
 
       {groupes.filter((g) => g.items.length).map((g) => {
+        const toutCache = g.debut >= montres;
         // Nombre impair dans un groupe de la saison : la première en vedette.
         const vedette = !!g.titre && g.titre !== "Réalisations précédentes" && g.items.length % 2 === 1;
         return (
           // Un <div>, pas une <section> : la feuille de style donne à toute
           // <section> la marge d'une bande de page.
-          <div key={g.cle} className="galerie__groupe" data-groupe={g.cle}>
+          <div key={g.cle} className="galerie__groupe" data-groupe={g.cle} hidden={toutCache}>
             {g.titre && (
               <h2 className="galerie__titre">
                 {g.titre}
@@ -235,7 +254,7 @@ export default function GalerieRealisations({ chantiers, categories }) {
                 const k = g.debut + i;
                 const forme = vedette ? (i === 0 ? "vedette" : "carre") : i % 3 === 0 ? "large" : "carre";
                 return (
-                  <li key={c.id} className="galerie__item">
+                  <li key={c.id} className="galerie__item" hidden={k >= montres}>
                     <CarteChantier chantier={c} rang={k} forme={forme} onOuvrir={(p) => ouvrir(k, p)} />
                   </li>
                 );
@@ -244,6 +263,14 @@ export default function GalerieRealisations({ chantiers, categories }) {
           </div>
         );
       })}
+
+      {visibles.length > montres && (
+        <p className="section-lien galerie__plus">
+          <button type="button" className="bouton bouton--secondaire" onClick={() => setMontres((m) => m + PAR_PAGE)}>
+            Voir plus ({visibles.length - montres} autres)
+          </button>
+        </p>
+      )}
 
       {ch && (
         <div className="visionneuse" role="dialog" aria-modal="true" aria-label={`Réalisation — ${ch.etiquette}`}>

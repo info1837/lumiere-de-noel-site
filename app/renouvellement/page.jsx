@@ -53,25 +53,25 @@ export default function RenouvellementPage() {
               Vous étiez client l'an dernier ?<br />
               Réservez votre date.
             </h1>
-            <p style={{ color: "rgba(243,233,210,0.9)", fontSize: 19, marginBottom: 22, maxWidth: 560 }}>
+            <p style={{ color: "var(--texte)", fontSize: "var(--t-4)", marginBottom: 22, maxWidth: 560 }}>
               Le design est déjà conçu, les attaches sont en place et votre matériel est
               entreposé chez nous. Reconduire, c'est confirmer une date.
             </p>
-            <p style={{ color: "rgba(243,233,210,0.78)", fontSize: 15, marginBottom: 28, maxWidth: 560 }}>
+            <p style={{ color: "var(--texte-2)", fontSize: "var(--t-2)", marginBottom: 28, maxWidth: 560 }}>
               Remplissez le formulaire — on vous rappelle avec votre prix de reconduction.
             </p>
-            <div style={{ display: "grid", gap: 12, color: "rgba(243,233,210,0.85)", fontSize: 15 }}>
+            <div style={{ display: "grid", gap: 12, color: "var(--texte-2)", fontSize: "var(--t-2)" }}>
               <a href={company.phoneHref} aria-label={company.phoneAria} style={{
-                color: gold, textDecoration: "none", fontWeight: 700, fontSize: 22,
+                color: gold, textDecoration: "none", fontWeight: 700, fontSize: "var(--t-4)",
                 fontFamily: "'Bebas Neue', 'Bebas Repli', sans-serif", letterSpacing: "0.04em",
               }}>
                 {company.phoneVanity}
               </a>
-              <a href={company.emailHref} style={{ color: "rgba(243,233,210,0.85)", textDecoration: "none" }}>
+              <a href={company.emailHref} style={{ color: "var(--texte-2)", textDecoration: "none" }}>
                 {company.email}
               </a>
-              <div style={{ color: "rgba(243,233,210,0.6)" }}>
-                Pas encore client ? <Link href="/soumission" style={{ color: "rgba(243,233,210,0.9)", textDecoration: "underline" }}>Réserver ma date</Link>.
+              <div style={{ color: "var(--texte-2)" }}>
+                Pas encore client ? <Link href="/soumission" style={{ color: "var(--texte)", textDecoration: "underline" }}>Réserver ma date</Link>.
               </div>
             </div>
           </div>
@@ -84,7 +84,7 @@ export default function RenouvellementPage() {
       <section style={{ background: "#060E18" }}>
         <div className="container" style={{ maxWidth: 1000 }}>
           <div style={{
-            fontSize: 13, fontWeight: 700, letterSpacing: "0.2em",
+            fontSize: "var(--t-1)", fontWeight: 700, letterSpacing: "0.2em",
             textTransform: "uppercase", color: gold, marginBottom: 10, textAlign: "center",
           }}>
             Pourquoi reconduire
@@ -95,11 +95,11 @@ export default function RenouvellementPage() {
           <div className="grid-2" style={{ alignItems: "stretch" }}>
             {advantages.map((a) => (
               <div key={a.title} className="glow-card" style={{
-                background: "#0F1E33", border: "1px solid rgba(240,234,222,0.12)", borderRadius: 14,
+                background: "#0F1E33", border: "1px solid rgba(240,234,222,0.12)", borderRadius: "var(--r-carte)",
                 padding: 26,
               }}>
-                <h3 style={{ fontSize: 22, marginBottom: 8, color: ivory }}>{a.title}</h3>
-                <p style={{ margin: 0, color: "rgba(240,234,222,0.78)" }}>{a.body}</p>
+                <h3 style={{ fontSize: "var(--t-4)", marginBottom: 8, color: ivory }}>{a.title}</h3>
+                <p style={{ margin: 0, color: "var(--texte-2)" }}>{a.body}</p>
               </div>
             ))}
           </div>

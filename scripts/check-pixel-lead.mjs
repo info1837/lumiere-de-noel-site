@@ -229,7 +229,12 @@ console.log('\n--- 6. Aucun autre identifiant Meta ne traîne dans le dépôt --
   // page et `sameAs` du JSON-LD, components/data.js → company.social).
   // Ce n'est pas un pixel : c'est l'adresse de la page, visible de tous.
   const PAGE_FACEBOOK_LUMIERE = '61594775012079';
+  // Le `cid` PUBLIC de la fiche Google Business de Lumière (lien « Voir tous
+  // les avis sur Google », data/avis-google.js, 2026-12-02). Pas un pixel :
+  // l'adresse de la fiche, visible de tous. 19 chiffres — la regex en voit 18.
+  const FICHE_GOOGLE_LUMIERE = '3327085805956900720';
   const AUTORISES = new Set([PIXEL_PARTAGE, ...CONVERSIONS, PAGE_FACEBOOK_LUMIERE]);
+  const estFicheGoogle = (ligne, n) => ligne.includes(FICHE_GOOGLE_LUMIERE) && FICHE_GOOGLE_LUMIERE.includes(n);
   const EXT = /\.(js|jsx|ts|tsx|mjs|cjs|json|md|css|txt|ya?ml|example|html)$/;
   const garderTexte = (n) => n !== 'package-lock.json' && (EXT.test(n) || n.startsWith('.env'));
   const IGNORER = new Set(['node_modules', '.next', '.git', '.vercel', '.audit-visuel', 'coverage']);
@@ -243,7 +248,7 @@ console.log('\n--- 6. Aucun autre identifiant Meta ne traîne dans le dépôt --
     const lignes = s.split('\n');
     for (let i = 0; i < lignes.length; i++) {
       for (const m of lignes[i].matchAll(/\d{14,18}/g)) {
-        if (!AUTORISES.has(m[0])) intrus.push(`${path.relative(ROOT, f)}:${i + 1} → ${m[0]}`);
+        if (!AUTORISES.has(m[0]) && !estFicheGoogle(lignes[i], m[0])) intrus.push(`${path.relative(ROOT, f)}:${i + 1} → ${m[0]}`);
       }
     }
   }

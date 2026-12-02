@@ -89,7 +89,7 @@ for (const chemin of chemins) {
       enCh: p.getBoundingClientRect().width / ch,
     };
   });
-  t("1440 px : corps en 18 px", Math.abs(d.taille - 18) < 0.5, `${d.taille} px`);
+  t("1440 px : corps en 17 px (jeton --t-3, 2026-12-02)", Math.abs(d.taille - 17) < 0.5, `${d.taille} px`);
   t("1440 px : interligne 1,7", Math.abs(d.interligne - 1.7) < 0.05, d.interligne.toFixed(2));
   t("1440 px : mesure ≤ ~68 caractères", d.enCh <= 70, `${Math.round(d.enCh)} ch`);
   await bureau.close();

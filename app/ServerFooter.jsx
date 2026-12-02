@@ -1,14 +1,15 @@
 import Link from "next/link";
 import LienTelephone from "@/components/LienTelephone";
+import PiedVilles from "@/components/PiedVilles";
 import { company, services, cities, navy, ivory, gold, line } from "@/components/data";
 
 export function ServerFooter() {
   const linkStyle = {
-    fontSize: 14, color: "rgba(243,233,210,0.6)",
+    fontSize: "var(--t-2)", color: "var(--texte-2)",
     textDecoration: "none", padding: "4px 0", display: "inline-block",
   };
   return (
-    <footer style={{ background: navy, color: "rgba(243,233,210,0.6)", padding: "64px 24px 32px" }}>
+    <footer style={{ background: navy, color: "var(--texte-2)", padding: "64px 24px 32px" }}>
       <div className="container">
         <div style={{
           display: "grid", gridTemplateColumns: "1.4fr 1fr 1fr 1fr", gap: 36, marginBottom: 40,
@@ -17,18 +18,18 @@ export function ServerFooter() {
           <div>
             <img src="/images/logo-horizontal-transparent-fonce.svg" alt={company.name}
               style={{ height: 68, width: "auto", display: "block", marginBottom: 16 }} />
-            <p style={{ fontSize: 14, lineHeight: 1.7, maxWidth: 340, marginBottom: 18 }}>
+            <p style={{ fontSize: "var(--t-2)", lineHeight: 1.7, maxWidth: 340, marginBottom: 18 }}>
               Installation clé en main de lumières de Noël et d'éclairage architectural permanent —
               résidentiel et commercial. {company.region}.
               <br /><span className="service-langues">{company.serviceLangues}</span>
             </p>
-            <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: "var(--t-2)" }}>
               {/* Les lettres, puis les chiffres juste après (2026-11-11). */}
               <div>
                 <LienTelephone style={{ color: gold, textDecoration: "none", fontWeight: 700 }} />
-                <span style={{ marginLeft: 8, color: "rgba(243,233,210,0.7)" }}>{company.phoneDisplay}</span>
+                <span style={{ marginLeft: 8, color: "var(--texte-2)" }}>{company.phoneDisplay}</span>
               </div>
-              <a href={company.emailHref} style={{ color: "rgba(243,233,210,0.7)", textDecoration: "none" }}>
+              <a href={company.emailHref} style={{ color: "var(--texte-2)", textDecoration: "none" }}>
                 {company.email}
               </a>
               {/* Les comptes publics de Lumière — les mêmes URL que le
@@ -36,7 +37,7 @@ export function ServerFooter() {
               <div style={{ display: "flex", gap: 16, marginTop: 8 }}>
                 {Object.values(company.social || {}).map((r) => (
                   <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer me"
-                    style={{ color: "rgba(243,233,210,0.85)", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                    style={{ color: "var(--texte-2)", textDecoration: "underline", textUnderlineOffset: 3 }}>
                     {r.label === "Instagram" ? `Instagram ${r.handle}` : r.label}
                   </a>
                 ))}
@@ -46,7 +47,7 @@ export function ServerFooter() {
 
           {/* Services (maillage interne pour SEO) */}
           <div>
-            <h2 style={{ color: ivory, fontSize: 16, marginBottom: 14 }}>Services</h2>
+            <h2 className="pied-titre">Services</h2>
             {services.map((s) => (
               <div key={s.slug}>
                 <Link href={`/services/${s.slug}`} style={linkStyle}>{s.title}</Link>
@@ -57,9 +58,8 @@ export function ServerFooter() {
             </div>
           </div>
 
-          {/* Zones desservies (maillage interne) */}
-          <div>
-            <h2 style={{ color: ivory, fontSize: 16, marginBottom: 14 }}>Zones desservies</h2>
+          {/* Zones desservies (maillage interne) — repliées au téléphone. */}
+          <PiedVilles titre="Villes desservies">
             {cities.map((c) => (
               <div key={c.slug}>
                 <Link href={`/secteur/${c.slug}`} style={linkStyle}>{c.name}</Link>
@@ -68,11 +68,11 @@ export function ServerFooter() {
             <div style={{ marginTop: 6 }}>
               <Link href="/secteur" style={{ ...linkStyle, color: gold }}>Voir toutes les zones →</Link>
             </div>
-          </div>
+          </PiedVilles>
 
-          {/* Ressources */}
-          <div>
-            <h2 style={{ color: ivory, fontSize: 16, marginBottom: 14 }}>Ressources</h2>
+          {/* Ressources — au téléphone, les liens sur une ligne. */}
+          <div className="pied-ressources">
+            <h2 className="pied-titre">Ressources</h2>
             <div><Link href="/blog" style={linkStyle}>Blog</Link></div>
             <div><Link href="/realisations" style={linkStyle}>Réalisations</Link></div>
             <div style={{ marginTop: 6 }}>
@@ -85,18 +85,20 @@ export function ServerFooter() {
 
         <div style={{
           borderTop: `1px solid ${line}`, paddingTop: 24,
-          display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 16, fontSize: 13,
+          display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 16, fontSize: "var(--t-1)",
         }}>
           <div>
             <div>© {new Date().getFullYear()} {company.name} — Tous droits réservés.</div>
           </div>
-          <div style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
-            <Link href="/" style={{ color: "rgba(243,233,210,0.5)", textDecoration: "none" }}>Accueil</Link>
-            <Link href="/services" style={{ color: "rgba(243,233,210,0.5)", textDecoration: "none" }}>Services</Link>
-            <Link href="/secteur" style={{ color: "rgba(243,233,210,0.5)", textDecoration: "none" }}>Zones</Link>
-            <Link href="/blog" style={{ color: "rgba(243,233,210,0.5)", textDecoration: "none" }}>Blog</Link>
-            <Link href="/soumission" style={{ color: "rgba(243,233,210,0.5)", textDecoration: "none" }}>Soumission</Link>
-            <Link href="/confidentialite" style={{ color: "rgba(243,233,210,0.5)", textDecoration: "none" }}>Confidentialité</Link>
+          {/* Téléphone : ces liens répètent les colonnes au-dessus — seule
+              « Confidentialité » reste visible (les autres restent dans le HTML). */}
+          <div className="pied-liens-bas" style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
+            <Link href="/" style={{ color: "var(--texte-2)", textDecoration: "none" }}>Accueil</Link>
+            <Link href="/services" style={{ color: "var(--texte-2)", textDecoration: "none" }}>Services</Link>
+            <Link href="/secteur" style={{ color: "var(--texte-2)", textDecoration: "none" }}>Zones</Link>
+            <Link href="/blog" style={{ color: "var(--texte-2)", textDecoration: "none" }}>Blog</Link>
+            <Link href="/soumission" style={{ color: "var(--texte-2)", textDecoration: "none" }}>Soumission</Link>
+            <Link href="/confidentialite" style={{ color: "var(--texte-2)", textDecoration: "none" }}>Confidentialité</Link>
           </div>
         </div>
       </div>

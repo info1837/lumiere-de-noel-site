@@ -21,32 +21,21 @@ const hero = lire('components/Hero.jsx');
 // des assertions sur du texte explicatif. (Déjà arrivé trois fois.)
 const cssNu = css.replace(/\/\*[\s\S]*?\*\//g, '');
 
-console.log('\n--- 1. 🚨 Le rythme vertical mobile, ×1,5 ---');
+console.log('\n--- 1. 🚨 Le rythme vertical : un seul jeton (finition mobile, 2026-12-02) ---');
 {
-  const mq = cssNu.slice(cssNu.lastIndexOf('@media (max-width: 767.98px)'));
-  t('🚨 le bloc mobile existe', mq.length > 40);
-  t('🚨 les sections passent de 56 à 84 px',
-    /section \{ padding-top: 84px; padding-bottom: 84px; \}/.test(mq));
-  // 108 → 128 px : la refonte « soustraction » demande ≥ 120 px entre deux
-  // sections au bureau, puisqu'il n'y a plus de cartes pour marquer les
-  // séparations. C'est le blanc qui les fait maintenant.
-  t('🚨 les sections larges, de 80 à 128', /\.section-y-large \{ padding-top: 128px/.test(mq));
-  t('🚨 les serrées, de 40 à 60', /\.section-y-serre \{ padding-top: 60px/.test(mq));
-  t('🚨 la bande de confiance suit', /\.trust-section\s+\{ padding-bottom: 108px; \}/.test(mq));
-  // ⚠️ La cascade : ces classes sont définies plus haut dans le fichier. Un
-  // bloc mobile placé AVANT elles serait repris mot pour mot par la suite.
-  t('🚨 le bloc mobile est APRÈS les définitions qu\'il surcharge',
-    cssNu.lastIndexOf('@media (max-width: 767.98px)') > cssNu.lastIndexOf('.trust-card {'));
-  t('🚨 …et après .hero-card',
-    cssNu.lastIndexOf('@media (max-width: 767.98px)') > cssNu.lastIndexOf('.hero-card { max-width'));
+  // Avant : 84 px au téléphone (×1,5 de 56). L'accueil faisait 12 écrans.
+  // Maintenant : --section-y, 48 px au téléphone, 84 au bureau.
+  t('🚨 --section-y : 48 px au téléphone', /--section-y: 48px;/.test(cssNu));
+  t('🚨 --section-y : 84 px au bureau', /@media \(min-width: 768px\) \{\s*:root \{[^}]*--section-y: 84px;/.test(cssNu));
+  t('🚨 toutes les sections le prennent au téléphone', /@media \(max-width: 767\.98px\) \{\s*section \{ padding-top: var\(--section-y\); padding-bottom: var\(--section-y\); \}/.test(cssNu));
+  t('🚨 plus aucun 84 / 128 / 108 px de section au téléphone',
+    !/@media \(max-width: 767\.98px\) \{[^@]*(padding-top|padding-bottom): (84|128|108)px/.test(cssNu));
 }
 
-console.log('\n--- 2. 🚨 Les cartes desserrent ---');
+console.log('\n--- 2. 🚨 Les cartes : 24 px de marge (--s-5) ---');
 {
-  const mq = cssNu.slice(cssNu.lastIndexOf('@media (max-width: 767.98px)'));
-  t('🚨 .trust-card : 28/24 → 32/26', /\.trust-card\s+\{ padding: 32px 26px; \}/.test(mq));
-  t('🚨 .hero-card : 24 → 30/22', /\.hero-card\s+\{ padding: 30px 22px; \}/.test(mq));
-  t('🚨 le corps des cartes de service : 24 → 30/24', /\.carte-corps \{ padding: 30px 24px; \}/.test(mq));
+  const mq = cssNu.slice(cssNu.indexOf('section { padding-top: var(--section-y); padding-bottom: var(--section-y); }'));
+  t('🚨 .trust-card, .hero-card, .carte-corps : --s-5', /\.trust-card\s+\{ padding: var\(--s-5\); \}/.test(mq) && /\.carte-corps \{ padding: var\(--s-5\); \}/.test(mq));
   t('🚨 .hero-card garde une marge de base (le inline est parti)',
     /\.hero-card \{ max-width: 440px; padding: 24px; \}/.test(cssNu));
   t('…et le style inline ne la court-circuite plus', !/borderRadius: 16, padding: 24,/.test(hero));

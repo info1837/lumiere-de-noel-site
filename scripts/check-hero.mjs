@@ -62,7 +62,7 @@ console.log('\n--- 3. 🚨 DEUX portes, et pas une troisième ---');
   t('🚨 « Réserver ma date » en primaire crème',
     /variant="creme">Réserver ma date</.test(heroCode));
   t('🚨 « Voir ma maison illuminée » en secondaire, vers /simulateur',
-    /href="\/simulateur" variant="outlineCreme">Voir ma maison illuminée</.test(heroCode));
+    /href="\/simulateur" variant="outlineCreme"( className="bouton--lien-mobile")?>Voir ma maison illuminée</.test(heroCode));
   t('🚨 EXACTEMENT deux boutons — jamais trois',
     (heroCode.match(/<CTAButton/g) || []).length === 2,
     `${(heroCode.match(/<CTAButton/g) || []).length}`);

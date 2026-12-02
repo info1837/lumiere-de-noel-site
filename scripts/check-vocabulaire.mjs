@@ -101,8 +101,8 @@ console.log('\n--- 6. 🚨 « gratuit » survit UNE fois, près du formulaire --
   // style en ligne — la variante sombre en change la couleur, pas la taille.
   const css = lire(path.join(ROOT, 'app/globals.css'));
   const petit = /className="formulaire__petit">\s*\* Champs obligatoires\. La consultation est gratuite et sans obligation/.test(form)
-    && /\.formulaire__petit \{[^}]*font-size: 12px/.test(css);
-  t('🚨 …et c\'est bien du PETIT texte (12 px)', petit);
+    && /\.formulaire__petit \{[^}]*font-size: (12px|var\(--t-1\))/.test(css);
+  t('🚨 …et c\'est bien du PETIT texte (--t-1, 13 px)', petit);
   const ailleurs = TOUS.filter((p) => rel(p) !== 'components/QuoteForm.jsx' && /sans obligation/i.test(sansCode(lire(p))));
   t('🚨 nulle part ailleurs', ailleurs.length === 0, ailleurs.map(rel).join(' '));
   const rapide = TOUS.filter((p) => /réponse rapide/i.test(sansCode(lire(p))));

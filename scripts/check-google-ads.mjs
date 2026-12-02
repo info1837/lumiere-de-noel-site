@@ -21,6 +21,13 @@
 
 import path from "path";
 import { chromium } from "playwright";
+// Au téléphone, le formulaire a deux étapes (2026-12-02) : « Continuer »
+// mène au courriel, au service, aux détails et au consentement.
+const etape2 = async (page) => {
+  const b = page.locator(".formulaire__continuer button");
+  if (await b.isVisible().catch(() => false)) { await b.click(); await page.waitForTimeout(150); }
+};
+
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
 const BASE = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
@@ -96,6 +103,7 @@ async function remplirEtEnvoyer(page, { valide = true } = {}) {
   await page.fill("#qf-tel", "450 555-0188");
   if (valide) {
     await page.fill("#qf-adresse", "34 Rue de Vaudreuil, Blainville, QC J7C 4A2");
+    await etape2(page);
     await page.fill("#qf-mail", "test@exemple.ca");
     await page.locator("#qf-consent").check();
   }

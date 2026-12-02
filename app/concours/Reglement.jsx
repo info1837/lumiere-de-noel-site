@@ -10,7 +10,7 @@ import {
 // ⚠️ Les dates viennent de lib/concours.js — alignées sur le CRM.
 // ⚠️ Section RACJ retirée à la demande de l'organisateur (comme sur main, #66) :
 //    ne pas la remettre sans lui. Jamais de prix au pied linéaire ici.
-const lien = { color: "#F0BA54", fontWeight: 600 };
+const lien = { color: "var(--accent)", fontWeight: 600 };
 const villes = `${VILLES_CONCOURS.slice(0, -1).join(", ")} et ${VILLES_CONCOURS.at(-1)}`;
 
 const SECTIONS = [

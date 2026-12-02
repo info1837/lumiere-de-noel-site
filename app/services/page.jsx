@@ -38,7 +38,7 @@ export default function ServicesIndex() {
           <div style={{ textAlign: "center", marginBottom: 44 }}>
             <SectionTag dark>Nos services</SectionTag>
             <h1 style={{ color: ivory, marginBottom: 18 }}>Un seul fournisseur pour tout</h1>
-            <p style={{ color: "rgba(243,233,210,0.82)", fontSize: 19, margin: "0 auto", maxWidth: 700 }}>
+            <p style={{ color: "var(--texte-2)", fontSize: "var(--t-4)", margin: "0 auto", maxWidth: 700 }}>
               Lumières de Noël (résidentiel, commercial) et éclairage architectural permanent —
               tout est conçu, installé, entretenu et retiré par notre équipe.
             </p>
@@ -48,7 +48,7 @@ export default function ServicesIndex() {
             {services.map((s) => (
               <Link key={s.slug} href={`/services/${s.slug}`} className="glow-card" style={{
                 display: "block", textDecoration: "none",
-                background: "#10202f", borderRadius: 16, overflow: "hidden",
+                background: "#10202f", borderRadius: "var(--r-carte)", overflow: "hidden",
                 border: "1px solid rgba(233,220,192,0.16)",
               }}>
                 <div style={{ position: "relative", aspectRatio: "16 / 9", background: "#0b1b2b" }}>
@@ -57,12 +57,12 @@ export default function ServicesIndex() {
                       placeholder="blur" blurDataURL={flouDe(ph.src)} style={{ objectFit: "cover" }} />); })()}
                 </div>
                 <div style={{ padding: 26 }}>
-                  <div style={{ color: gold, fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 6 }}>
+                  <div style={{ color: gold, fontSize: "var(--t-1)", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 6 }}>
                     {s.kicker}
                   </div>
-                  <h2 style={{ color: ivory, marginBottom: 10, fontSize: 28 }}>{s.title}</h2>
-                  <p style={{ color: "rgba(243,233,210,0.7)", fontSize: 15, marginBottom: 14 }}>{s.intro}</p>
-                  <div style={{ color: gold, fontSize: 13, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+                  <h2 style={{ color: ivory, marginBottom: 10, fontSize: "var(--t-5)" }}>{s.title}</h2>
+                  <p style={{ color: "var(--texte-2)", fontSize: "var(--t-2)", marginBottom: 14 }}>{s.intro}</p>
+                  <div style={{ color: gold, fontSize: "var(--t-1)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>
                     Voir le service →
                   </div>
                 </div>

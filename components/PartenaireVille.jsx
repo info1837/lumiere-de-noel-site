@@ -47,7 +47,7 @@ function Photo({ cle, sizes, portraitSi = null, format = "paysage", legende = tr
 export function PartenaireVilleMontreal({ fond = "#0A1524", compact = false }) {
   if (compact) {
     return (
-      <section className="bande-accueil lot3-ville lot3-ville--compact" style={{ background: fond }} aria-labelledby="partenaire-vdm">
+      <section id="ville-de-montreal" className="bande-accueil lot3-ville lot3-ville--compact" style={{ background: fond }} aria-labelledby="partenaire-vdm">
         <div className="container lot3-ville__compact">
           <Photo cle="s26-vdm-arena-nacelle" legende={false} className="lot3-ville__photo-compacte"
             sizes="(max-width: 760px) 100vw, 560px" />
@@ -65,7 +65,7 @@ export function PartenaireVilleMontreal({ fond = "#0A1524", compact = false }) {
   }
   const mesy = PHOTOS["s26-vdm-parc-de-mesy"];
   return (
-    <section className="lot3-ville" style={{ background: fond }} aria-labelledby="partenaire-vdm">
+    <section id="ville-de-montreal" className="lot3-ville" style={{ background: fond }} aria-labelledby="partenaire-vdm">
       <div className="container">
         <div className="section-entete">
           <SectionTag dark>Ville de Montréal · Ahuntsic-Cartierville</SectionTag>
@@ -78,14 +78,16 @@ export function PartenaireVilleMontreal({ fond = "#0A1524", compact = false }) {
             sizes="(max-width: 760px) 100vw, 760px" />
           {/* Les épinettes : 4:5 dans la colonne haute de l'ordinateur, 16:9 au téléphone. */}
           <Photo cle="s26-vdm-arena-epinettes" className="lot3-ville__epinettes"
-            portraitSi="(min-width: 761px)" sizes="(max-width: 760px) 100vw, 380px" />
+            portraitSi="(min-width: 761px)" sizes="(max-width: 760px) 50vw, 380px" />
+          {/* La vignette du parc de Mésy : dans la grille (pleine rangée au
+              bureau, à côté des épinettes au téléphone). Floue : jamais en grand. */}
+          {mesy && (
+            <div className="lot3-ville__vignette">
+              <Photo cle="s26-vdm-parc-de-mesy" legende={false} className="lot3-ville__mesy" sizes="200px" />
+              <p>{mesy.legende} : épinettes illuminées pour la Ville de Montréal.</p>
+            </div>
+          )}
         </div>
-        {mesy && (
-          <div className="lot3-ville__vignette">
-            <Photo cle="s26-vdm-parc-de-mesy" legende={false} className="lot3-ville__mesy" sizes="200px" />
-            <p>{mesy.legende} : épinettes illuminées pour la Ville de Montréal.</p>
-          </div>
-        )}
       </div>
     </section>
   );

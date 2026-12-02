@@ -32,8 +32,35 @@ const CLE_SESSION = "lumiere:dispos:v2"; // v2 : plus d'état « complet » en c
 // site : elle sert aux points qui brillent et aux états actifs, pas aux
 // aplats. Une bande jaune pleine largeur en haut de chaque page lisait
 // comme un avertissement de navigateur.
+// Téléphone (2026-12-02) : UNE ligne de 36 px au plus, coupée proprement
+// (points de suspension), un bouton Fermer, et la barre se replie quand on
+// quitte le haut de la page (elle revient tout en haut). Fermée, elle le reste pour
+// la visite (sessionStorage). Le repli et la fermeture sont des classes sur
+// <html> : `bandeau-replie`, `bandeau-ferme` (globals.css).
+const CLE_FERME = "lumiere:bandeau-ferme";
+
 export default function BandeauRarete({ rarete }) {
   const [msg, setMsg] = useState(rarete);
+  const [ferme, setFerme] = useState(false);
+
+  useEffect(() => {
+    try { if (sessionStorage.getItem(CLE_FERME)) { setFerme(true); document.documentElement.classList.add("bandeau-ferme"); } } catch { /* rien */ }
+    // Repliée dès qu'on a quitté le haut de la page (40 px), revenue au
+    // retour en haut — dans les deux sens, pour que le chrome fixe ne
+    // dépasse JAMAIS 120 px en cours de lecture (entête + barre du bas).
+    const auDefilement = () => {
+      document.documentElement.classList.toggle("bandeau-replie", window.scrollY > 40);
+    };
+    auDefilement();
+    window.addEventListener("scroll", auDefilement, { passive: true });
+    return () => window.removeEventListener("scroll", auDefilement);
+  }, []);
+
+  const fermer = () => {
+    setFerme(true);
+    document.documentElement.classList.add("bandeau-ferme");
+    try { sessionStorage.setItem(CLE_FERME, "1"); } catch { /* rien */ }
+  };
 
   useEffect(() => {
     // ⚠️ On ne resynchronise QUE si le serveur avait déjà quelque chose.
@@ -77,7 +104,7 @@ export default function BandeauRarete({ rarete }) {
     return () => { vivant = false; };
   }, [rarete]);
 
-  if (!msg) return null;
+  if (!msg || ferme) return null;
 
   const segments = ligneSaison(msg);
   if (!segments) return null;
@@ -92,19 +119,24 @@ export default function BandeauRarete({ rarete }) {
         {/* Le point ambre : la seule lumière de la barre. Il respire, il ne
             clignote pas — un point qui bat vite ressemble à une alarme. */}
         <span className="bandeau-rarete__pastille" aria-hidden="true" />
-        {/* UNE phrase, composée par lib/season.js. Avant, chaque surface
-            écrivait la sienne et elles se contredisaient. */}
-        {segments.map((seg, i) => (
-          <span
-            key={seg}
-            className={`bandeau-rarete__seg${i === 0 ? " bandeau-rarete__seg--marque" : ""}`}
-          >
-            {seg}
-          </span>
-        ))}
+        {/* UNE phrase, composée par lib/season.js. Elle est le lien : au
+            téléphone, la ligne entière mène à la réservation. */}
+        <Link href="/soumission" className="bandeau-rarete__texte">
+          {segments.map((seg, i) => (
+            <span
+              key={seg}
+              className={`bandeau-rarete__seg${i === 0 ? " bandeau-rarete__seg--marque" : ""}`}
+            >
+              {seg}
+            </span>
+          ))}
+        </Link>
         <Link href="/soumission" className="bandeau-rarete__lien">
           Réservez votre date
         </Link>
+        <button type="button" className="bandeau-rarete__fermer" onClick={fermer} aria-label="Fermer l'annonce">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
       </div>
     </div>
   );

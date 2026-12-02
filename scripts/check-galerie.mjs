@@ -56,7 +56,13 @@ async function ouvrirPage(options = {}) {
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     await attendre(350);
   };
-  const centrer = (sel) => page.locator(sel).first().evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+  // Une carte au-delà des 12 premières attend derrière « Voir plus » (2026-12-02).
+  const centrer = async (sel) => {
+    for (let i = 0; i < 4 && await page.locator(sel).first().evaluate((e) => !!e.closest("[hidden]")); i++) {
+      await page.locator(".galerie__plus button").click(); await attendre(150);
+    }
+    return page.locator(sel).first().evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+  };
   return { ctx, page, toucher, glisser, centrer };
 }
 
@@ -73,14 +79,23 @@ const nombre = async (f) => Number((await page.locator(".filtre", { hasText: f }
 // Place d'Armes et Modavie (même commerce = même carte).
 // 2026-11-27 : maison B = Blainville, maison D = Lorraine (une maison = une carte) : 32 → 30, 20 → 18.
 // 2026-12-02, lot 3 : + Aréna Ahuntsic, parc de Mésy, sapin des condos (Commercial), Westmount (Résidentiel) : 30 → 34.
-const attendus = { Tout: 34, "Résidentiel": 19, Commercial: 9, Arbres: 3, Permanent: 3 };
+// 2026-12-02 (finition mobile) : filtres Tout, Résidentiel, Commercial, Ville de
+// Montréal, Éclairage permanent (« Arbres » retiré — ses 3 chantiers restent sous
+// Tout). 12 cartes, puis « Voir plus » : les autres restent dans le DOM (`hidden`).
+const attendus = { Tout: 34, "Résidentiel": 19, Commercial: 9, "Ville de Montréal": 2, "Éclairage permanent": 3 };
 for (const [f, n] of Object.entries(attendus)) {
   const annonce = await nombre(f);
   await page.locator(".filtre", { hasText: f }).click();
   await attendre(150);
   const cartes = await page.locator(".galerie__item").count();
-  t(`« ${f} » : ${n} chantier(s)`, annonce === n && cartes === n, `annoncé ${annonce}, affiché ${cartes}`);
+  const montrees = await page.locator(".galerie__item:not([hidden])").count();
+  t(`« ${f} » : ${n} chantier(s), ${Math.min(n, 12)} montrés avant « Voir plus »`, annonce === n && cartes === n && montrees === Math.min(n, 12), `annoncé ${annonce}, dans la page ${cartes}, montrés ${montrees}`);
 }
+// « Voir plus » : 12 de plus à chaque clic, jusqu'à tout montrer.
+await page.locator(".filtre", { hasText: "Tout" }).click();
+await attendre(150);
+for (let i = 0; i < 4 && await page.locator(".galerie__plus button").count(); i++) { await page.locator(".galerie__plus button").click(); await attendre(150); }
+t("« Voir plus » finit par montrer les 34 chantiers", await page.locator(".galerie__item:not([hidden])").count() === 34);
 await page.locator(".filtre", { hasText: "Tout" }).click();
 await attendre(150);
 const srcs = await page.evaluate(() => [...document.querySelectorAll(".chantier img")].map((i) => new URL(i.currentSrc || i.src).searchParams.get("url") || i.src));
@@ -120,11 +135,12 @@ console.log("\n--- 1b. Par ville / site (2026-11-24), et un alt sur chaque photo
   t("…aucun alt « illuminée pour les Fêtes » sans dire ce qui est posé", alts.every((a) => !/illuminée? pour les Fêtes/.test(a)), alts.filter((a) => /illuminée? pour les Fêtes/.test(a)).join(" | "));
   t("…et aucun alt en double", new Set(alts).size === alts.length, `${alts.length - new Set(alts).size} doublon(s)`);
   // Un filtre sans chantier de la saison : aucun titre, la grille d'avant.
-  await page.locator(".filtre", { hasText: "Permanent" }).click();
+  await page.locator(".filtre", { hasText: "Éclairage permanent" }).click();
   await attendre(150);
   t("« Permanent » : aucun titre de groupe", await page.locator(".galerie__titre").count() === 0);
   await page.locator(".filtre", { hasText: "Tout" }).click();
   await attendre(150);
+  for (let i = 0; i < 4 && await page.locator(".galerie__plus button").count(); i++) { await page.locator(".galerie__plus button").click(); await attendre(150); }
   // La visionneuse montre la photo ENTIÈRE, pas le recadrage de la carte.
   await page.locator('[data-chantier="s26-ferme-moderne"] .chantier__photo').focus();
   await page.keyboard.press("Enter");

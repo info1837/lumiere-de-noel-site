@@ -27,7 +27,7 @@ export default function ClientsFideles() {
           <SectionTag>Renouvellement</SectionTag>
           <SectionTitle style={{ margin: "0 auto" }}>Nos clients reviennent chaque année</SectionTitle>
           <p style={{
-            color: "#5a5a58", fontSize: 17, lineHeight: 1.6,
+            color: "var(--encre)", fontSize: "var(--t-3)", lineHeight: 1.6,
             maxWidth: "60ch", margin: "14px auto 0",
           }}>
             Une fois vos lumières conçues pour votre maison, elles sont à vous.
@@ -52,11 +52,11 @@ export default function ClientsFideles() {
             },
           ].map((c) => (
             <div key={c.titre} style={{
-              background: "#fff", borderRadius: 14, padding: "24px 22px",
+              background: "#fff", borderRadius: "var(--r-carte)", padding: "24px 22px",
               border: "1px solid rgba(11,27,43,0.09)",
             }}>
-              <h3 style={{ color: charcoal, fontSize: 21, marginBottom: 10 }}>{c.titre}</h3>
-              <p style={{ color: "#5a5a58", fontSize: 15.5, lineHeight: 1.6, margin: 0 }}>{c.texte}</p>
+              <h3 style={{ color: charcoal, fontSize: "var(--t-4)", marginBottom: 10 }}>{c.titre}</h3>
+              <p style={{ color: "var(--encre)", fontSize: "var(--t-2)", lineHeight: 1.6, margin: 0 }}>{c.texte}</p>
             </div>
           ))}
         </div>
@@ -67,8 +67,8 @@ export default function ClientsFideles() {
           <Link href="/renouvellement" style={{
             display: "inline-flex", alignItems: "center", gap: 8,
             background: navy, color: ivory, textDecoration: "none",
-            padding: "14px 26px", borderRadius: 300,
-            fontWeight: 700, fontSize: 15,
+            padding: "14px 26px", borderRadius: "var(--r-pilule)",
+            fontWeight: 700, fontSize: "var(--t-2)",
           }}>
             Vous étiez client l’an dernier ? Réservez votre date
             <span aria-hidden="true" style={{ color: gold }}>→</span>

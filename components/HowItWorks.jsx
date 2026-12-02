@@ -1,5 +1,5 @@
 import { SectionTag, SectionTitle } from "@/components/ui";
-import { processSteps, navy, offWhite, ivory, gold, charcoal, goldText } from "@/components/data";
+import { processSteps, processEnTrois, navy, offWhite, ivory, gold, charcoal, goldText } from "@/components/data";
 
 // Section « Comment ça marche » — 5 étapes datées.
 // Sert à répondre à "qu'est-ce qui se passe après que j'envoie le formulaire ?"
@@ -9,7 +9,7 @@ import { processSteps, navy, offWhite, ivory, gold, charcoal, goldText } from "@
 //   variant="dark"  — cartes sur fond navy, pour intercaler entre sections
 //                     sombres (défaut).
 //   variant="light" — cartes claires sur fond off-white.
-export default function HowItWorks({ variant = "dark", showTitle = true }) {
+export default function HowItWorks({ variant = "dark", showTitle = true, fond = null }) {
   // ── variant="ligne" : la frise de l'accueil ────────────────────────
   //
   // Cinq cartes pour dire « on vient, on pose, on retire » faisaient cinq
@@ -17,20 +17,22 @@ export default function HowItWorks({ variant = "dark", showTitle = true }) {
   // pour une information qui tient sur une ligne. Ici : un filet, cinq
   // points, cinq mots. Le détail de chaque étape vit sur /services, qui
   // garde les cartes.
-  if (variant === "ligne") {
+  // variant="trois" (2026-12-02) : la même frise, trois temps.
+  if (variant === "ligne" || variant === "trois") {
+    const etapes = variant === "trois" ? processEnTrois : processSteps;
     return (
-      <section style={{ background: navy }}>
+      <section style={{ background: fond || navy }}>
         <div className="container">
           {showTitle && (
-            <div style={{ textAlign: "center", marginBottom: 46 }}>
+            <div className="section-entete">
               <SectionTag dark>Le parcours</SectionTag>
               <SectionTitle light style={{ margin: "0 auto" }}>
                 De la consultation au rangement, c&apos;est nous.
               </SectionTitle>
             </div>
           )}
-          <ol className="frise">
-            {processSteps.map((s) => (
+          <ol className={`frise${variant === "trois" ? " frise--trois" : ""}`}>
+            {etapes.map((s) => (
               <li key={s.num} className="frise-etape">
                 <span className="frise-point" aria-hidden="true" />
                 <span className="frise-mot">{s.court || s.title}</span>
@@ -48,7 +50,7 @@ export default function HowItWorks({ variant = "dark", showTitle = true }) {
   const cardBg = dark ? "#10202f" : "#fff";
   const cardBorder = dark ? "1px solid rgba(233,220,192,0.16)" : "1px solid #ece5d6";
   const titleColor = dark ? ivory : charcoal;
-  const bodyColor = dark ? "rgba(243,233,210,0.78)" : "#3a3a3a";
+  const bodyColor = dark ? "var(--texte-2)" : "var(--encre)";
   const whenColor = dark ? gold : goldText;
 
   return (
@@ -76,26 +78,26 @@ export default function HowItWorks({ variant = "dark", showTitle = true }) {
         }}>
           {processSteps.map((s) => (
             <li key={s.num} style={{
-              background: cardBg, borderRadius: 14, padding: "24px 22px",
+              background: cardBg, borderRadius: "var(--r-carte)", padding: "24px 22px",
               border: cardBorder,
               display: "flex", flexDirection: "column", gap: 10,
               boxShadow: dark ? "none" : "0 6px 18px rgba(11,27,43,0.06)",
             }}>
               <div aria-hidden="true" style={{
-                width: 44, height: 44, borderRadius: "50%",
+                width: 44, height: 44, borderRadius: "var(--r-pilule)",
                 background: gold, color: charcoal,
                 display: "inline-flex", alignItems: "center", justifyContent: "center",
-                fontFamily: "'Bebas Neue', 'Bebas Repli', sans-serif", fontSize: 20, letterSpacing: "0.04em",
+                fontFamily: "'Bebas Neue', 'Bebas Repli', sans-serif", fontSize: "var(--t-4)", letterSpacing: "0.04em",
                 fontWeight: 700,
               }}>{s.num}</div>
               <div style={{
-                fontSize: 12, fontWeight: 700, letterSpacing: "0.18em",
+                fontSize: "var(--t-1)", fontWeight: 700, letterSpacing: "0.18em",
                 textTransform: "uppercase", color: whenColor,
               }}>
                 {s.when}
               </div>
-              <h3 style={{ color: titleColor, fontSize: 20, margin: 0 }}>{s.title}</h3>
-              <p style={{ color: bodyColor, fontSize: 15, margin: 0 }}>{s.desc}</p>
+              <h3 style={{ color: titleColor, fontSize: "var(--t-4)", margin: 0 }}>{s.title}</h3>
+              <p style={{ color: bodyColor, fontSize: "var(--t-2)", margin: 0 }}>{s.desc}</p>
             </li>
           ))}
         </ol>

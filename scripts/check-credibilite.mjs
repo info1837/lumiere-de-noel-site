@@ -82,7 +82,9 @@ console.log('\n--- 3. 🚨 « Nos clients reviennent chaque année » ---');
   t('🚨 l\'idée de renouvellement survit sur l\'accueil',
     /Déjà client/.test(pageCode) && /Votre matériel est déjà chez nous/.test(pageCode));
   t('🚨 …et elle mène à /renouvellement', /href="\/renouvellement"/.test(pageCode));
-  t('après le parcours', pageCode.indexOf('Déjà client') > pageCode.indexOf('<HowItWorks'));
+  // 2026-12-02 : plus une section — une ligne sous le prix, dans « ce qui
+  // est inclus » (ordre de vente de la passe de finition mobile).
+  t('une ligne dans « ce qui est inclus », pas une section', pageCode.indexOf('Déjà client') > pageCode.indexOf('id="inclus"') && pageCode.indexOf('Déjà client') < pageCode.indexOf('<SectionAvis'));
 
   // ⚠️ Aucun pourcentage : l'historique est d'une seule saison, le
   // dénominateur serait de 21 clients, et le chiffre bougerait de cinq

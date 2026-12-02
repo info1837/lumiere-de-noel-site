@@ -76,17 +76,17 @@ export default function AppDemo() {
         <div>
           <SectionTag dark>L'application</SectionTag>
           <SectionTitle light>Changez d'ambiance en un geste</SectionTitle>
-          <p style={{ color: "rgba(240,234,222,0.82)", fontSize: 18, marginBottom: 18 }}>
+          <p style={{ color: "var(--texte-2)", fontSize: "var(--t-3)", marginBottom: 18 }}>
             Une fois l'éclairage permanent installé, tout se contrôle depuis votre téléphone :
             couleur, intensité, effets et scènes pour chaque occasion — sans jamais ressortir l'échelle.
           </p>
-          <p style={{ color: "rgba(240,234,222,0.72)", fontSize: 16, marginBottom: 24 }}>
+          <p style={{ color: "var(--texte-2)", fontSize: "var(--t-3)", marginBottom: 24 }}>
             👉 Essayez la démo : touchez une ambiance et un effet, la maison réagit en direct.
           </p>
           <ul style={{ listStyle: "none" }}>
             {["Des millions de couleurs", "Effets animés (scintillement, poursuite, fondu)",
               "Scènes prêtes : Noël, Halloween, Saint-Valentin, Fête nationale", "Minuteries et zones"].map((t, i) => (
-              <li key={i} style={{ display: "flex", gap: 10, marginBottom: 10, color: "#F0EADE", fontSize: 16 }}>
+              <li key={i} style={{ display: "flex", gap: 10, marginBottom: 10, color: "var(--texte)", fontSize: "var(--t-3)" }}>
                 <span className="bulb bulb--tw" aria-hidden="true" />{t}
               </li>
             ))}
@@ -97,30 +97,30 @@ export default function AppDemo() {
         <div style={{ display: "flex", justifyContent: "center" }}>
           <div role="group" aria-label="Démo de l'application d'éclairage" style={{
             width: "min(320px, 84vw)", aspectRatio: "1 / 2.04", background: "#0c0c10",
-            borderRadius: 46, padding: 11, boxShadow: "0 30px 70px rgba(11,27,43,0.35)",
+            borderRadius: "var(--r-carte)", padding: 11, boxShadow: "0 30px 70px rgba(11,27,43,0.35)",
             border: "1px solid #23232b",
           }}>
             <div style={{
-              position: "relative", width: "100%", height: "100%", borderRadius: 36,
+              position: "relative", width: "100%", height: "100%", borderRadius: "var(--r-carte)",
               overflow: "hidden", background: "#0a0e16", display: "flex", flexDirection: "column",
             }}>
               <div aria-hidden="true" style={{
                 position: "absolute", top: 12, left: "50%", transform: "translateX(-50%)",
-                width: 84, height: 22, background: "#000", borderRadius: 20, zIndex: 3,
+                width: 84, height: 22, background: "#000", borderRadius: "var(--r-carte)", zIndex: 3,
               }} />
 
               {/* En-tête app — décalé SOUS l'encoche */}
               <div style={{
                 padding: "44px 18px 10px", display: "flex", alignItems: "center",
-                justifyContent: "space-between", color: "#EAEAF0", flexShrink: 0,
+                justifyContent: "space-between", color: "var(--texte)", flexShrink: 0,
               }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <span aria-hidden="true" style={{
-                    width: 16, height: 16, borderRadius: "50%",
+                    width: 16, height: 16, borderRadius: "var(--r-pilule)",
                     background: `radial-gradient(circle at 35% 30%, ${gold}, #b9923f)`,
                     boxShadow: `0 0 8px ${gold}`,
                   }} />
-                  <span style={{ fontFamily: "'Bebas Neue', 'Bebas Repli', sans-serif", fontSize: 17, letterSpacing: "0.06em" }}>
+                  <span style={{ fontFamily: "'Bebas Neue', 'Bebas Repli', sans-serif", fontSize: "var(--t-3)", letterSpacing: "0.06em" }}>
                     LUMIÈRE · CONTRÔLE
                   </span>
                 </div>
@@ -129,14 +129,14 @@ export default function AppDemo() {
                   aria-label={on ? "Éteindre" : "Allumer"}
                   aria-pressed={on}
                   style={{
-                    width: 40, height: 24, borderRadius: 20, border: "none", cursor: "pointer",
+                    width: 40, height: 24, borderRadius: "var(--r-carte)", border: "none", cursor: "pointer",
                     background: on ? gold : "#33333d", position: "relative", transition: "background .2s",
                     flexShrink: 0,
                   }}
                 >
                   <span aria-hidden="true" style={{
                     position: "absolute", top: 3, left: on ? 19 : 3, width: 18, height: 18,
-                    borderRadius: "50%", background: "#0a0e16", transition: "left .2s",
+                    borderRadius: "var(--r-pilule)", background: "#0a0e16", transition: "left .2s",
                   }} />
                 </button>
               </div>
@@ -217,8 +217,8 @@ export default function AppDemo() {
 function Label({ children }) {
   return (
     <div style={{
-      fontFamily: "'Nunito Sans', 'Nunito Repli', sans-serif", fontSize: 11, fontWeight: 700,
-      letterSpacing: "0.16em", textTransform: "uppercase", color: "#7f8aa3", marginBottom: 7,
+      fontFamily: "'Nunito Sans', 'Nunito Repli', sans-serif", fontSize: "var(--t-1)", fontWeight: 700,
+      letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--texte)", marginBottom: 7,
     }}>
       {children}
     </div>
@@ -238,17 +238,17 @@ function Chips({ items, activeKey, onPick, swatch }) {
             aria-pressed={isOn}
             style={{
               display: "inline-flex", alignItems: "center", gap: 6,
-              padding: "7px 12px", borderRadius: 300, cursor: "pointer",
-              fontFamily: "'Nunito Sans', 'Nunito Repli', sans-serif", fontSize: 12.5, fontWeight: 600,
+              padding: "7px 12px", borderRadius: "var(--r-pilule)", cursor: "pointer",
+              fontFamily: "'Nunito Sans', 'Nunito Repli', sans-serif", fontSize: "var(--t-1)", fontWeight: 600,
               border: `1px solid ${isOn ? gold : "#2a3142"}`,
               background: isOn ? gold : "transparent",
-              color: isOn ? "#10131a" : "#c7cede",
+              color: isOn ? "var(--encre)" : "var(--texte-2)",
               transition: "all .18s",
             }}
           >
             {swatch && (
               <span aria-hidden="true" style={{
-                width: 12, height: 12, borderRadius: "50%",
+                width: 12, height: 12, borderRadius: "var(--r-pilule)",
                 background: it.palette.length > 1
                   ? `conic-gradient(${it.palette.join(",")})`
                   : it.palette[0],

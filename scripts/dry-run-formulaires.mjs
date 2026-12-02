@@ -38,6 +38,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
+// Au téléphone, le formulaire a deux étapes (2026-12-02) : « Continuer »
+// mène au courriel, au service, aux détails et au consentement.
+const etape2 = async (page) => {
+  const b = page.locator(".formulaire__continuer button");
+  if (await b.isVisible().catch(() => false)) { await b.click(); await page.waitForTimeout(150); }
+};
+
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
 const BASE = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
@@ -145,6 +152,7 @@ for (const c of avecForm) {
   await page.waitForTimeout(300);
   if (captures.length) fautes.push("parti SANS consentement");
 
+  await etape2(page);
   await page.fill("#qf-mail", "marie@exemple.ca");
   await page.fill("#qf-msg", "Toiture et deux arbres");
   await page.locator("#qf-consent").check();
@@ -191,6 +199,7 @@ for (const c of avecForm) {
   await page.goto(`${BASE}/soumission?nom=Jean&tel=4505550101&adresse=${encodeURIComponent("118 rue des Érables, Blainville, QC J7C 3M2")}&style=classique`, { waitUntil: "domcontentloaded" });
   await hydrate(page, "#qf-nom");
   const champ = await page.inputValue("#qf-adresse");
+  await etape2(page);
   await page.locator("#qf-consent").check();
   await Promise.all([
     page.waitForURL(/\/merci\?/, { timeout: 15000 }).catch(() => {}),
@@ -220,6 +229,7 @@ for (const c of avecForm) {
   await page.locator(".adresse-liste li").first().dispatchEvent("mousedown").catch(() => {});
   await page.waitForFunction(() => /J7C 4A2/.test(document.querySelector("#qf-adresse")?.value || ""), null, { timeout: 5000 }).catch(() => {});
   const champ = await page.inputValue("#qf-adresse");
+  await etape2(page);
   await page.locator("#qf-consent").check();
   await Promise.all([
     page.waitForURL(/\/merci\?/, { timeout: 15000 }).catch(() => {}),

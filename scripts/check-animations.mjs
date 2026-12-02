@@ -52,7 +52,11 @@ const ou = (re) => sources.filter(([, c]) => re.test(c)).map(([p]) => p);
 console.log('\n--- 1. 🚨 Le défilement est celui du navigateur ---');
 {
   t('🚨 aucun scroll-behavior: smooth dans la feuille', !/scroll-behavior:\s*smooth/.test(css));
-  t('🚨 aucun scroll-snap', !/scroll-snap/.test(css));
+  // 2026-12-02 (Yahir, passe de finition mobile) : l'aimantation est permise
+  // sur les RANGÉES HORIZONTALES qu'on fait glisser du doigt (réalisations,
+  // avis, galeries, cartes de ville) — jamais sur la page ni à la verticale.
+  const snaps = [...css.matchAll(/scroll-snap-type:\s*([^;}]+)/g)].map((m) => m[1].trim());
+  t('🚨 scroll-snap : horizontal seulement (rangées à glisser), jamais la page', snaps.every((v) => /^x\b/.test(v)) && !/(html|body)\s*\{[^}]*scroll-snap/.test(css), snaps.join(' | '));
   t('🚨 aucun scroll-snap posé en ligne dans le JSX', ou(/scrollSnap/).length === 0, ou(/scrollSnap/).join(', '));
   const lib = ['lenis', 'locomotive-scroll', 'gsap', 'framer-motion', 'aos', 'react-scroll-parallax', 'smooth-scrollbar'];
   const deps = Object.keys({ ...JSON.parse(lire('package.json')).dependencies, ...JSON.parse(lire('package.json')).devDependencies });
@@ -60,7 +64,10 @@ console.log('\n--- 1. 🚨 Le défilement est celui du navigateur ---');
   t('🚨 aucun scrollTo/scrollBy « smooth » dans le code', ou(/behavior:\s*["']smooth["']/).length === 0, ou(/behavior:\s*["']smooth["']/).join(', '));
   // Plus rien de piloté par le défilement : ni le comparateur, ni la frise.
   const ecoutes = ou(/addEventListener\(\s*["']scroll["']/);
-  t('🚨 un seul écouteur de défilement : l\'opacité de l\'entête', ecoutes.length === 1 && ecoutes[0] === 'app/ClientLayout.jsx', ecoutes.join(', '));
+  // Deux écouteurs, passifs, qui ne font que poser un état : l'opacité de
+  // l'entête, et le repli du bandeau au téléphone (2026-12-02). Rien d'autre.
+  t('🚨 deux écouteurs de défilement seulement : entête, repli du bandeau', ecoutes.length === 2 && ecoutes.includes('app/ClientLayout.jsx') && ecoutes.includes('components/BandeauRarete.jsx'), ecoutes.join(', '));
+  t('🚨 …le bandeau aussi en passif', /addEventListener\("scroll", auDefilement, \{ passive: true \}\)/.test(lire('components/BandeauRarete.jsx')));
   t('🚨 …et il est passif', /addEventListener\("scroll", onScroll, \{ passive: true \}\)/.test(lire('app/ClientLayout.jsx')));
   t('🚨 le comparateur ne suit plus le défilement', !/surDefilement|progressionDansEcran/.test(revel));
   t('🚨 la frise ne se trace plus au défilement', !/--frise-p/.test(css) && !/frise/.test(couche.replace(/\.frise-etape/g, '')));

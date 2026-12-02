@@ -12,7 +12,7 @@
 //     gauche, voile sur la page, défilement de la page verrouillé, focus
 //     posé sur le bouton Fermer
 //   · entête : UN mot-symbole de 28px, un bouton × de 44×44, rien d'autre
-//   · sept entrées dans l'ordre, alignées à gauche, 56px, 700/18px
+//   · sept entrées dans l'ordre, alignées à gauche, 56px, 700/17px (jeton --t-3, 2026-12-02)
 //   · accordéons fermés par défaut, un seul ouvert à la fois, chevron
 //     tourné, aria-expanded/aria-controls ; sous-listes 48px, retrait,
 //     puce dorée 6px ; secteurs en deux colonnes ; page courante en doré
@@ -184,7 +184,7 @@ for (const [nomM, M] of [['chromium', chromium], ['webkit', webkit]]) {
       `${t} entrées : ${items.map(i => i.txt).join(' · ')}`);
     for (const i of items) {
       ok(i.h === 56, `${t} entrée « ${i.txt} » : ${i.h}px (attendu 56)`);
-      ok(i.fw === '700' && i.fs === '18px', `${t} entrée « ${i.txt} » : ${i.fw}/${i.fs}`);
+      ok(i.fw === '700' && i.fs === '17px', `${t} entrée « ${i.txt} » : ${i.fw}/${i.fs}`);
       ok(/Nunito Sans/i.test(i.ff), `${t} entrée « ${i.txt} » : police ${i.ff}`);
       ok(i.gauche === 'left' || i.gauche === 'start', `${t} entrée « ${i.txt} » : text-align ${i.gauche}`);
     }
@@ -205,7 +205,7 @@ for (const [nomM, M] of [['chromium', chromium], ['webkit', webkit]]) {
         telHref: e.querySelector('.tiroir__tel').getAttribute('href') };
     });
     ok(pied.bas === 0, `${t} pied : ${pied.bas}px du bas (attendu 0, épinglé)`);
-    ok(pied.enfants.length === 2 && pied.enfants[0] === 'A:Estimer mon projet' && /^A:Appeler 450 400-NOEL$/.test(pied.enfants[1]), `${t} pied : ${JSON.stringify(pied.enfants)}`);
+    ok(pied.enfants.length === 2 && pied.enfants[0] === 'A:Estimer mon projet' && /^A:Appeler \(450\) 400-NOEL$/.test(pied.enfants[1]), `${t} pied : ${JSON.stringify(pied.enfants)}`);
     ok(pied.ctaW === pied.largeurUtile, `${t} pied : CTA ${pied.ctaW} / ${pied.largeurUtile} (attendu pleine largeur)`);
     ok(pied.ctaFond === CREME, `${t} pied : le CTA doit être CRÈME, pas ambre (${pied.ctaFond})`);
     ok(pied.ctaHref === '/calculatrice', `${t} pied : CTA → ${pied.ctaHref}`);
@@ -240,8 +240,8 @@ for (const [nomM, M] of [['chromium', chromium], ['webkit', webkit]]) {
     ok(sv.liens.map(l => l.href).join(' ') === SERVICES.join(' '), `${t} Services : hrefs ${sv.liens.map(l => l.href).join(' ')}`);
     for (const l of sv.liens) {
       ok(l.h === 48, `${t} service « ${l.txt} » : ${l.h}px (attendu 48)`);
-      ok(l.fs === '16px', `${t} service « ${l.txt} » : ${l.fs}`);
-      ok(l.puce === `6px 6px ${AMBRE} 50%`, `${t} service « ${l.txt} » : puce ${l.puce}`);
+      ok(l.fs === '17px', `${t} service « ${l.txt} » : ${l.fs}`);
+      ok(l.puce === `6px 6px ${AMBRE} 999px`, `${t} service « ${l.txt} » : puce ${l.puce}`);
     }
     ok(sv.liens[0].x - sv.xItem === 20, `${t} Services : retrait ${sv.liens[0].x - sv.xItem}px (attendu 20)`);
     ok(sv.liens.every(l => l.x === sv.liens[0].x), `${t} Services : liens non alignés`);

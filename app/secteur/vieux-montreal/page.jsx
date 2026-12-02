@@ -204,19 +204,19 @@ export default function VieuxMontreal() {
                 <h3>{c.nom}</h3>
                 <p>{c.description}</p>
               </header>
-              <GaleriePhotos photos={c.images} />
+              <GaleriePhotos photos={c.images} defile />
             </article>
           ))}
         </div>
       </section>
 
-      <section style={{ background: MARINE_PROFOND }}>
+      <section id="galerie-vieux-montreal" style={{ background: MARINE_PROFOND }}>
         <div className="container">
           <div className="section-entete">
             <SectionTag dark>Saison 2026 — en photos</SectionTag>
             <SectionTitle light style={{ margin: "0 auto 14px" }}>Hôtels, restaurants et vitrines du quartier</SectionTitle>
           </div>
-          <Gallery items={GALERIE_VIEUX_MONTREAL} prechargees={0} />
+          <Gallery items={GALERIE_VIEUX_MONTREAL} prechargees={0} defile />
         </div>
       </section>
 
@@ -230,8 +230,8 @@ export default function VieuxMontreal() {
             Hôtel, restaurant ou boutique : appelez-nous ou remplissez le formulaire ci-dessous,
             et on prépare une soumission écrite pour votre vitrine. Les places de la saison sont limitées.
           </p>
-          <p className="section-phrase" style={{ margin: "0 auto 22px", fontSize: 22 }}>
-            <LienTelephone style={{ color: "#F0BA54", fontWeight: 700, textDecoration: "none" }} />
+          <p className="section-phrase" style={{ margin: "0 auto 22px", fontSize: "var(--t-4)" }}>
+            <LienTelephone style={{ color: "var(--accent)", fontWeight: 700, textDecoration: "none" }} />
           </p>
           <CTAButton href="#reserver" variant="creme">Remplir le formulaire</CTAButton>
           <p className="section-phrase service-langues" style={{ margin: "22px auto 0" }}>{company.serviceLangues}</p>

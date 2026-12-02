@@ -95,19 +95,13 @@ export function NavBar() {
         le contenu défilait dans l'interstice entre les deux. Voir
         .entete-fond dans globals.css. */}
     <div className="entete-fond" aria-hidden="true" />
+    {/* Fond, flou et opacité : globals.css (.entete-pilule, [data-solide]).
+        Téléphone : barre pleine largeur de 56 px, OPAQUE — rien ne transparaît
+        dessous (2026-12-02). Bureau : la pilule flottante, inchangée. */}
     <header
       className="entete-pilule"
-      style={{
-        position: "fixed", zIndex: 100,
-        // La pilule est TOUJOURS visible : contrairement à l'ancienne barre
-        // pleine largeur, elle ne peut pas être transparente — elle flotte
-        // au-dessus du hero et ses liens doivent rester lisibles dès le
-        // premier pixel. Seule l'opacité varie au défilement.
-        background: solid ? "rgba(11,27,43,0.92)" : "rgba(11,27,43,0.72)",
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
-        transition: "background 0.25s",
-      }}
+      data-solide={solid ? "1" : undefined}
+      style={{ position: "fixed", zIndex: 100 }}
     >
       {/* 14 px + logo 44 px + 14 px = 72 px, la hauteur sur laquelle le
           padding du hero est calculé (globals.css .hero-section). */}
@@ -168,7 +162,7 @@ export function NavBar() {
               barre du bas dès qu'on défile. */}
           <a href={company.phoneHref} aria-label={company.phoneAria} className="header-tel" style={{
             display: "inline-flex", alignItems: "center", gap: 8,
-            padding: "10px 18px", borderRadius: 300,
+            padding: "10px 18px", borderRadius: "var(--r-pilule)",
             /* ⚠️ Contour, plus un aplat ambre. `gold` vaut maintenant
                l'ambre du kit, et l'ambre est la couleur de la lumière :
                en fond de pilule, à côté du bouton crème, elle criait plus
@@ -176,7 +170,7 @@ export function NavBar() {
                cesse d'être un deuxième bouton. */
             background: "transparent", color: creme,
             border: "1px solid rgba(240,234,222,0.42)", textDecoration: "none",
-            fontWeight: 700, fontSize: 14, letterSpacing: "0.03em",
+            fontWeight: 700, fontSize: "var(--t-2)", letterSpacing: "0.03em",
           }}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.24 1.02z" />

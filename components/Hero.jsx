@@ -45,7 +45,12 @@ export default function Hero() {
   const { props: { srcSet: srcSetPortrait } } = getImageProps({ ...commun, src: HERO_MONTAGES.portrait.affiche });
   const { props: affiche } = getImageProps({ ...commun, src: HERO_MONTAGES.paysage.affiche });
   return (
-    <section className="hero-section" style={{ position: "relative" }}>
+    // Téléphone (2026-12-02) : la maison d'abord. L'affiche / la vidéo
+  // verticale remplit le haut de l'écran SANS texte dessus ; le titre, UN
+  // bouton et un lien texte reposent sur un dégradé dans le bas. La barre du
+  // bas n'apparaît qu'une fois TOUT le hero sorti de l'écran (data-barre-ancre
+  // sur la section, plus seulement sur les boutons).
+    <section className="hero-section hero-section--maison" style={{ position: "relative" }} data-barre-ancre>
       {/* L'affiche porte le premier écran ; la vidéo la remplace, sur la
           même image, une fois la page chargée. */}
       <picture>
@@ -78,9 +83,10 @@ export default function Hero() {
 
           {/* Deux boutons, deux poids. Le crème décide, le contour
               propose. Trois boutons n'auraient donné aucun choix. */}
-          <div className="hero-boutons" data-barre-ancre>
+          <div className="hero-boutons">
             <CTAButton href="/soumission" variant="creme">Réserver ma date</CTAButton>
-            <CTAButton href="/simulateur" variant="outlineCreme">Voir ma maison illuminée</CTAButton>
+            {/* Bouton secondaire au bureau, lien texte au téléphone. */}
+            <CTAButton href="/simulateur" variant="outlineCreme" className="bouton--lien-mobile">Voir ma maison illuminée</CTAButton>
           </div>
 
           {/* ⚠️ PLUS DE « 100+ AVIS 5★ CHEZ PALENCIA » (2026-10-14).
@@ -90,7 +96,9 @@ export default function Hero() {
               réalisations juste en dessous. Une preuve propre à Lumière
               (avis Google de Lumière) reviendra par components/reviews.js. */}
           <p className="hero-ligne">
-            <span>3e saison · résidentiel et commercial</span>
+            {/* Téléphone : une seule ligne — la saison est dans la bande de
+                confiance, juste dessous. */}
+            <span className="masque-mobile">3e saison · résidentiel et commercial</span>
             <span>À partir de {company.priceFrom}</span>
             <span>Rive-Nord · Montréal · Rive-Sud</span>
           </p>

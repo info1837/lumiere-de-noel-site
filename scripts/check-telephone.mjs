@@ -1,4 +1,7 @@
-// Le numéro en lettres — 450 400-NOEL (2026-11-24; avant : (438) 812-NOEL, 2026-11-11).
+// Le numéro en lettres — (450) 400-NOEL, compose +14504006635 (2026-11-24,
+// confirmé par Yahir le 2026-12-02) : le numéro de la fiche Google Business
+// et la ligne de Sophie. L'ancien 438 812-6635 / (438) 812-NOEL ne doit
+// JAMAIS apparaître, sous aucune forme (code, publications Google, pages construites).
 //
 //   node scripts/check-telephone.mjs
 //
@@ -39,7 +42,42 @@ const fichiers = [];
 })(".");
 const sansData = fichiers.filter((f) => !f.endsWith(path.join("components", "data.js")));
 const enDur = sansData.filter((f) => /812[- ]?6635|812-NOEL|400[- ]?6635|400-NOEL|tel:\+?1?(438|450)/.test(lire(f)));
-t("🚨 aucun vieux numéro (438) 812 dans le dépôt", !fichiers.some((f) => /812[- ]?(6635|NOEL)/.test(lire(f))));
+// 2026-12-02 : UN seul numéro public, (450) 400-NOEL / 450 400-6635, celui de
+// Google. Le 438 812 est refusé PARTOUT, sous toutes ses formes :
+// « 438 812-6635 », « (438) 812-NOEL », « 812-NOEL », « 4388126635 »,
+// « +14388126635 », « 438-812-6635 », « 438.812.6635 ».
+const ANCIEN = /438[\s.)\-]*812|812[\s.\-]?(6635|NOEL)|4388126635/i;
+const ailleurs = ["gbp-posts/2026-season.json"].filter((f) => fs.existsSync(path.join(RACINE, f)));
+const css = [];
+(function marcherCss(d) {
+  for (const e of fs.readdirSync(path.join(RACINE, d), { withFileTypes: true })) {
+    if (["node_modules", ".next", ".git", "public"].includes(e.name)) continue;
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) marcherCss(p);
+    else if (/\.(css|md|json)$/.test(e.name) && !/package(-lock)?\.json$/.test(e.name) && !/^CLAUDE\.md$/.test(e.name)) css.push(p);
+  }
+})(".");
+const avecAncien = [...fichiers, ...ailleurs, ...css].filter((f) => ANCIEN.test(lire(f)));
+t("🚨 aucun 438 812 dans le dépôt (code, styles, publications Google)", avecAncien.length === 0, avecAncien.join(", "));
+t("🚨 company : (450) 400-NOEL, compose +14504006635", lettres === "(450) 400-NOEL" && href === "tel:+14504006635" && affichage === "450 400-6635", `${lettres} / ${href} / ${affichage}`);
+{
+  const posts = ailleurs.length ? lire(ailleurs[0]) : "";
+  const n = (posts.match(/450 400-NOEL/g) || []).length;
+  t("🚨 les 16 publications Google donnent le 450 400-NOEL", n === 16, `${n} sur 16`);
+}
+// Et dans les pages CONSTRUITES, si .next existe (après npm run build).
+{
+  const html = [];
+  const dossier = path.join(RACINE, ".next", "server", "app");
+  if (fs.existsSync(dossier)) (function m(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) m(p); else if (/\.(html|rsc|body)$/.test(e.name)) html.push(p); } })(dossier);
+  const fautifs = html.filter((f) => ANCIEN.test(fs.readFileSync(f, "utf8")));
+  t("🚨 aucune page construite n'affiche le 438 812 (.next)", fautifs.length === 0, html.length ? fautifs.map((f) => path.relative(RACINE, f)).join(", ") : "pas de .next — ignoré");
+  const accueil = path.join(dossier, "index.html");
+  if (fs.existsSync(accueil)) {
+    const h = fs.readFileSync(accueil, "utf8");
+    t("🚨 l'accueil construit affiche (450) 400-NOEL et compose +14504006635", /\(450\) 400-NOEL/.test(h) && /tel:\+14504006635/.test(h));
+  }
+}
 t("🚨 aucun numéro écrit en dur (tout vient de company)", enDur.length === 0, enDur.join(", "));
 const liensSansAria = [];
 for (const f of sansData) {
@@ -53,7 +91,7 @@ const tiroir = lire("components/TiroirMobile.jsx"), entete = lire("app/ClientLay
 t("tiroir, entête, formulaire : les lettres", /Appeler \{company\.phoneVanity\}/.test(tiroir) && /phone-label">\{company\.phoneVanity\}/.test(entete) && /parler à quelqu&apos;un \? <a[^>]*>\{company\.phoneVanity\}/.test(form));
 t("barre du bas : aria-label avec les chiffres", /aria-label=\{company\.phoneAria\} className="bottom-bar-call"/.test(entete));
 t("🚨 pied de page : les lettres PUIS les chiffres", /<LienTelephone[\s\S]{0,200}\{company\.phoneDisplay\}/.test(pied));
-// « (438) » / « 812-NOEL » sur deux lignes (2026-11-12) : tout lien d'appel reste d'un bloc.
+// L'indicatif seul en fin de ligne (2026-11-12) : tout lien d'appel reste d'un bloc.
 t("🚨 un lien d'appel ne se coupe jamais (globals.css)", /a\[href\^="tel:"\]\s*\{[^}]*white-space:\s*nowrap/.test(lire("app/globals.css")));
 
 console.log("\n--- 3. Moteurs de recherche : les chiffres seulement ---");

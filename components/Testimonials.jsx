@@ -18,7 +18,7 @@ export default function Testimonials({ limit = 3, variant = "light", showTitle =
   const bg = dark ? "#0b1b2b" : offWhite;
   const cardBg = dark ? "#10202f" : "#fff";
   const cardBorder = dark ? "1px solid rgba(233,220,192,0.16)" : "1px solid #ece5d6";
-  const bodyColor = dark ? "rgba(243,233,210,0.86)" : "#2a2a2a";
+  const bodyColor = dark ? "var(--texte)" : "var(--encre)";
   const authorColor = dark ? ivory : charcoal;
 
   return (
@@ -44,17 +44,17 @@ export default function Testimonials({ limit = 3, variant = "light", showTitle =
         }}>
           {shown.map((r, i) => (
             <figure key={i} style={{
-              background: cardBg, borderRadius: 14, padding: 26,
+              background: cardBg, borderRadius: "var(--r-carte)", padding: 26,
               border: cardBorder,
               display: "flex", flexDirection: "column", gap: 14, margin: 0,
             }}>
               <Stars size={16} />
-              <blockquote style={{ margin: 0, fontStyle: "italic", color: bodyColor, fontSize: 16, lineHeight: 1.6 }}>
+              <blockquote style={{ margin: 0, fontStyle: "italic", color: bodyColor, fontSize: "var(--t-3)", lineHeight: 1.6 }}>
                 « {r.text} »
               </blockquote>
-              <figcaption style={{ marginTop: "auto", color: authorColor, fontSize: 14, fontWeight: 700 }}>
+              <figcaption style={{ marginTop: "auto", color: authorColor, fontSize: "var(--t-2)", fontWeight: 700 }}>
                 {r.name}
-                {r.city && <span style={{ fontWeight: 500, color: dark ? "rgba(243,233,210,0.6)" : "#666" }}> · {r.city}</span>}
+                {r.city && <span style={{ fontWeight: 500, color: dark ? "var(--texte-2)" : "var(--encre)" }}> · {r.city}</span>}
               </figcaption>
             </figure>
           ))}
@@ -63,7 +63,7 @@ export default function Testimonials({ limit = 3, variant = "light", showTitle =
           <div style={{ textAlign: "center", marginTop: 24 }}>
             <a href={googleReviewUrl} target="_blank" rel="noopener" style={{
               color: dark ? gold : goldText,
-              textDecoration: "none", fontWeight: 700, fontSize: 14,
+              textDecoration: "none", fontWeight: 700, fontSize: "var(--t-2)",
               letterSpacing: "0.06em", textTransform: "uppercase",
             }}>
               Voir tous nos avis Google →

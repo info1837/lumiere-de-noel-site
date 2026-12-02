@@ -26,16 +26,16 @@ export const metadata = {
 export default function Realisations() {
   return (
     <>
-      <section style={{ background: navy, paddingTop: "clamp(124px, 18vh, 160px)" }}>
+      <section className="page-entete" style={{ background: navy }}>
         <div className="container">
-          <header style={{ maxWidth: 720, marginBottom: 32 }}>
+          <header style={{ maxWidth: 720, marginBottom: "var(--s-5)" }}>
             <SectionTag dark>Réalisations</SectionTag>
             <h1 style={{ color: ivory }}>De vraies propriétés, de vraies installations</h1>
-            <p style={{ color: "rgba(240,234,222,0.82)", fontSize: 18, margin: "14px 0 0" }}>
+            <p style={{ color: "var(--texte-2)", fontSize: "var(--t-3)", margin: "14px 0 0" }}>
               {p.intro}
             </p>
           </header>
-          <GalerieRealisations chantiers={CHANTIERS} categories={CATEGORIES_CHANTIERS} />
+          <GalerieRealisations chantiers={CHANTIERS} />
         </div>
       </section>
 
@@ -45,7 +45,7 @@ export default function Realisations() {
           <SectionTitle light style={{ margin: "0 auto 26px" }}>
             Réservez votre installation dès maintenant
           </SectionTitle>
-          <p style={{ color: "rgba(243,233,210,0.75)", fontSize: 18, margin: "0 auto 30px", maxWidth: 560 }}>
+          <p style={{ color: "var(--texte-2)", fontSize: "var(--t-3)", margin: "0 auto 30px", maxWidth: 560 }}>
             Les places de la saison sont limitées — les meilleures dates partent vite.
           </p>
           <CTAButton href="/soumission" variant="creme">Réserver ma date</CTAButton>

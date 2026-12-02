@@ -49,7 +49,7 @@ console.log('\n--- 2. 🚨 DEUX portes dans le hero, jamais trois ---');
   t('🚨 le primaire est « Réserver ma date », en crème',
     /<CTAButton href="\/soumission" variant="creme">Réserver ma date<\/CTAButton>/.test(heroCode));
   t('🚨 le secondaire mène au simulateur, en contour',
-    /<CTAButton href="\/simulateur" variant="outlineCreme">Voir ma maison illuminée<\/CTAButton>/.test(heroCode));
+    /<CTAButton href="\/simulateur" variant="outlineCreme"( className="bouton--lien-mobile")?>Voir ma maison illuminée<\/CTAButton>/.test(heroCode));
   t('🚨 les deux poids sont DIFFÉRENTS — sinon c\'est deux fois la même porte',
     /variant="creme"/.test(heroCode) && /variant="outlineCreme"/.test(heroCode));
   t('🚨 plus de gros bouton « Appeler … »', !/variant="outlineLight">Appeler/.test(heroCode));

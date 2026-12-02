@@ -27,6 +27,8 @@ import { CTAButton, SectionTag, SectionTitle, FaqAccordion, Breadcrumb } from "@
 import HeroVideo from "@/components/HeroVideo";
 import { MEDIA_PORTRAIT, MEDIA_PAYSAGE, HERO_MONTAGES } from "@/lib/hero-media";
 import QuoteForm from "@/components/QuoteForm";
+import BandeConfiance from "@/components/BandeConfiance";
+import Repliable from "@/components/Repliable";
 import AmbiancesPermanent from "@/components/AmbiancesPermanent";
 import HowItWorks from "@/components/HowItWorks";
 import RevelationLumiere from "@/components/RevelationLumiere";
@@ -56,7 +58,7 @@ export const MARINE_PROFOND = "#060E18";
 // Sans `montage`, rien ne change (blog, ville × service, services sans vidéo)
 // — sauf qu'une photo qui a ses recadrages (saison 2026) montre son 16:9 sur
 // un écran large et son 4:5 sur un écran vertical (PhotoCadree).
-export function HeroPage({ photo, kicker, titre, phrase, filAriane = null, reserver = "#reserver", preuve = true, montage = false, boutons = null }) {
+export function HeroPage({ photo, kicker, titre, phrase, filAriane = null, reserver = "#reserver", preuve = true, montage = false, boutons = null, confiance = true, ici = {} }) {
   let affiches = null;
   const m = montage === true ? HERO_MONTAGES : montage || null;
   if (m) {
@@ -75,7 +77,8 @@ export function HeroPage({ photo, kicker, titre, phrase, filAriane = null, reser
     );
   }
   return (
-    <section className="hero-section hero-section--page">
+    <>
+    <section className={`hero-section hero-section--page${m === HERO_MONTAGES ? " hero-section--maison" : ""}`} data-barre-ancre>
       {affiches}
       {photo && !affiches && (
         // Le hero est sous un voile sombre : qualité 65, et au téléphone
@@ -92,19 +95,19 @@ export function HeroPage({ photo, kicker, titre, phrase, filAriane = null, reser
           {kicker && <div className="hero-eyebrow">{kicker}</div>}
           <h1 className="hero-h1 hero-h1--page">{titre}</h1>
           {phrase && <p className="hero-phrase">{phrase}</p>}
-          <div className="hero-boutons" data-barre-ancre data-gabarit>
+          <div className="hero-boutons" data-gabarit>
             {/* `boutons` : une page pour les commerces n'envoie pas vers le
                 simulateur de maison. Sans la prop, les deux portes du site. */}
             {boutons ?? (
               <>
                 <CTAButton href={reserver} variant="creme">Réserver ma date</CTAButton>
-                <CTAButton href="/simulateur" variant="outlineCreme">Voir ma maison illuminée</CTAButton>
+                <CTAButton href="/simulateur" variant="outlineCreme" className="bouton--lien-mobile">Voir ma maison illuminée</CTAButton>
               </>
             )}
           </div>
           {preuve && (
             <p className="hero-ligne" data-gabarit>
-              <span>3e saison · résidentiel et commercial</span>
+              <span className="masque-mobile">3e saison · résidentiel et commercial</span>
               <span>À partir de {company.priceFrom}</span>
               <span>Rive-Nord · Montréal · Rive-Sud</span>
             </p>
@@ -112,6 +115,9 @@ export function HeroPage({ photo, kicker, titre, phrase, filAriane = null, reser
         </div>
       </div>
     </section>
+    {/* La bande de confiance, juste sous le hero (texte, aucun logo). */}
+    {confiance && <BandeConfiance ici={ici} />}
+    </>
   );
 }
 
@@ -227,7 +233,7 @@ export function AvantApres({ cle, fond = MARINE }) {
 // mesure de texte commun — et seulement elle : les blocs rédigés (ce qui est
 // compris, À propos, FAQ) restent comptés.
 export function Parcours() {
-  return <div data-gabarit><HowItWorks variant="ligne" /></div>;
+  return <div data-gabarit><HowItWorks variant="trois" /></div>;
 }
 
 // ── 6 · La FAQ ───────────────────────────────────────────────────────────
@@ -322,9 +328,16 @@ export function AProposVille({ ville, fond = MARINE }) {
         <div>
           <SectionTag dark>{ville.regionLabel}</SectionTag>
           <SectionTitle light style={{ margin: "0 0 20px" }}>À propos de {ville.name}</SectionTitle>
-          {ville.local.map((l, i) => <p key={i} className="offre-texte">{l}</p>)}
-          <p className="offre-texte">{ville.body}</p>
-          {ville.langues && <p className="offre-texte service-langues" lang="fr">{company.serviceLangues}</p>}
+          {/* Téléphone : le premier paragraphe, puis « Lire la suite » — le
+              reste du texte local reste dans le HTML (Repliable.jsx). */}
+          <Repliable
+            debut={<p className="offre-texte">{ville.local[0]}</p>}
+            suite={<>
+              {ville.local.slice(1).map((l, i) => <p key={i} className="offre-texte">{l}</p>)}
+              <p className="offre-texte">{ville.body}</p>
+              {ville.langues && <p className="offre-texte service-langues" lang="fr">{company.serviceLangues}</p>}
+            </>}
+          />
         </div>
         {ph && (
           <figure className="apropos-photo">
@@ -367,8 +380,8 @@ export function CartesServices({ ville, fond = MARINE_PROFOND }) {
               <li key={s.slug}>
                 <Link href={`/services/${s.slug}`} className="carte-service">
                   <span className="carte-service__photo">
-                    <PhotoCadree photo={ph} portraitSi="(max-width: 900px)"
-                      sizes="(max-width: 900px) 34vw, 380px" />
+                    <PhotoCadree photo={ph} portraitSi="(min-width: 768px) and (max-width: 900px)"
+                      sizes="(max-width: 767px) 74vw, (max-width: 900px) 34vw, 380px" />
                   </span>
                   <span className="carte-service__corps">
                     <span className="carte-service__titre">{s.seoTitle || s.title}</span>

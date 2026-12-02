@@ -10,7 +10,7 @@
 export function CaseConsentement({ id = "consent", checked, onChange, erreur }) {
   return (
     <div style={{ marginTop: 14 }}>
-      <label htmlFor={id} style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 13, lineHeight: 1.55, cursor: "pointer", fontWeight: 400 }}>
+      <label htmlFor={id} style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: "var(--t-1)", lineHeight: 1.55, cursor: "pointer", fontWeight: 400 }}>
         <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)}
           style={{ width: 18, height: 18, marginTop: 2, flexShrink: 0, accentColor: "#E9DCC0" }} />
         <span>
@@ -19,14 +19,14 @@ export function CaseConsentement({ id = "consent", checked, onChange, erreur }) 
           <a href="/confidentialite" style={{ textDecoration: "underline" }}>politique de confidentialité</a>.
         </span>
       </label>
-      {erreur && <p style={{ color: "#b00020", fontSize: 13, marginTop: 6 }}>{erreur}</p>}
+      {erreur && <p style={{ color: "var(--encre)", fontSize: "var(--t-1)", marginTop: 6 }}>{erreur}</p>}
     </div>
   );
 }
 
 export function NoteSoumission() {
   return (
-    <p style={{ fontSize: 13, opacity: 0.75, textAlign: "center", marginTop: 10, marginBottom: 0 }}>
+    <p style={{ fontSize: "var(--t-1)", opacity: 0.75, textAlign: "center", marginTop: 10, marginBottom: 0 }}>
       Nous confirmons votre place et votre prix après un court appel
     </p>
   );

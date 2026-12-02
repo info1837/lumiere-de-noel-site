@@ -98,8 +98,8 @@ function chargerMaps() {
 
 const btn = (variant = "gold") => ({
   display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
-  padding: "14px 22px", borderRadius: 300, border: "none", cursor: "pointer",
-  fontWeight: 700, fontSize: 15, letterSpacing: "0.02em",
+  padding: "14px 22px", borderRadius: "var(--r-pilule)", border: "none", cursor: "pointer",
+  fontWeight: 700, fontSize: "var(--t-2)", letterSpacing: "0.02em",
   background: variant === "gold" ? gold : "transparent",
   color: variant === "gold" ? charcoal : ivory,
   boxShadow: variant === "gold" ? "0 6px 20px rgba(11,27,43,0.16)" : "none",
@@ -371,8 +371,8 @@ export default function CalculatriceToiture() {
     setEnvoi(false);
   }
 
-  const champ = { width: "100%", padding: "14px 16px", borderRadius: 12, border: "1px solid #d9d2c2", fontSize: 16 };
-  const carteBlanche = { background: "#fff", borderRadius: 18, padding: "clamp(20px,3vw,30px)" };
+  const champ = { width: "100%", padding: "14px 16px", borderRadius: "var(--r-carte)", border: "1px solid #d9d2c2", fontSize: "var(--t-3)" };
+  const carteBlanche = { background: "#fff", borderRadius: "var(--r-carte)", padding: "clamp(20px,3vw,30px)" };
 
   // Le repli « on viendra mesurer » a été retiré (2026-09-03) : quand la
   // carte ne charge pas, le visiteur passe par le chemin manuel et repart
@@ -383,7 +383,7 @@ export default function CalculatriceToiture() {
       <div style={{ display: "flex", gap: 6, marginBottom: 18 }}>
         {ETAPES.map((e) => (
           <div key={e} style={{
-            flex: 1, height: 4, borderRadius: 2,
+            flex: 1, height: 4, borderRadius: "var(--r-carte)",
             background: ETAPES.indexOf(etape) >= ETAPES.indexOf(e) ? gold : "#e6e0d0",
           }} />
         ))}
@@ -392,7 +392,7 @@ export default function CalculatriceToiture() {
       {etape === "adresse" && (
         <>
           <h3 style={{ marginBottom: 8 }}>Votre adresse</h3>
-          <p style={{ color: "#444", marginBottom: 18 }}>
+          <p style={{ color: "var(--encre)", marginBottom: 18 }}>
             On ouvre l'image satellite de votre propriété — vous tracerez votre ligne de toit dessus.
           </p>
           <input ref={champAdresse} style={champ} placeholder="123 rue Principale, Blainville"
@@ -413,12 +413,12 @@ export default function CalculatriceToiture() {
         <>
           <h3 style={{ marginBottom: 8 }}>Vos pieds linéaires</h3>
           {(carteLente || carteKO) && (
-            <p style={{ background: "#FFF6E5", border: "1px solid #EBD9AE", borderRadius: 12,
-              padding: "12px 14px", color: "#6B4E00", fontSize: 15, marginBottom: 14 }}>
+            <p style={{ background: "#FFF6E5", border: "1px solid #EBD9AE", borderRadius: "var(--r-carte)",
+              padding: "12px 14px", color: "var(--encre)", fontSize: "var(--t-2)", marginBottom: 14 }}>
               L'image satellite n'est pas disponible pour le moment — entrez vos pieds linéaires.
             </p>
           )}
-          <p style={{ color: "#444", marginBottom: 16, fontSize: 15 }}>
+          <p style={{ color: "var(--encre)", marginBottom: 16, fontSize: "var(--t-2)" }}>
             La longueur de toiture et de gouttières à illuminer, en pieds. Si vous ne l'avez pas,
             partez du gabarit le plus proche de votre maison — on valide la mesure sur place.
           </p>
@@ -427,22 +427,22 @@ export default function CalculatriceToiture() {
               const actif = Number(piedsManuels) === p.valeur;
               return (
                 <button key={p.titre} type="button" onClick={() => setPiedsManuels(String(p.valeur))}
-                  style={{ textAlign: "left", padding: "14px 16px", borderRadius: 12, cursor: "pointer",
+                  style={{ textAlign: "left", padding: "14px 16px", borderRadius: "var(--r-carte)", cursor: "pointer",
                     border: actif ? `2px solid ${charcoal}` : "1px solid #d9d2c2",
                     background: actif ? offWhite : "#fff" }}>
-                  <div style={{ fontWeight: 700, fontSize: 15 }}>{p.titre}</div>
-                  <div style={{ color: "#666", fontSize: 14 }}>{p.plage}</div>
+                  <div style={{ fontWeight: 700, fontSize: "var(--t-2)" }}>{p.titre}</div>
+                  <div style={{ color: "var(--encre)", fontSize: "var(--t-2)" }}>{p.plage}</div>
                 </button>
               );
             })}
           </div>
-          <label htmlFor="pieds-manuels" style={{ display: "block", fontSize: 14, fontWeight: 600, marginBottom: 6 }}>
+          <label htmlFor="pieds-manuels" style={{ display: "block", fontSize: "var(--t-2)", fontWeight: 600, marginBottom: 6 }}>
             Pieds linéaires
           </label>
           <input id="pieds-manuels" style={champ} type="number" inputMode="numeric"
             min={MANUEL_MIN} max={MANUEL_MAX} placeholder="ex. 165"
             value={piedsManuels} onChange={(e) => setPiedsManuels(e.target.value)} />
-          <p style={{ color: "#666", fontSize: 13, marginTop: 8, marginBottom: 0 }}>
+          <p style={{ color: "var(--encre)", fontSize: "var(--t-1)", marginTop: 8, marginBottom: 0 }}>
             Entre {MANUEL_MIN} et {MANUEL_MAX} pi. Hors de cette plage, on en parle au téléphone.
           </p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 18 }}>
@@ -462,32 +462,32 @@ export default function CalculatriceToiture() {
       {etape === "mesure" && !manuel && (
         <>
           <h3 style={{ marginBottom: 8 }}>Tracez votre ligne de toit</h3>
-          <p style={{ color: "#444", marginBottom: 14, fontSize: 15 }}>
+          <p style={{ color: "var(--encre)", marginBottom: 14, fontSize: "var(--t-2)" }}>
             <strong>Touchez chaque coin de votre toit</strong> directement sur l'image — un point apparaît
             à l'endroit touché. Ou placez la croix et utilisez <strong>Ajouter un point</strong>.
             Une nouvelle section pour le garage ou l'arrière.
           </p>
           {indiceTrace && (
-            <div style={{ background: "#FFF6E5", border: "1px solid #EBD9AE", borderRadius: 12,
-              padding: "12px 14px", color: "#6B4E00", fontSize: 15, marginBottom: 12 }}>
+            <div style={{ background: "#FFF6E5", border: "1px solid #EBD9AE", borderRadius: "var(--r-carte)",
+              padding: "12px 14px", color: "var(--encre)", fontSize: "var(--t-2)", marginBottom: 12 }}>
               Touchez le coin de votre toit pour commencer.{" "}
               <button type="button" onClick={() => { setManuel(true); evenement("calc_manual_used", { raison: "indice_20s" }); }}
-                style={{ background: "none", border: "none", padding: 0, color: "#6B4E00", fontWeight: 700, textDecoration: "underline", cursor: "pointer", fontSize: 15 }}>
+                style={{ background: "none", border: "none", padding: 0, color: "var(--encre)", fontWeight: 700, textDecoration: "underline", cursor: "pointer", fontSize: "var(--t-2)" }}>
                 Ou entrez vos pieds linéaires
               </button>
             </div>
           )}
-          <div style={{ position: "relative", borderRadius: 14, overflow: "hidden", height: 340, background: "#0b1b2b" }}>
+          <div style={{ position: "relative", borderRadius: "var(--r-carte)", overflow: "hidden", height: 340, background: "#0b1b2b" }}>
             <div ref={divCarte} style={{ position: "absolute", inset: 0 }} />
             {/* croix fixe : c'est la carte qui bouge, pas le doigt */}
             <div aria-hidden="true" style={{
               position: "absolute", top: "50%", left: "50%", width: 26, height: 26,
               transform: "translate(-50%,-50%)", pointerEvents: "none",
-              borderRadius: "50%", border: `3px solid ${gold}`, boxShadow: "0 0 0 2px rgba(0,0,0,0.35)",
+              borderRadius: "var(--r-pilule)", border: `3px solid ${gold}`, boxShadow: "0 0 0 2px rgba(0,0,0,0.35)",
             }} />
             <div style={{
-              position: "absolute", left: 12, top: 12, padding: "6px 12px", borderRadius: 300,
-              background: "rgba(11,27,43,0.82)", color: ivory, fontSize: 13, fontWeight: 700,
+              position: "absolute", left: 12, top: 12, padding: "6px 12px", borderRadius: "var(--r-pilule)",
+              background: "rgba(11,27,43,0.82)", color: ivory, fontSize: "var(--t-1)", fontWeight: 700,
             }}>
               {piApercu} pi · {sections} section{sections > 1 ? "s" : ""}
             </div>
@@ -514,7 +514,7 @@ export default function CalculatriceToiture() {
       {etape === "extras" && (
         <>
           <h3 style={{ marginBottom: 8 }}>Autre chose à illuminer ?</h3>
-          <p style={{ color: "#444", marginBottom: 16, fontSize: 15 }}>
+          <p style={{ color: "var(--encre)", marginBottom: 16, fontSize: "var(--t-2)" }}>
             Ces éléments <strong>ne changent pas</strong> le prix affiché : on les évalue sur place,
             avec vous.
           </p>
@@ -533,7 +533,7 @@ export default function CalculatriceToiture() {
                   // pixel du padding pour que la carte ne bouge pas d'un poil.
                   padding: coche ? "15px 17px" : "16px 18px",
                   border: coche ? `2px solid ${navy}` : "1px solid #e0d9c8",
-                  borderRadius: 12, cursor: "pointer",
+                  borderRadius: "var(--r-carte)", cursor: "pointer",
                   background: coche ? "#FBF6EA" : "#fff",
                   transition: "background 0.15s, border-color 0.15s",
                 }}>
@@ -543,7 +543,7 @@ export default function CalculatriceToiture() {
                     style={{ width: 18, height: 18, margin: 0, accentColor: navy, justifySelf: "center" }}
                   />
                   <span style={{
-                    fontSize: 15, lineHeight: 1.4, color: navy,
+                    fontSize: "var(--t-2)", lineHeight: 1.4, color: navy,
                     textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600,
                   }}>{l}</span>
                 </label>
@@ -562,7 +562,7 @@ export default function CalculatriceToiture() {
               chiffre qu'il faut ensuite renier sur place, et le client s'en
               souvient. On promet ce qu'on tient : une fourchette de départ
               et un appel. */}
-          <p style={{ color: "#444", marginBottom: 18, fontSize: 15 }}>
+          <p style={{ color: "var(--encre)", marginBottom: 18, fontSize: "var(--t-2)" }}>
             {piApercu} pi linéaires tracés. On vous rappelle pour confirmer votre place
             et votre prix exact.
           </p>
@@ -574,7 +574,7 @@ export default function CalculatriceToiture() {
             {/* Les étages : une question, deux mots de réponse, et c'est
                 elle qui décide de l'ancrage. */}
             <div>
-              <div style={{ fontSize: 14, fontWeight: 700, color: charcoal, marginBottom: 8 }}>
+              <div style={{ fontSize: "var(--t-2)", fontWeight: 700, color: charcoal, marginBottom: 8 }}>
                 Votre maison a combien d’étages ?
               </div>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -584,11 +584,11 @@ export default function CalculatriceToiture() {
                     type="button"
                     onClick={() => setEtages(v)}
                     style={{
-                      padding: "10px 16px", borderRadius: 300, cursor: "pointer",
+                      padding: "10px 16px", borderRadius: "var(--r-pilule)", cursor: "pointer",
                       border: `1px solid ${etages === v ? "#0B1D3A" : "#d9d5cc"}`,
                       background: etages === v ? "#0B1D3A" : "#fff",
-                      color: etages === v ? "#F3E9D2" : "#444",
-                      fontSize: 14, fontWeight: 600, fontFamily: "inherit",
+                      color: etages === v ? "var(--texte)" : "var(--encre)",
+                      fontSize: "var(--t-2)", fontWeight: 600, fontFamily: "inherit",
                     }}
                   >{l}</button>
                 ))}
@@ -602,7 +602,7 @@ export default function CalculatriceToiture() {
             <button style={btn()} disabled={envoi || !contact.nom || !contact.telephone || !etages || !consent} onClick={envoyer}>
               {envoi ? "Envoi…" : "Réserver ma place"}
             </button>
-            {erreur && <p style={{ color: "#9E2A2A", fontSize: 14, margin: 0 }}>{erreur}</p>}
+            {erreur && <p style={{ color: "var(--encre)", fontSize: "var(--t-2)", margin: 0 }}>{erreur}</p>}
           </div>
         </>
       )}
@@ -625,22 +625,22 @@ export default function CalculatriceToiture() {
               ? `Projets à partir de ${Number(resultat.ancrage).toLocaleString("fr-CA")} $`
               : "Votre projet mérite un appel"}
           </div>
-          <p style={{ color: "#444", fontSize: 16, lineHeight: 1.6, marginBottom: 18, maxWidth: 420, marginInline: "auto" }}>
+          <p style={{ color: "var(--encre)", fontSize: "var(--t-3)", lineHeight: 1.6, marginBottom: 18, maxWidth: 420, marginInline: "auto" }}>
             Yahir confirme votre prix exact après un court appel.
           </p>
 
-          <div style={{ background: offWhite, borderRadius: 14, padding: 18, textAlign: "left", marginBottom: 18 }}>
-            <div style={{ fontWeight: 700, marginBottom: 8, fontSize: 14 }}>Tout inclus :</div>
-            <ul style={{ margin: 0, paddingLeft: 20, color: "#444", fontSize: 15, lineHeight: 1.7 }}>
+          <div style={{ background: offWhite, borderRadius: "var(--r-carte)", padding: 18, textAlign: "left", marginBottom: 18 }}>
+            <div style={{ fontWeight: 700, marginBottom: 8, fontSize: "var(--t-2)" }}>Tout inclus :</div>
+            <ul style={{ margin: 0, paddingLeft: 20, color: "var(--encre)", fontSize: "var(--t-2)", lineHeight: 1.7 }}>
               {resultat.includes.map((i) => <li key={i}>{i}</li>)}
             </ul>
           </div>
           {resultat.surPlace?.length > 0 && (
-            <p style={{ color: "#444", fontSize: 15, marginBottom: 18 }}>
+            <p style={{ color: "var(--encre)", fontSize: "var(--t-2)", marginBottom: 18 }}>
               <strong>{resultat.surPlace.join(", ")}</strong> : évalués séparément, sur place.
             </p>
           )}
-          <p style={{ color: "#666", fontSize: 14, marginBottom: 18 }}>
+          <p style={{ color: "var(--encre)", fontSize: "var(--t-2)", marginBottom: 18 }}>
             Vous recevez un texto dans la minute.
           </p>
           <BlocMaquette
@@ -651,7 +651,7 @@ export default function CalculatriceToiture() {
             setMaquette={setMaquette}
           />
 
-          <p style={{ color: resultat.leadEnregistre ? "#2E6B4F" : "#9E2A2A", fontSize: 14, margin: 0 }}>
+          <p style={{ color: resultat.leadEnregistre ? "#2E6B4F" : "#9E2A2A", fontSize: "var(--t-2)", margin: 0 }}>
             {resultat.leadEnregistre
               ? "✓ On vous rappelle pour confirmer votre date."
               : "Appelez-nous pour confirmer — on n'a pas pu enregistrer votre demande."}
@@ -725,7 +725,7 @@ function BlocMaquette({ resultat, adresse, manuel, maquette, setMaquette }) {
     } catch { majM("statut", "erreur"); }
   }
 
-  const champM = { width: "100%", padding: "13px 15px", borderRadius: 12, border: "1px solid #d9d2c2", fontSize: 16 };
+  const champM = { width: "100%", padding: "13px 15px", borderRadius: "var(--r-carte)", border: "1px solid #d9d2c2", fontSize: "var(--t-3)" };
 
   return (
     <div style={{ textAlign: "left", marginTop: 26, paddingTop: 26, borderTop: "1px solid #e6e0d0" }}>
@@ -739,12 +739,12 @@ function BlocMaquette({ resultat, adresse, manuel, maquette, setMaquette }) {
                 {PANNEAUX.map((p) => (
                   <div key={p.cle}>
                     <img src={cheminPanneau(c.slug, p.cle)} alt={`${p.titre} — ${c.ville}`} loading="lazy"
-                      style={{ width: "100%", aspectRatio: "4/3", objectFit: "cover", borderRadius: 10, display: "block" }} />
-                    <div style={{ fontSize: 12, color: "#666", marginTop: 5 }}>{p.legende}</div>
+                      style={{ width: "100%", aspectRatio: "4/3", objectFit: "cover", borderRadius: "var(--r-carte)", display: "block" }} />
+                    <div style={{ fontSize: "var(--t-1)", color: "var(--encre)", marginTop: 5 }}>{p.legende}</div>
                   </div>
                 ))}
               </div>
-              <figcaption style={{ fontSize: 13, color: "#444", marginTop: 8 }}>
+              <figcaption style={{ fontSize: "var(--t-1)", color: "var(--encre)", marginTop: 8 }}>
                 {c.ville} · {c.pieds} pi linéaires
               </figcaption>
             </figure>
@@ -752,14 +752,14 @@ function BlocMaquette({ resultat, adresse, manuel, maquette, setMaquette }) {
         </div>
       )}
 
-      <p style={{ color: "#444", fontSize: 15, lineHeight: 1.7, marginBottom: 18 }}>
+      <p style={{ color: "var(--encre)", fontSize: "var(--t-2)", lineHeight: 1.7, marginBottom: 18 }}>
         Après votre soumission, vous recevez une maquette de votre maison avec le design proposé.
         Vous ajustez — couleurs, sections, arbres — et on installe exactement ce que vous avez approuvé.
       </p>
 
       {maquette.statut === "envoye" ? (
-        <p style={{ background: "#EAF5EF", border: "1px solid #BFE0CE", borderRadius: 12,
-          padding: "14px 16px", color: "#2E6B4F", fontSize: 15, margin: 0 }}>
+        <p style={{ background: "#EAF5EF", border: "1px solid #BFE0CE", borderRadius: "var(--r-carte)",
+          padding: "14px 16px", color: "var(--encre)", fontSize: "var(--t-2)", margin: 0 }}>
           ✓ Demande reçue. On prépare votre maquette et on vous rappelle pour valider le design.
         </p>
       ) : !maquette.ouvert ? (
@@ -769,20 +769,20 @@ function BlocMaquette({ resultat, adresse, manuel, maquette, setMaquette }) {
           Recevoir ma maquette
         </button>
       ) : (
-        <div style={{ display: "grid", gap: 12, background: offWhite, borderRadius: 14, padding: 18 }}>
+        <div style={{ display: "grid", gap: 12, background: offWhite, borderRadius: "var(--r-carte)", padding: 18 }}>
           <div>
-            <label htmlFor="mq-nom" style={{ display: "block", fontSize: 14, fontWeight: 600, marginBottom: 5 }}>Nom *</label>
+            <label htmlFor="mq-nom" style={{ display: "block", fontSize: "var(--t-2)", fontWeight: 600, marginBottom: 5 }}>Nom *</label>
             <input id="mq-nom" style={champM} value={maquette.nom} onChange={(e) => majM("nom", e.target.value)} />
           </div>
           <div>
-            <label htmlFor="mq-tel" style={{ display: "block", fontSize: 14, fontWeight: 600, marginBottom: 5 }}>Téléphone *</label>
+            <label htmlFor="mq-tel" style={{ display: "block", fontSize: "var(--t-2)", fontWeight: 600, marginBottom: 5 }}>Téléphone *</label>
             <input id="mq-tel" style={champM} inputMode="tel" value={maquette.telephone} onChange={(e) => majM("telephone", e.target.value)} />
           </div>
           <div>
-            <label htmlFor="mq-adr" style={{ display: "block", fontSize: 14, fontWeight: 600, marginBottom: 5 }}>Adresse</label>
+            <label htmlFor="mq-adr" style={{ display: "block", fontSize: "var(--t-2)", fontWeight: 600, marginBottom: 5 }}>Adresse</label>
             <input id="mq-adr" style={champM} value={maquette.adresse} onChange={(e) => majM("adresse", e.target.value)} />
           </div>
-          <p style={{ fontSize: 14, color: "#444", margin: 0 }}>
+          <p style={{ fontSize: "var(--t-2)", color: "var(--encre)", margin: 0 }}>
             Une photo de votre maison aide au design — envoyez-la par texto au{" "}
             <a href={company.phoneHref} aria-label={company.phoneAria} style={{ color: charcoal, fontWeight: 700 }}>{company.phoneVanity}</a>.
           </p>
@@ -794,7 +794,7 @@ function BlocMaquette({ resultat, adresse, manuel, maquette, setMaquette }) {
             {maquette.statut === "envoi" ? "Envoi…" : "Recevoir ma maquette"}
           </button>
           {maquette.statut === "erreur" && (
-            <p style={{ color: "#9E2A2A", fontSize: 14, margin: 0 }}>
+            <p style={{ color: "var(--encre)", fontSize: "var(--t-2)", margin: 0 }}>
               On n'a pas pu enregistrer votre demande. Appelez-nous au {company.phoneDisplay}.
             </p>
           )}

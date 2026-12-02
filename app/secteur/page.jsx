@@ -46,51 +46,39 @@ export default function SecteurIndex() {
       <section className="snowy" style={{ background: navy }}>
         <div className="container">
 
-          <div className="grid-3" style={{ gap: 22 }}>
+          {/* Grille compacte de cartes (2026-12-02) : deux colonnes au
+              téléphone au lieu d'un grand bloc par ville. */}
+          <ul className="cartes-villes">
             {cities.map((c) => (
-              <Link key={c.slug} href={`/secteur/${c.slug}`} className="glow-card" style={{
-                display: "block", textDecoration: "none",
-                background: "#10202f", borderRadius: 16, overflow: "hidden",
-                border: "1px solid rgba(233,220,192,0.16)",
-              }}>
-                <div style={{ position: "relative", aspectRatio: "4 / 3", background: "#0b1b2b" }}>
-                  {c.image && <Image src={c.image} alt={c.imageAlt} fill sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 380px"
-                    placeholder="blur" blurDataURL={flouDe(c.image)} style={{ objectFit: "cover" }} />}
-                </div>
-                <div style={{ padding: 22 }}>
-                  <div style={{ color: gold, fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 6 }}>
-                    {c.regionLabel}
-                  </div>
-                  <h2 style={{ color: ivory, marginBottom: 8, fontSize: 26 }}>Lumières de Noël {inCity(c.name)}</h2>
-                  <div style={{ color: gold, fontSize: 13, fontWeight: 700, marginTop: 10, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                    Voir les détails →
-                  </div>
-                </div>
-              </Link>
+              <li key={c.slug}>
+                <Link href={`/secteur/${c.slug}`} className="carte-ville">
+                  <span className="carte-ville__photo">
+                    {c.image && <Image src={c.image} alt={c.imageAlt} fill sizes="(max-width: 767px) 46vw, (max-width: 960px) 50vw, 380px"
+                      placeholder="blur" blurDataURL={flouDe(c.image)} style={{ objectFit: "cover" }} />}
+                  </span>
+                  <span className="carte-ville__corps">
+                    <span className="carte-ville__region">{c.regionLabel}</span>
+                    <h2 className="carte-ville__nom">Lumières de Noël {inCity(c.name)}</h2>
+                  </span>
+                </Link>
+              </li>
             ))}
             {/* Page de secteur à part, pour les commerces (pas une ville de `cities`). */}
-            <Link href="/secteur/vieux-montreal" className="glow-card" style={{
-              display: "block", textDecoration: "none",
-              background: "#10202f", borderRadius: 16, overflow: "hidden",
-              border: "1px solid rgba(233,220,192,0.16)",
-            }}>
-              <div style={{ position: "relative", aspectRatio: "4 / 3", background: "#0b1b2b" }}>
-                <Image src={GALERIE_VIEUX_MONTREAL[0].image} alt={GALERIE_VIEUX_MONTREAL[0].alt} fill
-                  sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 380px" style={{ objectFit: "cover" }} />
-              </div>
-              <div style={{ padding: 22 }}>
-                <div style={{ color: gold, fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 6 }}>
-                  Commerces
-                </div>
-                <h2 style={{ color: ivory, marginBottom: 8, fontSize: 26 }}>Commerces du Vieux-Montréal</h2>
-                <div style={{ color: gold, fontSize: 13, fontWeight: 700, marginTop: 10, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                  Voir les détails →
-                </div>
-              </div>
-            </Link>
-          </div>
+            <li>
+              <Link href="/secteur/vieux-montreal" className="carte-ville">
+                <span className="carte-ville__photo">
+                  <Image src={GALERIE_VIEUX_MONTREAL[0].image} alt={GALERIE_VIEUX_MONTREAL[0].alt} fill
+                    sizes="(max-width: 767px) 46vw, (max-width: 960px) 50vw, 380px" style={{ objectFit: "cover" }} />
+                </span>
+                <span className="carte-ville__corps">
+                  <span className="carte-ville__region">Commerces</span>
+                  <h2 className="carte-ville__nom">Commerces du Vieux-Montréal</h2>
+                </span>
+              </Link>
+            </li>
+          </ul>
 
-          <div style={{ textAlign: "center", marginTop: 48 }}>
+          <div className="section-lien" style={{ marginTop: "var(--s-6)" }}>
             <CTAButton href="/soumission" variant="gold">Réserver ma date</CTAButton>
           </div>
         </div>

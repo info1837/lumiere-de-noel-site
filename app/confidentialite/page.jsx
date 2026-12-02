@@ -92,13 +92,13 @@ export default function Confidentialite() {
     <>
       <section style={{ background: navy, color: ivory, padding: "clamp(110px,14vw,150px) 24px 60px" }}>
         <div style={{ maxWidth: 820, margin: "0 auto" }}>
-          <div style={{ fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", color: gold, marginBottom: 12 }}>
+          <div style={{ fontSize: "var(--t-1)", letterSpacing: "0.18em", textTransform: "uppercase", color: gold, marginBottom: 12 }}>
             Vos renseignements
           </div>
           <h1 style={{ fontFamily: "'Bebas Neue', 'Bebas Repli', sans-serif", fontSize: "clamp(2.4rem,5vw,3.6rem)", lineHeight: 1.05, margin: 0 }}>
             Politique de confidentialité
           </h1>
-          <p style={{ marginTop: 14, opacity: 0.85, fontSize: 17 }}>
+          <p style={{ marginTop: 14, opacity: 0.85, fontSize: "var(--t-3)" }}>
             Solution Lumière de Noël inc. — conforme à la Loi 25 (Québec).
           </p>
         </div>
@@ -110,17 +110,17 @@ export default function Confidentialite() {
             <div key={s.t} style={{ marginBottom: 34 }}>
               <h2 style={{ fontSize: "clamp(1.25rem,2.4vw,1.6rem)", color: ivory, marginBottom: 12 }}>{s.t}</h2>
               {s.p.map((par, i) => (
-                <p key={i} style={{ color: "rgba(240,234,222,0.8)", fontSize: 16, lineHeight: 1.8, marginBottom: 12 }}>{par}</p>
+                <p key={i} style={{ color: "var(--texte-2)", fontSize: "var(--t-3)", lineHeight: 1.8, marginBottom: 12 }}>{par}</p>
               ))}
             </div>
           ))}
 
-          <div style={{ background: "#0F1E33", borderRadius: 16, padding: 24, border: "1px solid rgba(240,234,222,0.12)" }}>
+          <div style={{ background: "#0F1E33", borderRadius: "var(--r-carte)", padding: 24, border: "1px solid rgba(240,234,222,0.12)" }}>
             <div style={{ fontWeight: 700, marginBottom: 10, color: ivory }}>Solution Lumière de Noël inc.</div>
-            <div style={{ color: "rgba(240,234,222,0.8)", fontSize: 16, lineHeight: 1.9 }}>
+            <div style={{ color: "var(--texte-2)", fontSize: "var(--t-3)", lineHeight: 1.9 }}>
               Blainville, Québec<br />
-              <LienTelephone style={{ color: "#F0BA54", fontWeight: 600 }} /> ({company.phoneDisplay})<br />
-              <a href={company.emailHref} style={{ color: "#F0BA54", fontWeight: 600 }}>{company.email}</a>
+              <LienTelephone style={{ color: "var(--accent)", fontWeight: 600 }} /> ({company.phoneDisplay})<br />
+              <a href={company.emailHref} style={{ color: "var(--accent)", fontWeight: 600 }}>{company.email}</a>
             </div>
           </div>
         </div>

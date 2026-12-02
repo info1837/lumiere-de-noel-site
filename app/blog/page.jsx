@@ -34,7 +34,7 @@ export default function BlogIndex() {
           <div style={{ textAlign: "center", marginBottom: 44 }}>
             <SectionTag dark>Blog</SectionTag>
             <h1 style={{ color: ivory, marginBottom: 18 }}>Conseils, tarifs et guides</h1>
-            <p style={{ color: "rgba(243,233,210,0.82)", fontSize: 19, margin: "0 auto", maxWidth: 700 }}>
+            <p style={{ color: "var(--texte-2)", fontSize: "var(--t-4)", margin: "0 auto", maxWidth: 700 }}>
               Articles pratiques sur les lumières de Noël, les tarifs réels au Québec, et comment
               planifier votre saison.
             </p>
@@ -48,7 +48,7 @@ export default function BlogIndex() {
             {blogPosts.map((p) => (
               <Link key={p.slug} href={`/blog/${p.slug}`} className="glow-card" style={{
                 display: "flex", flexDirection: "column", textDecoration: "none",
-                background: "#0F1E33", borderRadius: 16, overflow: "hidden",
+                background: "#0F1E33", borderRadius: "var(--r-carte)", overflow: "hidden",
                 border: "1px solid rgba(240,234,222,0.12)",
               }}>
                 <div style={{ position: "relative", aspectRatio: "16 / 10", background: "#11202f" }}>
@@ -56,12 +56,12 @@ export default function BlogIndex() {
                     placeholder="blur" blurDataURL={flouDe(p.image)} style={{ objectFit: "cover" }} />
                 </div>
                 <div style={{ padding: 22, display: "flex", flexDirection: "column", flex: 1 }}>
-                  <div style={{ color: gold, fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 8 }}>
+                  <div style={{ color: gold, fontSize: "var(--t-1)", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 8 }}>
                     {p.tags?.[0]} · {p.readingTime}
                   </div>
-                  <h2 style={{ color: ivory, fontSize: 22, marginBottom: 8, lineHeight: 1.15 }}>{p.title}</h2>
-                  <p style={{ color: "rgba(240,234,222,0.76)", fontSize: 15, marginBottom: 14, flex: 1 }}>{p.excerpt}</p>
-                  <div style={{ color: "rgba(240,234,222,0.62)", fontSize: 13 }}>{fmtDate(p.date)}</div>
+                  <h2 style={{ color: ivory, fontSize: "var(--t-4)", marginBottom: 8, lineHeight: 1.15 }}>{p.title}</h2>
+                  <p style={{ color: "var(--texte-2)", fontSize: "var(--t-2)", marginBottom: 14, flex: 1 }}>{p.excerpt}</p>
+                  <div style={{ color: "var(--texte-2)", fontSize: "var(--t-1)" }}>{fmtDate(p.date)}</div>
                 </div>
               </Link>
             ))}

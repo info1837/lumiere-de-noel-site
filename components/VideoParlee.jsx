@@ -18,9 +18,12 @@ import { useEffect, useRef, useState } from "react";
 // + UN bouton lecture à TOUTES les largeurs, téléphone compris (rendu serveur
 // sans `controls`) ; les contrôles natifs, avec le son, n'apparaissent qu'au
 // clic. Toujours rien de téléchargé avant le clic, ni autoplay ni boucle.
-export default function VideoParlee({ src, affiche, titre, legende, paysage = false }) {
+// `court` (2026-12-02) : affiche en 4:5 et bouton lecture à TOUTES les
+// largeurs (plus de vidéo verticale pleine hauteur au téléphone). Au
+// toucher, la vidéo reprend son format 9:16 et joue avec ses contrôles.
+export default function VideoParlee({ src, affiche, titre, legende, paysage = false, court = false }) {
   const ref = useRef(null);
-  const [habille, setHabille] = useState(paysage); // affiche + bouton, pas encore lancée
+  const [habille, setHabille] = useState(paysage || court); // affiche + bouton, pas encore lancée
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
@@ -36,7 +39,7 @@ export default function VideoParlee({ src, affiche, titre, legende, paysage = fa
   };
 
   return (
-    <figure className={`video-parlee${paysage ? " video-parlee--paysage" : ""}${habille ? " video-parlee--affiche" : ""}`}>
+    <figure className={`video-parlee${paysage ? " video-parlee--paysage" : ""}${court ? " video-parlee--court" : ""}${habille ? " video-parlee--affiche" : ""}`}>
       <div className="video-parlee__cadre">
         <video
           ref={ref}

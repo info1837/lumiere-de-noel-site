@@ -12,6 +12,9 @@ import { CTAButton, SectionTag, SectionTitle, FaqAccordion } from "@/components/
 import { PHOTOS, paireAvantApres } from "@/components/photos";
 import { CadreAmpouleOffre } from "@/components/CadreAmpoule";
 import { PartenaireVilleMontreal } from "@/components/PartenaireVille";
+import BandeConfiance from "@/components/BandeConfiance";
+import SectionAvis from "@/components/AvisGoogle";
+import { avisPar, AVIS_ACCUEIL } from "@/data/avis-google";
 import { faqHome, faqRabaisOctobre, company, homeVitrine, navy, creme } from "@/components/data";
 
 // Le canonical de l'accueil vit ICI, pas dans le layout racine (voir le
@@ -95,13 +98,21 @@ export default async function Home() {
         }}
       />
 
-      {/* ── 1 ─────────────────────────────────────────────────────────── */}
+      {/* ── 1 · Le hero ───────────────────────────────────────────────── */}
       <Hero />
 
-      {/* ── 2 · Réalisations, en grand ─────────────────────────────────
-          Six vignettes de 4/3 sur 1180 px faisaient des timbres-poste.
-          Quatre photos en deux colonnes, chacune avec sa ville : la preuve
-          avant l'argument, et assez grande pour être une preuve. */}
+      {/* ── 2 · La bande de confiance (texte, aucun logo) ─────────────── */}
+      <BandeConfiance ici={{ avis: true, "ville-de-montreal": true, "qui-on-est": true }} />
+
+      {/* ═══════════════════════════════════════════════════════════════
+          L'ORDRE DE VENTE (2026-12-02, passe de finition mobile) :
+          hero → confiance → réalisations → ce qui est inclus + prix →
+          avis Google → simulateur → Ville de Montréal → parcours en trois
+          temps → fondateur → FAQ (4, puis toutes) → villes → réservation.
+          Cible : 8 écrans au plus à 390 px (scripts/check-finition-mobile.mjs).
+          ═══════════════════════════════════════════════════════════════ */}
+
+      {/* ── 3 · Réalisations : une bande qu'on fait glisser ─────────── */}
       <section className="bande-accueil" style={{ background: navy }}>
         <div className="container">
           <div className="section-entete">
@@ -110,16 +121,8 @@ export default async function Home() {
               De vraies propriétés, de vraies installations
             </SectionTitle>
           </div>
-          {/* ⚠️ LA GRILLE DEVIENT UNE BANDE QUI DÉFILE.
-              Mêmes quatre photos, mêmes villes — c'est le mouvement qui
-              change, pas le contenu. Les clones de bouclage sont
-              `aria-hidden` : la boucle a besoin de matière qui entre par
-              la droite, un lecteur d'écran n'a pas besoin d'entendre les
-              quatre villes deux fois.
-              Les images ne passent pas par next/image ici : la piste est
-              en `width: max-content` et chaque carte a une largeur
-              fluide en `clamp()`, donc `fill` n'aurait aucune boîte de
-              référence. Elles restent en `loading="lazy"`. */}
+          {/* Cartes de même hauteur, la suivante dépasse, aimantation au
+              doigt (scroll-snap, seule exception à la règle, 2026-12-02). */}
           <VitrineDefilante items={homeVitrine} />
           <p className="section-lien">
             <Link href="/realisations">Voir toutes les réalisations →</Link>
@@ -127,15 +130,72 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── 2b · Bande de confiance : Ville de Montréal (lot 3, 2026-12-02) ──
-          Une ligne, une photo (la nacelle à l'Aréna Ahuntsic), un lien vers
-          la page commerciale. Image après `load` (PartenaireVille.jsx). */}
-      <PartenaireVilleMontreal compact fond="#060E18" />
+      {/* ── 4 · Ce qui est inclus + le prix ─────────────────────────────
+          « Votre matériel est déjà chez nous » (renouvellement) n'est plus
+          une section : c'est une ligne, ici. */}
+      <section id="inclus" className="bande-accueil" style={{ background: "#060E18", scrollMarginTop: 84 }}>
+        <div className="container offre offre--cadre offre--cadre-bas">
+          <div className="offre-intro">
+            <SectionTag dark>Lumières de Noël — forfait tout inclus</SectionTag>
+            <SectionTitle light style={{ margin: "0 0 20px" }}>
+              Votre propriété, illuminée — sans le tracas
+            </SectionTitle>
+            <p className="offre-texte">
+              On fournit le matériel professionnel, on l&apos;installe en sécurité,
+              on l&apos;entretient pendant la saison et on le retire après les Fêtes.
+            </p>
+            <p className="offre-texte masque-mobile">
+              Vous, vous profitez du spectacle. Nous, on s&apos;occupe de tout le reste.
+            </p>
+          </div>
+          {/* Le cadre « ampoule » : l'équipe au travail, dans l'ampoule du
+              logo (components/CadreAmpoule.jsx). */}
+          <div className="offre-cadre">
+            <CadreAmpouleOffre photo={PHOTOS["installateur-vieux-montreal"]} fond="#060E18" />
+          </div>
+          <div className="offre-colonne">
+            <ul className="offre-liste">
+              {[
+                "Conception sur mesure",
+                "Installation par notre équipe",
+                "Rappels illimités pendant la saison",
+                "Retrait + entreposage inclus",
+              ].map((t) => (
+                <li key={t}>
+                  <span className="bulb" aria-hidden="true" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p className="offre-prix">
+              À partir de <strong>{company.priceFrom}</strong>
+              <span>prix ferme, écrit</span>
+            </p>
+            <CTAButton href="/soumission" variant="creme">Réserver ma date</CTAButton>
+            {/* L'ancienne section « Votre matériel est déjà chez nous », en
+                une ligne ; puis la porte du permanent. Au téléphone, ce bloc
+                occupe la case vide à gauche de l'ampoule (.offre-suite). */}
+            <div className="offre-suite">
+              <p className="offre-renouvellement">
+                Déjà client ? Votre matériel est déjà chez nous.{" "}
+                <Link href="/renouvellement">Renouveler mon installation →</Link>
+              </p>
+              {/* Le forfait ci-dessus est SAISONNIER (retrait, entreposage). Le
+                  permanent est l'inverse — installé une fois, jamais retiré —
+                  et il a sa propre porte. */}
+              <p className="section-lien offre-permanent">
+                <Link href="/services/eclairage-architectural-permanent">Éclairage permanent, allumé toute l&apos;année&nbsp;→</Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      {/* ── 3 · Le simulateur, et rien d'autre dans la section ──────────
-          C'est la signature de la page. Lui donner un voisin, c'est lui
-          demander de partager l'attention qu'on vient de lui construire. */}
-      <section className="bande-accueil" style={{ background: "#060E18" }}>
+      {/* ── 5 · Les avis Google (vrais, data/avis-google.js) ──────────── */}
+      <SectionAvis avis={avisPar(AVIS_ACCUEIL)} fond={navy} />
+
+      {/* ── 6 · Le simulateur ─────────────────────────────────────────── */}
+      <section className="bande-accueil section-simulateur" style={{ background: "#060E18" }}>
         <div className="container">
           <div className="section-entete">
             <SectionTag dark>Le simulateur</SectionTag>
@@ -162,68 +222,19 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── 4 · L'offre, fusionnée ──────────────────────────────────────
-          Elle remplace « Forfait tout inclus », « Pourquoi nous choisir »,
-          « Tarifs » et les quatre cartes du hero. Le prix est à DROITE, au
-          bas de la liste de ce qu'il achète. */}
-      <section id="inclus" className="bande-accueil" style={{ background: navy, scrollMarginTop: 84 }}>
-        <div className="container offre offre--cadre">
-          <div className="offre-intro">
-            <SectionTag dark>Lumières de Noël — forfait tout inclus</SectionTag>
-            <SectionTitle light style={{ margin: "0 0 20px" }}>
-              Votre propriété, illuminée — sans le tracas
-            </SectionTitle>
-            <p className="offre-texte">
-              On fournit le matériel professionnel, on l&apos;installe en sécurité,
-              on l&apos;entretient pendant la saison et on le retire après les Fêtes.
-            </p>
-            <p className="offre-texte">
-              Vous, vous profitez du spectacle. Nous, on s&apos;occupe de tout le reste.
-            </p>
-          </div>
-          {/* Le cadre « ampoule » : l'équipe au travail, dans l'ampoule du
-              logo (components/CadreAmpoule.jsx). */}
-          <div className="offre-cadre">
-            <CadreAmpouleOffre photo={PHOTOS["installateur-vieux-montreal"]} fond={navy} />
-          </div>
-          <div className="offre-colonne">
-            <ul className="offre-liste">
-              {[
-                "Conception sur mesure",
-                "Installation par notre équipe",
-                "Rappels illimités pendant la saison",
-                "Retrait + entreposage inclus",
-              ].map((t) => (
-                <li key={t}>
-                  <span className="bulb" aria-hidden="true" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <p className="offre-prix">
-              À partir de <strong>{company.priceFrom}</strong>
-              <span>prix ferme, écrit</span>
-            </p>
-            <CTAButton href="/soumission" variant="creme">Réserver ma date</CTAButton>
-            {/* Le forfait ci-dessus est SAISONNIER (retrait, entreposage). Le
-                permanent est l'inverse — installé une fois, jamais retiré —
-                et il a sa propre porte. */}
-            <p className="section-lien" style={{ marginTop: 18 }}>
-              <Link href="/services/eclairage-architectural-permanent">Éclairage permanent, allumé toute l&apos;année&nbsp;→</Link>
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* ── 7 · Ville de Montréal / commercial, en bande compacte ───────
+          Une ligne, une photo, un lien vers la page commerciale. */}
+      <PartenaireVilleMontreal compact fond={navy} />
 
-      {/* ── 5 · Le parcours, sur une ligne ──────────────────────────── */}
-      <HowItWorks variant="ligne" />
+      {/* ── 8 · Le parcours, en trois temps ──────────────────────────── */}
+      <HowItWorks variant="trois" fond="#060E18" />
 
-      {/* ── 5b · Qui on est — Yahir raconte le départ (VIDEO 17) ───────
-          Ajouté le 2026-11-08 à la demande de Yahir. Une seule vidéo, lancée
-          par le visiteur, avec le texte à côté pour qui ne met pas le son. */}
-      <section className="bande-accueil" style={{ background: "#060E18" }}>
+      {/* ── 9 · Qui on est — Yahir raconte le départ (VIDEO 17) ─────────
+          Affiche en 4:5, lancée d'un toucher (VideoParlee court). */}
+      <section id="qui-on-est" className="bande-accueil" style={{ background: navy }}>
         <div className="container bloc-video">
           <VideoParlee
+            court
             src="/videos/fondateur.mp4"
             affiche="/videos/fondateur.jpg"
             titre="Pourquoi j'ai lancé Solution Lumière de Noël — Yahir, fondateur"
@@ -244,26 +255,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── 6 · Renouvellement ──────────────────────────────────────── */}
+      {/* ── 10 · FAQ : les quatre plus demandées, puis toutes ────────── */}
       <section className="bande-accueil" style={{ background: "#060E18" }}>
-        <div className="container bloc-etroit">
-          <SectionTag dark>Déjà client</SectionTag>
-          <SectionTitle light style={{ margin: "0 auto 18px" }}>
-            Votre matériel est déjà chez nous
-          </SectionTitle>
-          <p className="section-phrase" style={{ margin: "0 auto 26px" }}>
-            On connaît votre propriété, votre design et vos mesures. Le
-            renouvellement se confirme en un message, et votre date de l&apos;an
-            dernier est réservée en priorité.
-          </p>
-          <p className="section-lien" style={{ marginTop: 0 }}>
-            <Link href="/renouvellement">Renouveler mon installation →</Link>
-          </p>
-        </div>
-      </section>
-
-      {/* ── 7 · FAQ ─────────────────────────────────────────────────── */}
-      <section className="bande-accueil" style={{ background: navy }}>
         <div className="container">
           <div className="section-entete">
             <SectionTag dark>Questions fréquentes</SectionTag>
@@ -275,36 +268,33 @@ export default async function Home() {
               13 secondes à « que se passe-t-il si une lumière brûle ». */}
           <div className="bloc-video bloc-video--faq">
             <VideoParlee
+              court
               src="/videos/garantie.mp4"
               affiche="/videos/garantie.jpg"
               titre="La garantie de lumière, expliquée par Yahir"
               legende="Une lumière brûle ? On revient la réparer, tout le mandat."
             />
-            <FaqAccordion items={faq} dark />
+            <FaqAccordion items={faq} dark visibles={4} />
           </div>
         </div>
       </section>
 
       {/* La FAQ dit « la liste des villes desservies est juste sous ces
-          questions » : la voici, chaque ville menant à sa page. */}
-      <PucesVilles titre="Villes desservies" fond={navy} />
+          questions » : la voici, une rangée qu'on fait glisser. */}
+      <PucesVilles titre="Villes desservies" fond="#060E18" />
 
-      {/* ── 8 · Réservation — LE formulaire, une seule fois ───────────
-          Il était dans le hero. Un service haut de gamme ne demande pas un
-          numéro de téléphone avant d'avoir montré une maison illuminée :
-          maintenant le visiteur a vu quatre réalisations, le curseur, le
-          forfait et le prix avant d'arriver ici. */}
-      <section id="soumission" style={{ background: creme }}>
+      {/* ── 11 · Réservation — LE formulaire, une seule fois ──────────── */}
+      <section id="soumission" className="section-reserver" style={{ background: navy }}>
         <div className="container bloc-formulaire">
           <div className="section-entete">
-            <SectionTag>Réservation</SectionTag>
-            <SectionTitle style={{ margin: "0 auto 14px" }}>Réservez votre date</SectionTitle>
-            <p className="section-phrase section-phrase--clair">
+            <SectionTag dark>Réservation</SectionTag>
+            <SectionTitle light style={{ margin: "0 auto 14px" }}>Réservez votre date</SectionTitle>
+            <p className="section-phrase">
               Nous confirmons votre place et votre prix après un court appel.
             </p>
           </div>
-          <QuoteForm source="Formulaire d'accueil (réservation)" redirectSrc="accueil" />
-          <p className="bloc-formulaire__pied">
+          <QuoteForm source="Formulaire d'accueil (réservation)" redirectSrc="accueil" variante="sombre" />
+          <p className="bloc-formulaire__pied bloc-formulaire__pied--sombre">
             Vous préférez parler à quelqu&apos;un ?{" "}
             <LienTelephone />
             {/* La dernière date est ICI, à l'endroit exact où quelqu'un

@@ -7,6 +7,8 @@ import {
 } from "@/components/sections";
 import { services, findService, serviceArea, serviceOptions } from "@/components/data";
 import { MONTAGES } from "@/lib/hero-media";
+import SectionAvis from "@/components/AvisGoogle";
+import { avisPar, AVIS_RESIDENTIEL } from "@/data/avis-google";
 import GaleriePhotos from "@/components/GaleriePhotos";
 import { PHOTOS } from "@/components/photos";
 import { PartenaireVilleMontreal, ArbresBrancheParBranche, Coproprietes } from "@/components/PartenaireVille";
@@ -80,6 +82,7 @@ export default function ServicePage({ params }) {
         phrase={s.intro}
         filAriane={[{ name: "Accueil", href: "/" }, { name: "Services", href: "/services" }, { name: s.title }]}
         montage={commercial ? MONTAGES.vieuxMontreal : false}
+        ici={{ avis: residentiel, "ville-de-montreal": commercial }}
       />
 
       {s.ambiances && <SectionAmbiances />}
@@ -95,7 +98,7 @@ export default function ServicePage({ params }) {
       {s.galerie?.length > 0 && (
         <section className="section-bande section-galerie-service" style={{ background: MARINE }}>
           <div className="container">
-            <GaleriePhotos legendes differe colonnes={3}
+            <GaleriePhotos legendes differe defile colonnes={3}
               photos={s.galerie.map((k) => PHOTOS[k]).filter(Boolean).map((p) => ({ ...p, legende: p.nom ? `${p.nom} — Vieux-Montréal` : p.legende }))} />
           </div>
         </section>
@@ -115,6 +118,9 @@ export default function ServicePage({ params }) {
       )}
 
       <CeQuiEstCompris compris={s.compris} cadre={s.cadre} />
+
+      {/* Résidentiel : trois avis Google (data/avis-google.js). */}
+      {residentiel && <SectionAvis avis={avisPar(AVIS_RESIDENTIEL)} fond={MARINE} />}
 
       <AvantApres cle={s.paire} />
 

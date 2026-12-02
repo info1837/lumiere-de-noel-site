@@ -30,6 +30,9 @@ const MESURE = `(() => {
   for (const c of document.querySelectorAll('article, [class*="card"], [class*="carte"]')) {
     const rc = c.getBoundingClientRect();
     if (rc.width < 140 || rc.height < 90) continue;
+    // Une RANGÉE qu'on fait glisser (2026-12-02 : cartes de ville, avis) est
+    // une liste, pas une carte : ses cartes, elles, sont mesurées.
+    if (getComputedStyle(c).overflowX !== 'visible') continue;
     for (const el of c.querySelectorAll('h1,h2,h3,h4,p,li,span,div')) {
       const txt = (el.textContent || '').trim();
       if (!txt || txt.length < 8) continue;

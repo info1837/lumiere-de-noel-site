@@ -1,3 +1,5 @@
+import SectionAvis from "@/components/AvisGoogle";
+import { avisVille } from "@/data/avis-google";
 import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "@/components/jsonld";
 import {
@@ -8,7 +10,7 @@ import { PHOTOS, cityHeroPhoto, photosDeVille } from "@/components/photos";
 import GaleriePhotos from "@/components/GaleriePhotos";
 import { PartenaireVilleMontreal, ArbresBrancheParBranche } from "@/components/PartenaireVille";
 import { SectionTag, SectionTitle } from "@/components/ui";
-import { MARINE_PROFOND } from "@/components/sections";
+import { MARINE, MARINE_PROFOND } from "@/components/sections";
 import { cities, findCity, inCity, findService } from "@/components/data";
 
 export function generateStaticParams() {
@@ -65,6 +67,7 @@ export default function CityPage({ params }) {
         phrase={c.intro}
         filAriane={[{ name: "Accueil", href: "/" }, { name: "Secteurs", href: "/secteur" }, { name: c.name }]}
         montage
+        ici={{ avis: avisVille(c.slug).length > 0, "ville-de-montreal": c.slug === "montreal" }}
       />
 
       <AProposVille ville={c} />
@@ -82,7 +85,7 @@ export default function CityPage({ params }) {
                 Images tournées cet automne, au drone et à l&apos;appareil photo, sur des propriétés que nous avons décorées {inCity(c.name)}.
               </p>
             </div>
-            <GaleriePhotos photos={photosDeVille(c.slug)} colonnes={4} />
+            <GaleriePhotos photos={photosDeVille(c.slug)} colonnes={4} defile />
           </div>
         </section>
       )}
@@ -104,6 +107,11 @@ export default function CityPage({ params }) {
       <CartesServices ville={c} />
 
       <CeQuiEstCompris compris={residentiel.compris} />
+
+      {/* Trois avis Google (les six villes d'origine, en rotation : deux
+          pages voisines ne montrent pas les mêmes). Aucun ne dit venir de
+          cette ville — data/avis-google.js. */}
+      <SectionAvis avis={avisVille(c.slug)} fond={MARINE} />
 
       <Parcours />
 
