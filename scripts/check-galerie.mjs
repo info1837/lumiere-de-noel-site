@@ -72,7 +72,8 @@ const nombre = async (f) => Number((await page.locator(".filtre", { hasText: f }
 // (résidentiel) : 29 → 32, 19 → 20, 4 → 6. c03 et c04 rejoignent les cartes
 // Place d'Armes et Modavie (même commerce = même carte).
 // 2026-11-27 : maison B = Blainville, maison D = Lorraine (une maison = une carte) : 32 → 30, 20 → 18.
-const attendus = { Tout: 30, "Résidentiel": 18, Commercial: 6, Arbres: 3, Permanent: 3 };
+// 2026-12-02, lot 3 : + Aréna Ahuntsic, parc de Mésy, sapin des condos (Commercial), Westmount (Résidentiel) : 30 → 34.
+const attendus = { Tout: 34, "Résidentiel": 19, Commercial: 9, Arbres: 3, Permanent: 3 };
 for (const [f, n] of Object.entries(attendus)) {
   const annonce = await nombre(f);
   await page.locator(".filtre", { hasText: f }).click();
@@ -115,7 +116,7 @@ console.log("\n--- 1b. Par ville / site (2026-11-24), et un alt sur chaque photo
   // Chaque <img> de la galerie décrit l'installation : ni vide, ni générique.
   const alts = await page.evaluate(() => [...document.querySelectorAll(".galerie img")].map((i) => i.getAttribute("alt") || ""));
   const vides = alts.filter((a) => a.length < 25);
-  t("🚨 chaque photo de la galerie a un vrai alt", alts.length === 107 && vides.length === 0, `${alts.length} images, ${vides.length} sans alt`);
+  t("🚨 chaque photo de la galerie a un vrai alt", alts.length === 113 && vides.length === 0, `${alts.length} images, ${vides.length} sans alt`);
   t("…aucun alt « illuminée pour les Fêtes » sans dire ce qui est posé", alts.every((a) => !/illuminée? pour les Fêtes/.test(a)), alts.filter((a) => /illuminée? pour les Fêtes/.test(a)).join(" | "));
   t("…et aucun alt en double", new Set(alts).size === alts.length, `${alts.length - new Set(alts).size} doublon(s)`);
   // Un filtre sans chantier de la saison : aucun titre, la grille d'avant.
@@ -130,7 +131,7 @@ console.log("\n--- 1b. Par ville / site (2026-11-24), et un alt sur chaque photo
   await attendre(400);
   const grande = await page.evaluate(() => { const i = document.querySelector(".visionneuse img"); return i ? decodeURIComponent(i.currentSrc || i.src) : ""; });
   t("🚨 la visionneuse montre l'entière (ni -16x9 ni -4x5)", /05-ferme-moderne-facade\.jpg/.test(grande), grande.slice(-70));
-  t("…avec le compte du chantier", /^Photo 1\/9 · Chantier 10 \/ 30/.test(await page.locator(".visionneuse__compte").innerText()), await page.locator(".visionneuse__compte").innerText());
+  t("…avec le compte du chantier", /^Photo 1\/9 · Chantier 12 \/ 34/.test(await page.locator(".visionneuse__compte").innerText()), await page.locator(".visionneuse__compte").innerText());
   await page.keyboard.press("Escape");
   await attendre(200);
 }

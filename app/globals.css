@@ -2614,6 +2614,61 @@ a[class*="cta"], button[class*="cta"], .sim-cta {
   .bande-photo { border-radius: 14px; }
 }
 
+/* ── Lot 3 (2026-12-02) : Ville de Montréal, arbres, copropriétés ─────
+   components/PartenaireVille.jsx. Chaque boîte porte sa taille (aucun
+   décalage quand l'image arrive après `load`). */
+.lot3-photo {
+  position: relative; margin: 0; overflow: hidden;
+  border-radius: 18px; background: #060E18;
+}
+.lot3-photo figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 34px 16px 13px;
+  background: linear-gradient(to top, rgba(6, 14, 24, 0.9), transparent);
+  color: #F0EADE;
+  font-family: 'Bebas Neue', 'Bebas Repli', sans-serif;
+  font-size: 19px; letter-spacing: 0.07em; line-height: 1.1;
+}
+.lot3-ville__grille {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 18px; margin-top: 36px;
+}
+.lot3-ville__nacelle { aspect-ratio: 16 / 9; }
+.lot3-ville__epinettes { height: 100%; min-height: 0; }
+.lot3-ville__vignette {
+  display: flex; align-items: center; gap: 16px; margin-top: 18px;
+  color: rgba(240, 234, 222, 0.82); font-size: 15px;
+}
+.lot3-ville__vignette p { margin: 0; }
+/* Floue : jamais plus grande qu'une vignette. */
+.lot3-ville__mesy { flex: 0 0 auto; width: 168px; aspect-ratio: 16 / 9; border-radius: 12px; }
+.lot3-ville__compact {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px; align-items: center;
+}
+.lot3-ville__photo-compacte { aspect-ratio: 16 / 9; }
+.lot3-arbres__grille {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px; margin-top: 36px; max-width: 980px; margin-inline: auto;
+}
+.lot3-arbres__principale, .lot3-arbres__large { aspect-ratio: 4 / 5; }
+.lot3-copros__corps {
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 56px; align-items: center; max-width: 980px;
+}
+.lot3-copros__photo { aspect-ratio: 4 / 5; }
+@media (max-width: 760px) {
+  .lot3-ville__grille { grid-template-columns: 1fr; gap: 12px; margin-top: 26px; }
+  .lot3-ville__epinettes { height: auto; aspect-ratio: 16 / 9; }
+  .lot3-ville__mesy { width: 132px; }
+  .lot3-ville__compact { grid-template-columns: 1fr; gap: 24px; }
+  /* Deux portraits côte à côte : la principale en grand, l'autre à côté. */
+  .lot3-arbres__grille { gap: 10px; margin-top: 26px; }
+  .lot3-arbres__principale figcaption, .lot3-arbres__large figcaption { font-size: 15px; padding: 26px 10px 10px; }
+  .lot3-copros__corps { grid-template-columns: 1fr; gap: 24px; }
+  .lot3-photo { border-radius: 14px; }
+}
+
 /* ── À propos de la ville ──────────────────────────────────────────── */
 .apropos {
   display: grid;

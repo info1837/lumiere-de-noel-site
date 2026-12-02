@@ -267,6 +267,59 @@ const SAISON_2026 = {
   }),
 };
 
+// ── LOT 3 (2026-12-02) — public/images/reel/2026/{m,k,w}NN-* ─────────────
+// scripts/preparer-photos-2026.mjs --lot 3. Mêmes trois cadrages, trois formats.
+//
+// VILLE DE MONTRÉAL (contrat municipal, Ahuntsic-Cartierville) : SITUÉES
+// (`ville: "Montréal"`) — l'alt nomme l'Aréna Ahuntsic, le parc de Mésy et la
+// Ville de Montréal ; elles ne servent donc que sur /secteur/montreal, les
+// pages de service, l'accueil et /realisations (jamais sur une autre ville).
+// Section « Fier partenaire de la Ville de Montréal » : components/PartenaireVille.jsx.
+// On dit SEULEMENT qu'on illumine des arbres pour la Ville de Montréal dans
+// Ahuntsic-Cartierville : aucun chiffre, aucune date, aucune citation, aucun
+// logo ni blason de la Ville.
+// ⚠️ m03 (parc de Mésy) est FLOUE (prise à travers un pare-brise sous la
+// pluie) : `petite: true` — vignette ou galerie seulement, jamais en tête,
+// en hero ni en grand.
+//
+// WESTMOUNT (résidentiel) : `ville: "Westmount"`, `zone: "montreal"` — une
+// ville DE l'île de Montréal (comme Mercier pour la Rive-Sud), donc permise
+// sur /secteur/montreal. Numéro civique flouté avant nous.
+const SITUEES_LOT3 = {
+  "s26-vdm-arena-nacelle": s26("m02-ville-de-montreal-arena-ahuntsic-nacelle", {
+    ville: "Montréal", largeur: 1530, hauteur: 1400,
+    legende: "Aréna Ahuntsic — pose en nacelle",
+    alt: "Notre équipe en nacelle installe les lumières dans les très hautes épinettes de l'Aréna Ahuntsic, pour la Ville de Montréal (Ahuntsic-Cartierville)",
+  }),
+  "s26-vdm-arena-epinettes": s26("m01-ville-de-montreal-arena-ahuntsic-epinettes", {
+    ville: "Montréal", largeur: 1512, hauteur: 1800,
+    legende: "Aréna Ahuntsic — épinettes de la base à la cime",
+    alt: "Deux très hautes épinettes de l'Aréna Ahuntsic enrubannées de mini-lumières blanc chaud de la base à la cime, pour la Ville de Montréal",
+  }),
+  "s26-vdm-parc-de-mesy": s26("m03-ville-de-montreal-parc-de-mesy", {
+    ville: "Montréal", largeur: 1560, hauteur: 1230, petite: true,
+    legende: "Parc de Mésy",
+    alt: "Épinettes du parc de Mésy illuminées de mini-lumières blanc chaud à la tombée du jour, pour la Ville de Montréal",
+  }),
+  "s26-westmount-arbre": s26("w02-arbre-branche-par-branche", {
+    ville: "Westmount", zone: "montreal", largeur: 1512, hauteur: 1805,
+    legende: "Westmount, arbre illuminé branche par branche",
+    alt: "Arbre illuminé branche par branche à Westmount : le tronc et chaque branche maîtresse enrubannés de mini-lumières blanc chaud, devant une maison de pierre",
+  }),
+  "s26-westmount-arbre-large": s26("w01-arbre-branche-par-branche-large", {
+    ville: "Westmount", zone: "montreal", largeur: 1512, hauteur: 1478,
+    legende: "Westmount, vue d'ensemble",
+    alt: "Vue d'ensemble à Westmount : l'arbre enrubanné du pied du tronc aux branches maîtresses, à côté de l'escalier et de la façade de pierre",
+  }),
+};
+
+// Commercial, lot 3 : GÉNÉRIQUE (aucune ville donnée).
+SAISON_2026["s26-condos-sapin"] = s26("k01-condos-sapin-decore", {
+  largeur: 1053, hauteur: 1447,
+  legende: "Sapin décoré au complet, projet de condominiums",
+  alt: "Grand sapin décoré au complet entre des immeubles de condominiums : mini-lumières blanc chaud serrées sur toutes les branches et grosses boules rouges",
+});
+
 const GENERIQUES = {
   ...SAISON_2026,
   ...GENERIQUES_2026,
@@ -365,7 +418,7 @@ const AVANT = {
   },
 };
 
-export const PHOTOS = { ...SITUEES, ...SITUEES_2026, ...GENERIQUES, ...AVANT };
+export const PHOTOS = { ...SITUEES, ...SITUEES_2026, ...SITUEES_LOT3, ...GENERIQUES, ...AVANT };
 
 /** Les clés qui sont des simulations, pas des photos de chantier. */
 export const CLES_SIMULATION = Object.keys(AVANT);

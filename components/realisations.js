@@ -52,6 +52,17 @@ const BRUTS = [
   // du groupe, « Vieux-Montréal », qui la porte (check-photos §9).
   { id: "vm-nelligan", saison: 2026, groupe: "Vieux-Montréal", categorie: "Commercial", etiquette: "Hôtel Nelligan — entrée et jardinières", photos: ["s26-nelligan-face", "s26-nelligan-angle"] },
   { id: "vm-mama-c", saison: 2026, groupe: "Vieux-Montréal", categorie: "Commercial", etiquette: "Mama C, cuisine grecque — jardinières de fenêtres", photos: ["s26-mama-c-facade", "s26-mama-c-jardiniere"] },
+  // ── Saison 2026 — lot 3 (2026-12-02) ─────────────────────────────────────
+  // Ville de Montréal (contrat municipal, Ahuntsic-Cartierville) : un site =
+  // une carte. Le groupe porte « Ville de Montréal » ; les photos sont SITUÉES
+  // à Montréal. Deux cartes : aucune vedette pleine largeur, et la photo floue
+  // du parc de Mésy (m03) reste une carte ordinaire, jamais en grand.
+  { id: "vdm-arena-ahuntsic", saison: 2026, groupe: "Ville de Montréal, Ahuntsic-Cartierville", categorie: "Commercial", etiquette: "Aréna Ahuntsic — épinettes enrubannées, pose en nacelle", photos: ["s26-vdm-arena-nacelle", "s26-vdm-arena-epinettes"] },
+  { id: "vdm-parc-de-mesy", saison: 2026, groupe: "Ville de Montréal, Ahuntsic-Cartierville", categorie: "Commercial", etiquette: "Parc de Mésy — épinettes illuminées", photos: ["s26-vdm-parc-de-mesy"] },
+  // Westmount : photos SITUÉES (ville de l'île, zone « montreal »).
+  { id: "westmount-arbre", saison: 2026, groupe: "Westmount", categorie: "Résidentiel", etiquette: "Westmount, arbre illuminé branche par branche", photos: ["s26-westmount-arbre", "s26-westmount-arbre-large"] },
+  // Copropriétés (générique, aucune ville) : « Saison 2026 — autres propriétés ».
+  { id: "s26-condos-sapin", saison: 2026, categorie: "Commercial", etiquette: "Sapin décoré au complet, projet de condominiums", photos: ["s26-condos-sapin"] },
   { id: "s26-ferme-moderne", saison: 2026, categorie: "Résidentiel", etiquette: "Ferme moderne — Sainte-Anne-des-Plaines", photos: ["s26-ferme-facade", "s26-ferme-galerie", "ste-anne-01"] },
   { id: "s26-balcon", saison: 2026, categorie: "Résidentiel", etiquette: "Balcon et pignon de pierre — Terrebonne", photos: ["s26-balcon", "terrebonne-01"] },
 
@@ -107,9 +118,10 @@ const parId = Object.fromEntries(BRUTS.map((c) => [c.id, avecAjouts(c)]));
 // Vieux-Montréal (2026-11-26) : Nelligan, Place d'Armes, Modavie, Mama C,
 // puis Kyo. Cinq cartes : le Nelligan en vedette.
 const ORDRE_2026 = [
-  "vm-nelligan", "vm-hotel-place-d-armes", "vm-modavie", "vm-mama-c", "vm-kyo", "blainville-2026",
+  "vm-nelligan", "vm-hotel-place-d-armes", "vm-modavie", "vm-mama-c", "vm-kyo",
+  "vdm-arena-ahuntsic", "vdm-parc-de-mesy", "blainville-2026",
   "s26-balcon", "terrebonne-sapin", "lorraine-2026", "s26-ferme-moderne",
-  "saint-valentin-2026", "beaconsfield-2026", "lery",
+  "saint-valentin-2026", "beaconsfield-2026", "westmount-arbre", "lery",
 ];
 // Photos d'appareil EN TÊTE d'une carte 2026 (couverture), devant les images
 // tirées des vidéos et du drone :

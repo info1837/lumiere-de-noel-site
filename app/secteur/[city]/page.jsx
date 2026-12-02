@@ -6,6 +6,7 @@ import {
 } from "@/components/sections";
 import { PHOTOS, cityHeroPhoto, photosDeVille } from "@/components/photos";
 import GaleriePhotos from "@/components/GaleriePhotos";
+import { PartenaireVilleMontreal, ArbresBrancheParBranche } from "@/components/PartenaireVille";
 import { SectionTag, SectionTitle } from "@/components/ui";
 import { MARINE_PROFOND } from "@/components/sections";
 import { cities, findCity, inCity, findService } from "@/components/data";
@@ -85,6 +86,12 @@ export default function CityPage({ params }) {
           </div>
         </section>
       )}
+
+      {/* Montréal, lot 3 (2026-12-02) : les arbres de la Ville de Montréal
+          (Ahuntsic-Cartierville), puis le résidentiel — l'arbre de Westmount,
+          une ville de l'île (photos SITUÉES, zone « montreal »). */}
+      {c.slug === "montreal" && <PartenaireVilleMontreal />}
+      {c.slug === "montreal" && <ArbresBrancheParBranche tag="Résidentiel à Montréal" />}
 
       {/* Montréal : les commerces du Vieux-Montréal ont leur page. */}
       {c.slug === "montreal" && (

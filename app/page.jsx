@@ -11,6 +11,7 @@ import { lireDisponibilites, messageRarete } from "@/lib/disponibilites";
 import { CTAButton, SectionTag, SectionTitle, FaqAccordion } from "@/components/ui";
 import { PHOTOS, paireAvantApres } from "@/components/photos";
 import { CadreAmpouleOffre } from "@/components/CadreAmpoule";
+import { PartenaireVilleMontreal } from "@/components/PartenaireVille";
 import { faqHome, faqRabaisOctobre, company, homeVitrine, navy, creme } from "@/components/data";
 
 // Le canonical de l'accueil vit ICI, pas dans le layout racine (voir le
@@ -125,6 +126,11 @@ export default async function Home() {
           </p>
         </div>
       </section>
+
+      {/* ── 2b · Bande de confiance : Ville de Montréal (lot 3, 2026-12-02) ──
+          Une ligne, une photo (la nacelle à l'Aréna Ahuntsic), un lien vers
+          la page commerciale. Image après `load` (PartenaireVille.jsx). */}
+      <PartenaireVilleMontreal compact fond="#060E18" />
 
       {/* ── 3 · Le simulateur, et rien d'autre dans la section ──────────
           C'est la signature de la page. Lui donner un voisin, c'est lui

@@ -4,6 +4,7 @@
 //   node scripts/preparer-photos-2026.mjs <dossier des originaux> [--apercu <dossier>]
 //   (npm run images:2026 -- ~/Downloads/lumiere-header/photos/nouvelles)
 //   lot 2 : npm run images:2026 -- ~/Downloads/lumiere-header/photos/nouvelles-2 --lot 2
+//   lot 3 : npm run images:2026 -- ~/Downloads/lumiere-header/photos/nouvelles-3 --lot 3
 //
 // Les originaux (JPEG de l'appareil, 2 576 px) ne sont PAS dans le dépôt.
 // Ce script est la trace exacte de ce qu'on leur a fait, et rien d'autre :
@@ -170,6 +171,59 @@ export const PHOTOS_2026_LOT2 = [
   },
 ];
 
+// ── LOT 3 (2026-12-02) : ~/Downloads/lumiere-header/photos/nouvelles-3 ─────
+//   node scripts/preparer-photos-2026.mjs <dossier nouvelles-3> --lot 3
+// Originaux iPhone déjà nettoyés AVANT nous (numéro civique de Westmount
+// flouté, objets retirés, recadrés) — on n'y retouche rien de cela. Petits
+// (1 053 à 2 016 px) : rien n'est agrandi. Ce qu'on fait en plus :
+//   · m02 (la nacelle à l'Aréna Ahuntsic) : le téléphone et le site web de
+//     l'entreprise de grue, lisibles sur la portière et sur la flèche, sont
+//     FLOUTÉS ; l'ENTIÈRE est recadrée entre x = 320 et 1 850 : à gauche, une
+//     personne debout (de dos, capuchon) ; à droite, un abribus dont l'affiche
+//     montre un visage, et une voiture dont la plaque dépasse ;
+//   · m03 (parc de Mésy) est floue (pare-brise sous la pluie) : on ne la
+//     « répare » pas — elle ne sert qu'en petit (voir components/photos.js).
+// Aucun visage, passant, numéro civique ni plaque lisible ne reste.
+export const PHOTOS_2026_LOT3 = [
+  {
+    n: "m01", nom: "m01-ville-de-montreal-arena-ahuntsic-epinettes",
+    entiere: null,
+    paysage: [0, 250, 1512, h169(1512)],
+    portrait: [36, 0, 1440, 1800],
+  },
+  {
+    n: "m02", nom: "m02-ville-de-montreal-arena-ahuntsic-nacelle",
+    flous: [[1160, 1084, 66, 26], [1212, 868, 28, 114]],
+    entiere: [320, 0, 1530, 1400],
+    paysage: [320, 360, 1530, h169(1530)],
+    portrait: [560, 0, 1120, 1400],
+  },
+  {
+    n: "m03", nom: "m03-ville-de-montreal-parc-de-mesy",
+    entiere: null,
+    paysage: [0, 150, 1560, h169(1560)],
+    portrait: [400, 0, 984, 1230],
+  },
+  {
+    n: "k01", nom: "k01-condos-sapin-decore",
+    entiere: null,
+    paysage: [0, 560, 1053, h169(1053)],
+    portrait: [0, 100, 1053, h45(1053) - 1],
+  },
+  {
+    n: "w01", nom: "w01-arbre-branche-par-branche-large",
+    entiere: null,
+    paysage: [0, 600, 1512, h169(1512)],
+    portrait: [150, 0, 1182, 1478],
+  },
+  {
+    n: "w02", nom: "w02-arbre-branche-par-branche",
+    entiere: null,
+    paysage: [0, 500, 1512, h169(1512)],
+    portrait: [34, 0, 1444, 1805],
+  },
+];
+
 // ── La courbe de 07 et 08 ────────────────────────────────────────────────
 // y = x + a · x · (1 − x)^4 · pied(x), sur la LUMINANCE (0..1).
 //   · (1 − x)^4 : le gain s'éteint dans les hautes lumières — une ampoule à
@@ -248,7 +302,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   fs.mkdirSync(dossier, { recursive: true });
   const fichiers = fs.readdirSync(source);
   const iLot = process.argv.indexOf("--lot");
-  const liste = iLot > 0 && process.argv[iLot + 1] === "2" ? PHOTOS_2026_LOT2 : PHOTOS_2026;
+  const lot = iLot > 0 ? process.argv[iLot + 1] : "1";
+  const liste = lot === "3" ? PHOTOS_2026_LOT3 : lot === "2" ? PHOTOS_2026_LOT2 : PHOTOS_2026;
   for (const p of liste) {
     const f = fichiers.find((x) => x.startsWith(`${p.n}-`) && /\.jpe?g$/i.test(x));
     if (!f) { console.error(`✖ original introuvable pour ${p.nom}`); process.exit(1); }

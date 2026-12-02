@@ -45,7 +45,7 @@ const VILLES = [
   "Ste-Anne", "Saint-Donat", "St-Donat", "Stratford", "Léry", "Mercier",
   "Magog", "Granby", "Sherbrooke", "Longueuil", "Boucherville", "Repentigny",
   "Mascouche", "Bois-des-Filion", "Rosemère", "Lorraine", "Boisbriand",
-  "Sainte-Thérèse", "Rive-Sud", "Rive-Nord",
+  "Sainte-Thérèse", "Rive-Sud", "Rive-Nord", "Westmount",
 ];
 const nommeUneVille = (txt) =>
   VILLES.filter((v) => txt && txt.includes(v));

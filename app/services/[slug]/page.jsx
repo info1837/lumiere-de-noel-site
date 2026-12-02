@@ -9,6 +9,7 @@ import { services, findService, serviceArea, serviceOptions } from "@/components
 import { MONTAGES } from "@/lib/hero-media";
 import GaleriePhotos from "@/components/GaleriePhotos";
 import { PHOTOS } from "@/components/photos";
+import { PartenaireVilleMontreal, ArbresBrancheParBranche, Coproprietes } from "@/components/PartenaireVille";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -59,6 +60,7 @@ export default function ServicePage({ params }) {
   // Page commerciale : le hero vidéo du Vieux-Montréal (lib/hero-media.js),
   // et la ligne de positionnement, une seule fois, vers /secteur/vieux-montreal.
   const commercial = s.slug === "lumieres-de-noel-commercial";
+  const residentiel = s.slug === "lumieres-de-noel-residentiel";
 
   return (
     <>
@@ -82,6 +84,10 @@ export default function ServicePage({ params }) {
 
       {s.ambiances && <SectionAmbiances />}
 
+      {/* Lot 3 (2026-12-02) : haut de la page commerciale, juste après l'intro
+          du hero. Images après `load` (components/PartenaireVille.jsx). */}
+      {commercial && <PartenaireVilleMontreal fond={MARINE_PROFOND} />}
+
       <BandePhotos cles={s.bande || []} />
 
       {/* Galerie au format naturel sous la bande (page commerciale, 2026-11-26) :
@@ -94,6 +100,12 @@ export default function ServicePage({ params }) {
           </div>
         </section>
       )}
+
+      {/* Lot 3 : copropriétés (k01). */}
+      {commercial && <Coproprietes />}
+
+      {/* Lot 3 : l'arbre de Westmount, branche par branche (w02, w01). */}
+      {residentiel && <ArbresBrancheParBranche fond={MARINE_PROFOND} />}
 
       {commercial && (
         <LienVieuxMontreal
