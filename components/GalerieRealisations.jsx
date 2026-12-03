@@ -93,7 +93,8 @@ function CarteChantier({ chantier, rang, forme = "large", onOuvrir }) {
             sizes={TAILLES[forme]}
             portraitSi={forme === "large" ? null : TELEPHONE} paysageSi={PLUS_LARGE}
             priority={rang < 2 && k === 0}
-            className={`chantier__img${k === p ? " est-active" : ""}`} />
+            className={`chantier__img${k === p ? " est-active" : ""}`}
+            style={ph.petite ? { objectFit: "scale-down" } : undefined} />
         ))}
       </button>
       {n > 1 && (
@@ -114,10 +115,10 @@ function CarteChantier({ chantier, rang, forme = "large", onOuvrir }) {
 // les chantiers « Arbres » restent sous « Tout ». Une étiquette = une règle.
 export const FILTRES_REALISATIONS = [
   { nom: "Tout", garde: () => true },
-  { nom: "Résidentiel", garde: (c) => c.categorie === "Résidentiel" },
-  { nom: "Commercial", garde: (c) => c.categorie === "Commercial" },
+  { nom: "Résidentiel", garde: (c) => (c.categories || [c.categorie]).includes("Résidentiel") },
+  { nom: "Commercial", garde: (c) => (c.categories || [c.categorie]).includes("Commercial") },
   { nom: "Ville de Montréal", garde: (c) => /^Ville de Montréal/.test(c.groupe || "") },
-  { nom: "Éclairage permanent", garde: (c) => c.categorie === "Permanent" },
+  { nom: "Éclairage permanent", garde: (c) => (c.categories || [c.categorie]).includes("Permanent") },
 ];
 // 12 cartes, puis « Voir plus » (12 de plus à chaque fois). Les cartes
 // suivantes restent dans le HTML (`hidden`) : robots et check:usage les
@@ -281,7 +282,7 @@ export default function GalerieRealisations({ chantiers }) {
             ) : (
               <Image key={photo.cle} src={photo.src} alt={photo.alt} fill sizes="100vw"
                 placeholder={flouDe(photo.src) ? "blur" : "empty"} blurDataURL={flouDe(photo.src)}
-                style={{ objectFit: "contain" }} />
+                style={{ objectFit: photo.petite ? "scale-down" : "contain" }} />
             )}
           </div>
           <div className="visionneuse__barre">

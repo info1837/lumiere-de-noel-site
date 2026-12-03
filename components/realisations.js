@@ -63,6 +63,10 @@ const BRUTS = [
   { id: "westmount-arbre", saison: 2026, groupe: "Westmount", categorie: "Résidentiel", etiquette: "Westmount, arbre illuminé branche par branche", photos: ["s26-westmount-arbre", "s26-westmount-arbre-large"] },
   // Copropriétés (générique, aucune ville) : « Saison 2026 — autres propriétés ».
   { id: "s26-condos-sapin", saison: 2026, categorie: "Commercial", etiquette: "Sapin décoré au complet, projet de condominiums", photos: ["s26-condos-sapin"] },
+  // Lot 4 (2026-12-02) : UNE propriété, DEUX services (générique, aucune ville).
+  // `categories` : la carte compte une fois, mais sort sous « Résidentiel » ET
+  // « Éclairage permanent » (FILTRES_REALISATIONS lit `categories`).
+  { id: "s26-sapin-permanent", saison: 2026, categorie: "Résidentiel", categories: ["Résidentiel", "Permanent"], etiquette: "Sapin géant illuminé + éclairage permanent, même propriété", photos: ["s26-sapin-geant-permanent", "s26-permanent-rose"] },
   { id: "s26-ferme-moderne", saison: 2026, categorie: "Résidentiel", etiquette: "Ferme moderne — Sainte-Anne-des-Plaines", photos: ["s26-ferme-facade", "s26-ferme-galerie", "ste-anne-01"] },
   { id: "s26-balcon", saison: 2026, categorie: "Résidentiel", etiquette: "Balcon et pignon de pierre — Terrebonne", photos: ["s26-balcon", "terrebonne-01"] },
 
@@ -157,6 +161,8 @@ export const CHANTIERS = ORDONNES.map((c) => ({
     portrait: PHOTOS[cle]?.portrait || null,
     alt: PHOTOS[cle]?.alt,
     ville: PHOTOS[cle]?.ville || null,
+    // Petite photo (p01, 990 × 388) : affichée entière, jamais agrandie.
+    petite: !!PHOTOS[cle]?.petite,
     ...(c.couleurs ? { couleur: c.couleurs[i] } : {}),
   })),
 }));

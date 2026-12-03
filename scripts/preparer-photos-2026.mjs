@@ -5,6 +5,7 @@
 //   (npm run images:2026 -- ~/Downloads/lumiere-header/photos/nouvelles)
 //   lot 2 : npm run images:2026 -- ~/Downloads/lumiere-header/photos/nouvelles-2 --lot 2
 //   lot 3 : npm run images:2026 -- ~/Downloads/lumiere-header/photos/nouvelles-3 --lot 3
+//   lot 4 : npm run images:2026 -- ~/Downloads/lumiere-header/photos/nouvelles-4 --lot 4
 //
 // Les originaux (JPEG de l'appareil, 2 576 px) ne sont PAS dans le dépôt.
 // Ce script est la trace exacte de ce qu'on leur a fait, et rien d'autre :
@@ -224,6 +225,29 @@ export const PHOTOS_2026_LOT3 = [
   },
 ];
 
+// Lot 4 (2026-12-02) : UNE propriété, deux services — l'éclairage permanent
+// sous la ligne de toit ET le sapin géant illuminé du pied à la cime.
+//   node scripts/preparer-photos-2026.mjs <dossier nouvelles-4> --lot 4
+// Originaux déjà nettoyés (numéro civique flouté, personne retirée) : on ne
+// les retouche pas. p01 (990 × 388) n'existe qu'ENTIÈRE : jamais recadrée,
+// jamais agrandie, vignette seulement.
+export const PHOTOS_2026_LOT4 = [
+  {
+    n: "p02", nom: "p02-sapin-geant-et-eclairage-permanent-chantier",
+    entiere: null,
+    // 16:9 : la cime du sapin (y ≈ 70) reste dans le cadre.
+    paysage: [0, 60, 2016, h169(2016)],
+    // 4:5 (téléphone) : le sapin entier, l'échelle et le camion.
+    portrait: [950, 0, 1066, 1332],
+  },
+  {
+    n: "p01", nom: "p01-eclairage-permanent-maison-pierre",
+    entiere: null,
+    paysage: null,
+    portrait: null,
+  },
+];
+
 // ── La courbe de 07 et 08 ────────────────────────────────────────────────
 // y = x + a · x · (1 − x)^4 · pied(x), sur la LUMINANCE (0..1).
 //   · (1 − x)^4 : le gain s'éteint dans les hautes lumières — une ampoule à
@@ -303,7 +327,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const fichiers = fs.readdirSync(source);
   const iLot = process.argv.indexOf("--lot");
   const lot = iLot > 0 ? process.argv[iLot + 1] : "1";
-  const liste = lot === "3" ? PHOTOS_2026_LOT3 : lot === "2" ? PHOTOS_2026_LOT2 : PHOTOS_2026;
+  const liste = lot === "4" ? PHOTOS_2026_LOT4 : lot === "3" ? PHOTOS_2026_LOT3 : lot === "2" ? PHOTOS_2026_LOT2 : PHOTOS_2026;
   for (const p of liste) {
     const f = fichiers.find((x) => x.startsWith(`${p.n}-`) && /\.jpe?g$/i.test(x));
     if (!f) { console.error(`✖ original introuvable pour ${p.nom}`); process.exit(1); }

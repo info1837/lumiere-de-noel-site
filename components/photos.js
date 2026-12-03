@@ -320,6 +320,24 @@ SAISON_2026["s26-condos-sapin"] = s26("k01-condos-sapin-decore", {
   alt: "Grand sapin décoré au complet entre des immeubles de condominiums : mini-lumières blanc chaud serrées sur toutes les branches et grosses boules rouges",
 });
 
+// Lot 4 (2026-12-02) : UNE propriété, deux services — l'éclairage
+// architectural permanent sous la ligne de toit ET le sapin géant illuminé.
+// Génériques : ni ville ni hauteur (non fournies, jamais inventées).
+SAISON_2026["s26-sapin-geant-permanent"] = s26("p02-sapin-geant-et-eclairage-permanent-chantier", {
+  largeur: 2016, hauteur: 1332,
+  legende: "Sapin géant illuminé + éclairage permanent, même propriété",
+  alt: "Au crépuscule, une très grande épinette illuminée de mini-lumières blanc chaud du pied à la cime, à côté d'une maison de pierre dont la ligne de toit et les pignons portent un éclairage architectural permanent DEL ; notre camion et notre échelle à l'avant-plan",
+});
+// p01 : 990 × 388, ENTIÈRE seulement (aucun recadrage) — vignette ou détail,
+// jamais en tête ni étirée au-delà de sa largeur réelle (`petite`).
+SAISON_2026["s26-permanent-rose"] = {
+  src: `${S26}p01-eclairage-permanent-maison-pierre.jpg`,
+  saison: 2026,
+  largeur: 990, hauteur: 388, petite: true,
+  legende: "Éclairage permanent, en rose chaud",
+  alt: "Éclairage architectural permanent DEL posé sous la ligne de toit et le long des pignons d'une maison de pierre, réglé en rose chaud",
+};
+
 const GENERIQUES = {
   ...SAISON_2026,
   ...GENERIQUES_2026,

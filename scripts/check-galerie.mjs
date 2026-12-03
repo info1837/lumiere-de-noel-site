@@ -82,7 +82,9 @@ const nombre = async (f) => Number((await page.locator(".filtre", { hasText: f }
 // 2026-12-02 (finition mobile) : filtres Tout, Résidentiel, Commercial, Ville de
 // Montréal, Éclairage permanent (« Arbres » retiré — ses 3 chantiers restent sous
 // Tout). 12 cartes, puis « Voir plus » : les autres restent dans le DOM (`hidden`).
-const attendus = { Tout: 34, "Résidentiel": 19, Commercial: 9, "Ville de Montréal": 2, "Éclairage permanent": 3 };
+// 2026-12-02, lot 4 : + « Sapin géant illuminé + éclairage permanent » — UNE carte (Tout 35),
+// sous Résidentiel (20) ET Éclairage permanent (4) grâce à `categories`.
+const attendus = { Tout: 35, "Résidentiel": 20, Commercial: 9, "Ville de Montréal": 2, "Éclairage permanent": 4 };
 for (const [f, n] of Object.entries(attendus)) {
   const annonce = await nombre(f);
   await page.locator(".filtre", { hasText: f }).click();
@@ -95,7 +97,7 @@ for (const [f, n] of Object.entries(attendus)) {
 await page.locator(".filtre", { hasText: "Tout" }).click();
 await attendre(150);
 for (let i = 0; i < 4 && await page.locator(".galerie__plus button").count(); i++) { await page.locator(".galerie__plus button").click(); await attendre(150); }
-t("« Voir plus » finit par montrer les 34 chantiers", await page.locator(".galerie__item:not([hidden])").count() === 34);
+t("« Voir plus » finit par montrer les 35 chantiers", await page.locator(".galerie__item:not([hidden])").count() === 35);
 await page.locator(".filtre", { hasText: "Tout" }).click();
 await attendre(150);
 const srcs = await page.evaluate(() => [...document.querySelectorAll(".chantier img")].map((i) => new URL(i.currentSrc || i.src).searchParams.get("url") || i.src));
@@ -103,7 +105,7 @@ t("🚨 aucune photo dans deux cartes", new Set(srcs).size === srcs.length, `${s
 for (const [id, n] of [["chocolaterie", 2], ["saint-donat", 3], ["toutes-les-ambiances", 3],
   ["blainville-2026", 9], ["s26-ferme-moderne", 9], ["lorraine-2026", 9], ["s26-balcon", 8],
   ["lery", 7], ["vm-kyo", 5], ["vm-modavie", 7], ["vm-hotel-place-d-armes", 5],
-  ["vm-nelligan", 2], ["vm-mama-c", 2], ["s26-victorienne", 1]]) {
+  ["vm-nelligan", 2], ["vm-mama-c", 2], ["s26-victorienne", 1], ["s26-sapin-permanent", 2]]) {
   const k = await page.locator(`[data-chantier="${id}"] img`).count();
   t(`« ${id} » réunit ${n} photos`, k === n, `${k}`);
 }
@@ -131,13 +133,16 @@ console.log("\n--- 1b. Par ville / site (2026-11-24), et un alt sur chaque photo
   // Chaque <img> de la galerie décrit l'installation : ni vide, ni générique.
   const alts = await page.evaluate(() => [...document.querySelectorAll(".galerie img")].map((i) => i.getAttribute("alt") || ""));
   const vides = alts.filter((a) => a.length < 25);
-  t("🚨 chaque photo de la galerie a un vrai alt", alts.length === 113 && vides.length === 0, `${alts.length} images, ${vides.length} sans alt`);
+  t("🚨 chaque photo de la galerie a un vrai alt", alts.length === 115 && vides.length === 0, `${alts.length} images, ${vides.length} sans alt`);
   t("…aucun alt « illuminée pour les Fêtes » sans dire ce qui est posé", alts.every((a) => !/illuminée? pour les Fêtes/.test(a)), alts.filter((a) => /illuminée? pour les Fêtes/.test(a)).join(" | "));
   t("…et aucun alt en double", new Set(alts).size === alts.length, `${alts.length - new Set(alts).size} doublon(s)`);
   // Un filtre sans chantier de la saison : aucun titre, la grille d'avant.
   await page.locator(".filtre", { hasText: "Éclairage permanent" }).click();
   await attendre(150);
-  t("« Permanent » : aucun titre de groupe", await page.locator(".galerie__titre").count() === 0);
+  // Lot 4 : la carte sapin + permanent (saison 2026) donne au filtre un groupe
+  // « Saison 2026 — autres propriétés », puis les réalisations précédentes.
+  const titresPerm = await page.locator(".galerie__titre").evaluateAll((h) => h.map((x) => x.childNodes[0].textContent.trim()));
+  t("« Éclairage permanent » : la carte 2026 puis les réalisations précédentes", titresPerm.join(" | ") === "Saison 2026 — autres propriétés | Réalisations précédentes" && await page.locator('[data-chantier="s26-sapin-permanent"]').count() === 1, titresPerm.join(" | "));
   await page.locator(".filtre", { hasText: "Tout" }).click();
   await attendre(150);
   for (let i = 0; i < 4 && await page.locator(".galerie__plus button").count(); i++) { await page.locator(".galerie__plus button").click(); await attendre(150); }
@@ -147,7 +152,7 @@ console.log("\n--- 1b. Par ville / site (2026-11-24), et un alt sur chaque photo
   await attendre(400);
   const grande = await page.evaluate(() => { const i = document.querySelector(".visionneuse img"); return i ? decodeURIComponent(i.currentSrc || i.src) : ""; });
   t("🚨 la visionneuse montre l'entière (ni -16x9 ni -4x5)", /05-ferme-moderne-facade\.jpg/.test(grande), grande.slice(-70));
-  t("…avec le compte du chantier", /^Photo 1\/9 · Chantier 12 \/ 34/.test(await page.locator(".visionneuse__compte").innerText()), await page.locator(".visionneuse__compte").innerText());
+  t("…avec le compte du chantier", /^Photo 1\/9 · Chantier 12 \/ 35/.test(await page.locator(".visionneuse__compte").innerText()), await page.locator(".visionneuse__compte").innerText());
   await page.keyboard.press("Escape");
   await attendre(200);
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { SectionTag, SectionTitle } from "@/components/ui";
 import PhotoCadree from "@/components/PhotoCadree";
 import ApresChargement from "@/components/ApresChargement";
@@ -28,7 +29,7 @@ export const TITRE_VILLE_MONTREAL = "Fier partenaire de la Ville de Montréal";
 const LIGNE_VILLE_MONTREAL = "Illumination des espaces publics d'Ahuntsic-Cartierville : Aréna Ahuntsic et parc de Mésy.";
 
 /** Une photo du registre dans une boîte à taille fixée par le CSS, après `load`. */
-function Photo({ cle, sizes, portraitSi = null, format = "paysage", legende = true, className = "" }) {
+function Photo({ cle, sizes, portraitSi = null, format = "paysage", legende = true, texte = null, className = "" }) {
   const p = PHOTOS[cle];
   if (!p) return null;
   const repli = (format === "portrait" ? p.portrait : p.paysage) || p.src;
@@ -39,7 +40,7 @@ function Photo({ cle, sizes, portraitSi = null, format = "paysage", legende = tr
       }>
         <PhotoCadree photo={p} format={format} portraitSi={portraitSi} sizes={sizes} />
       </ApresChargement>
-      {legende && p.legende && <figcaption>{p.legende}</figcaption>}
+      {legende && (texte || p.legende) && <figcaption>{texte || p.legende}</figcaption>}
     </figure>
   );
 }
@@ -93,7 +94,9 @@ export function PartenaireVilleMontreal({ fond = "#0A1524", compact = false }) {
   );
 }
 
-export function ArbresBrancheParBranche({ fond = "#060E18", tag = "Arbres" }) {
+// `sapin` (lot 4, service résidentiel seulement) : la très grande épinette
+// illuminée du pied à la cime (p02) à côté de l'arbre de Westmount.
+export function ArbresBrancheParBranche({ fond = "#060E18", tag = "Arbres", sapin = false }) {
   return (
     <section className="lot3-arbres" style={{ background: fond }} aria-labelledby="branche-par-branche">
       <div className="container">
@@ -104,11 +107,17 @@ export function ArbresBrancheParBranche({ fond = "#060E18", tag = "Arbres" }) {
             Le tronc et chaque branche maîtresse enrubannés un à un : l&apos;arbre se dessine dans la nuit, même sans ses feuilles.
           </p>
         </div>
-        <div className="lot3-arbres__grille">
+        <div className={`lot3-arbres__grille${sapin ? " lot3-arbres__grille--sapin" : ""}`}>
           <Photo cle="s26-westmount-arbre" format="portrait" className="lot3-arbres__principale"
-            sizes="(max-width: 760px) 100vw, 560px" />
+            sizes={sapin ? "(max-width: 760px) 50vw, 380px" : "(max-width: 760px) 100vw, 560px"} />
           <Photo cle="s26-westmount-arbre-large" format="portrait" className="lot3-arbres__large"
-            sizes="(max-width: 760px) 100vw, 560px" />
+            sizes={sapin ? "(max-width: 760px) 50vw, 380px" : "(max-width: 760px) 100vw, 560px"} />
+          {sapin && (
+            /* Bureau : une 3e colonne en 4:5 ; téléphone : pleine rangée en 16:9. */
+            <Photo cle="s26-sapin-geant-permanent" format="paysage" portraitSi="(min-width: 761px)"
+              className="lot3-arbres__sapin" texte="Très grande épinette illuminée du pied à la cime"
+              sizes="(max-width: 760px) 100vw, 380px" />
+          )}
         </div>
       </div>
     </section>
@@ -129,6 +138,52 @@ export function Coproprietes({ fond = "#060E18" }) {
           <p className="section-phrase" style={{ margin: 0, textAlign: "left" }}>
             Sapins des espaces communs, entrées et façades d&apos;immeubles : on conçoit, on installe, on entretient pendant la saison et on retire en janvier, avec un seul interlocuteur.
           </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// =============================================================================
+// Lot 4 (2026-12-02) : une propriété, deux services — page du permanent
+// =============================================================================
+// p02 en grand (le chantier entier : sapin géant + DEL permanentes, notre
+// camion et notre échelle), p01 à côté en DÉTAIL. p01 fait 990 × 388 : elle
+// s'affiche à son format, entière, jamais plus large que 990 px (`petite`).
+// Images après `load` (ApresChargement), comme les autres blocs sous un hero.
+export function MemeProprieteDeuxServices({ fond = "#060E18" }) {
+  const rose = PHOTOS["s26-permanent-rose"];
+  return (
+    <section className="lot4-meme" style={{ background: fond }} aria-labelledby="meme-equipe">
+      <div className="container">
+        <div className="section-entete">
+          <SectionTag dark>Une propriété, deux services</SectionTag>
+          <SectionTitle light id="meme-equipe" style={{ margin: "0 auto 14px" }}>Du permanent au sapin, la même équipe</SectionTitle>
+          <p className="section-phrase" style={{ margin: "0 auto" }}>
+            La même équipe installe l&apos;éclairage permanent et le décor de Noël : sur cette propriété,
+            les DEL permanentes sous la ligne de toit et le sapin géant illuminé du pied à la cime.
+          </p>
+        </div>
+        <div className="lot4-meme__grille">
+          {/* L'entière (2016 × 1332, déjà 3:2) partout : le sapin ET la maison. */}
+          <Photo cle="s26-sapin-geant-permanent" format="entiere" className="lot4-meme__principale"
+            texte="La même équipe : éclairage permanent sur la maison, sapin géant pour les Fêtes"
+            sizes="(max-width: 760px) 100vw, 760px" />
+          {rose && (
+            <figure className="lot4-meme__detail">
+              {/* La boîte réserve la place (990 × 388) : aucun décalage à l'arrivée. */}
+              <div className="lot4-meme__cadre" style={{ aspectRatio: `${rose.largeur} / ${rose.hauteur}`, maxWidth: rose.largeur }}>
+              <ApresChargement reserve={
+                <noscript><img src={rose.src} alt={rose.alt} width={rose.largeur} height={rose.hauteur} loading="lazy" style={{ width: "100%", height: "auto" }} /></noscript>
+              }>
+                <Image src={rose.src} alt={rose.alt} width={rose.largeur} height={rose.hauteur}
+                  sizes="(max-width: 760px) 100vw, 400px"
+                  style={{ width: "100%", maxWidth: rose.largeur, height: "auto", display: "block" }} />
+              </ApresChargement>
+              </div>
+              <figcaption>Le détail : l&apos;éclairage permanent sous la ligne de toit, réglé en rose chaud</figcaption>
+            </figure>
+          )}
         </div>
       </div>
     </section>
