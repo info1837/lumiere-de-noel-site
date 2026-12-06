@@ -338,6 +338,56 @@ SAISON_2026["s26-permanent-rose"] = {
   alt: "Éclairage architectural permanent DEL posé sous la ligne de toit et le long des pignons d'une maison de pierre, réglé en rose chaud",
 };
 
+// ── LOT 5 (2026-12-06) — public/images/reel/2026/{t,j,h}NN-* ─────────────
+// scripts/preparer-photos-2026.mjs --lot 5. Trois chantiers, six photos.
+//
+// RESTAURANT LE VIEUX TERREBONNE (commercial) : SITUÉES (`ville: "Terrebonne"`,
+// `zone: "terrebonne"` — c'est ce qui les autorise sur /secteur/terrebonne,
+// où t01 est la photo commerciale de la page ; check-photos §5). Le nom du
+// restaurant peut se lire et se dire (Yahir, 2026-12-06) : il est dans l'alt,
+// l'étiquette et les légendes.
+//
+// LES RÉSIDENCES LE JOUR & LA NUIT, PAVILLON SAINTE-MARIE (commercial,
+// résidence pour aînés) : le nom peut se dire ; AUCUNE ville donnée, donc
+// génériques — aucune ville dans l'alt, l'étiquette ni la légende.
+//
+// MAISON DE PIERRE AUX GLAÇONS (résidentiel) : générique, aucune ville. Le
+// bonhomme de neige et les cannes de bonbon sont au propriétaire : l'alt le dit.
+const SITUEES_LOT5 = {
+  "s26-vieux-terrebonne-toiture": s26("t01-restaurant-vieux-terrebonne-toiture-balcon", {
+    ville: "Terrebonne", zone: "terrebonne", largeur: 1932, hauteur: 1700,
+    nom: "Restaurant Le Vieux Terrebonne", lieu: "Terrebonne",
+    legende: "Ligne de toit, parapets et balcon",
+    alt: "Restaurant Le Vieux Terrebonne, vu de côté : toute la ligne de toit et ses parapets arrondis soulignés d'ampoules blanc chaud, balustrade du balcon illuminée de mini-lumières",
+  }),
+  "s26-vieux-terrebonne-coin": s26("t02-restaurant-vieux-terrebonne-coin-enseigne", {
+    ville: "Terrebonne", zone: "terrebonne", largeur: 1532, hauteur: 1075,
+    nom: "Restaurant Le Vieux Terrebonne", lieu: "Terrebonne",
+    legende: "Le coin, le balcon et l'enseigne",
+    alt: "Le coin du Restaurant Le Vieux Terrebonne : parapets de brique bordés d'ampoules blanc chaud et balustrade du balcon en mini-lumières, au-dessus de l'enseigne du restaurant",
+  }),
+};
+SAISON_2026["s26-residence-cedres"] = s26("j02-residence-aines-cedres-cloture", {
+  largeur: 1932, hauteur: 2326, nom: "Les Résidences Le Jour & la Nuit, Pavillon Sainte-Marie",
+  legende: "Cèdres enrubannés, toiture et clôture",
+  alt: "Résidence pour aînés Les Résidences Le Jour & la Nuit : trois grands cèdres enrubannés de mini-lumières blanc chaud, ligne de toit soulignée d'ampoules et clôture de fer illuminée, notre pancarte au premier plan",
+});
+SAISON_2026["s26-residence-enseigne"] = s26("j01-residence-aines-enseigne-cloture", {
+  largeur: 1932, hauteur: 1315, nom: "Les Résidences Le Jour & la Nuit, Pavillon Sainte-Marie",
+  legende: "L'enseigne, la clôture et les cèdres",
+  alt: "Enseigne du Pavillon Sainte-Marie des Résidences Le Jour & la Nuit, devant la clôture de fer garnie de mini-lumières blanc chaud, les cèdres enrubannés et la ligne de toit en ampoules",
+});
+SAISON_2026["s26-residence-entree"] = s26("j03-residence-aines-entree-pierre", {
+  largeur: 1932, hauteur: 1830, nom: "Les Résidences Le Jour & la Nuit, Pavillon Sainte-Marie",
+  legende: "Entrée de pierre et auvent",
+  alt: "Entrée de pierre de la même résidence pour aînés : ligne de toit et contour de l'auvent en ampoules blanc chaud, arbuste et clôture de fer illuminés de mini-lumières",
+});
+SAISON_2026["s26-glacons-portique"] = s26("h01-maison-pierre-glacons-portique", {
+  largeur: 1932, hauteur: 1270,
+  legende: "Lumières en glaçons",
+  alt: "Maison de pierre : lumières en glaçons blanc chaud le long de la ligne de toit, portique bordé de glaçons et poteaux enrubannés de verdure illuminée, près du bonhomme de neige et des cannes de bonbon du propriétaire",
+});
+
 const GENERIQUES = {
   ...SAISON_2026,
   ...GENERIQUES_2026,
@@ -436,7 +486,7 @@ const AVANT = {
   },
 };
 
-export const PHOTOS = { ...SITUEES, ...SITUEES_2026, ...SITUEES_LOT3, ...GENERIQUES, ...AVANT };
+export const PHOTOS = { ...SITUEES, ...SITUEES_2026, ...SITUEES_LOT3, ...SITUEES_LOT5, ...GENERIQUES, ...AVANT };
 
 /** Les clés qui sont des simulations, pas des photos de chantier. */
 export const CLES_SIMULATION = Object.keys(AVANT);
@@ -609,7 +659,9 @@ const PERMANENT_PAR_VILLE = {
 // Rive-Sud. Même photo en hero de la page ville × commercial.
 export const COMMERCIAL_PAR_VILLE = {
   blainville: "s26-place-darmes",
-  terrebonne: "s26-mama-c-facade",
+  // 2026-12-06 (lot 5) : un vrai chantier commercial DE Terrebonne — le
+  // Restaurant Le Vieux Terrebonne (t01) remplace la façade de Mama C (c05).
+  terrebonne: "s26-vieux-terrebonne-toiture",
   "saint-jerome": "s26-modavie",
   laval: "s26-nelligan-angle",
   montreal: "s26-nelligan-face",

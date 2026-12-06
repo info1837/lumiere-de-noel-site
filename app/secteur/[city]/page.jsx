@@ -8,7 +8,7 @@ import {
 } from "@/components/sections";
 import { PHOTOS, cityHeroPhoto, photosDeVille } from "@/components/photos";
 import GaleriePhotos from "@/components/GaleriePhotos";
-import { PartenaireVilleMontreal, ArbresBrancheParBranche } from "@/components/PartenaireVille";
+import { PartenaireVilleMontreal, ArbresBrancheParBranche, RestaurantVieuxTerrebonne } from "@/components/PartenaireVille";
 import { SectionTag, SectionTitle } from "@/components/ui";
 import { MARINE, MARINE_PROFOND } from "@/components/sections";
 import { cities, findCity, inCity, findService } from "@/components/data";
@@ -69,6 +69,11 @@ export default function CityPage({ params }) {
         montage
         ici={{ avis: avisVille(c.slug).length > 0, "ville-de-montreal": c.slug === "montreal" }}
       />
+
+      {/* Terrebonne, lot 5 (2026-12-06) : un vrai chantier commercial de la
+          ville, haut dans la page — le Restaurant Le Vieux Terrebonne (photos
+          SITUÉES ; t01 est aussi la carte commerciale de la page). */}
+      {c.slug === "terrebonne" && <RestaurantVieuxTerrebonne />}
 
       <AProposVille ville={c} />
 

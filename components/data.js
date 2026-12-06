@@ -388,7 +388,8 @@ export const services = [
     bande: ["s26-nelligan-face", "commercial-02"],
     // Galerie (format naturel, légende = le commerce) sous la bande :
     // les commerces du Vieux-Montréal de la saison 2026 (lot 2).
-    galerie: ["s26-nelligan-angle", "s26-place-darmes", "s26-modavie", "s26-mama-c-facade", "s26-mama-c-jardiniere"],
+    // 2026-12-06 (lot 5) : + le Restaurant Le Vieux Terrebonne (t01), avec les restaurants.
+    galerie: ["s26-nelligan-angle", "s26-place-darmes", "s26-modavie", "s26-vieux-terrebonne-toiture", "s26-mama-c-facade", "s26-mama-c-jardiniere"],
     // Le cadre « ampoule » dans « Ce qui est compris » : un vrai chantier
     // commercial, notre installateur sur nacelle (2026-11-11).
     cadre: "installateur-vieux-montreal",

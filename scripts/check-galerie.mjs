@@ -84,7 +84,9 @@ const nombre = async (f) => Number((await page.locator(".filtre", { hasText: f }
 // Tout). 12 cartes, puis « Voir plus » : les autres restent dans le DOM (`hidden`).
 // 2026-12-02, lot 4 : + « Sapin géant illuminé + éclairage permanent » — UNE carte (Tout 35),
 // sous Résidentiel (20) ET Éclairage permanent (4) grâce à `categories`.
-const attendus = { Tout: 35, "Résidentiel": 20, Commercial: 9, "Ville de Montréal": 2, "Éclairage permanent": 4 };
+// 2026-12-06, lot 5 : + Restaurant Le Vieux Terrebonne, Les Résidences Le Jour & la Nuit
+// (commerce) et la maison de pierre aux glaçons (résidentiel) : 35 → 38, 9 → 11, 20 → 21.
+const attendus = { Tout: 38, "Résidentiel": 21, Commercial: 11, "Ville de Montréal": 2, "Éclairage permanent": 4 };
 for (const [f, n] of Object.entries(attendus)) {
   const annonce = await nombre(f);
   await page.locator(".filtre", { hasText: f }).click();
@@ -97,13 +99,13 @@ for (const [f, n] of Object.entries(attendus)) {
 await page.locator(".filtre", { hasText: "Tout" }).click();
 await attendre(150);
 for (let i = 0; i < 4 && await page.locator(".galerie__plus button").count(); i++) { await page.locator(".galerie__plus button").click(); await attendre(150); }
-t("« Voir plus » finit par montrer les 35 chantiers", await page.locator(".galerie__item:not([hidden])").count() === 35);
+t("« Voir plus » finit par montrer les 38 chantiers", await page.locator(".galerie__item:not([hidden])").count() === 38);
 await page.locator(".filtre", { hasText: "Tout" }).click();
 await attendre(150);
 const srcs = await page.evaluate(() => [...document.querySelectorAll(".chantier img")].map((i) => new URL(i.currentSrc || i.src).searchParams.get("url") || i.src));
 t("🚨 aucune photo dans deux cartes", new Set(srcs).size === srcs.length, `${srcs.length} images, ${new Set(srcs).size} distinctes`);
 for (const [id, n] of [["chocolaterie", 2], ["saint-donat", 3], ["toutes-les-ambiances", 3],
-  ["blainville-2026", 9], ["s26-ferme-moderne", 9], ["lorraine-2026", 9], ["s26-balcon", 8],
+  ["vieux-terrebonne", 2], ["residences-jour-nuit", 3], ["s26-glacons", 1], ["blainville-2026", 9], ["s26-ferme-moderne", 9], ["lorraine-2026", 9], ["s26-balcon", 8],
   ["lery", 7], ["vm-kyo", 5], ["vm-modavie", 7], ["vm-hotel-place-d-armes", 5],
   ["vm-nelligan", 2], ["vm-mama-c", 2], ["s26-victorienne", 1], ["s26-sapin-permanent", 2]]) {
   const k = await page.locator(`[data-chantier="${id}"] img`).count();
@@ -133,7 +135,7 @@ console.log("\n--- 1b. Par ville / site (2026-11-24), et un alt sur chaque photo
   // Chaque <img> de la galerie décrit l'installation : ni vide, ni générique.
   const alts = await page.evaluate(() => [...document.querySelectorAll(".galerie img")].map((i) => i.getAttribute("alt") || ""));
   const vides = alts.filter((a) => a.length < 25);
-  t("🚨 chaque photo de la galerie a un vrai alt", alts.length === 115 && vides.length === 0, `${alts.length} images, ${vides.length} sans alt`);
+  t("🚨 chaque photo de la galerie a un vrai alt", alts.length === 121 && vides.length === 0, `${alts.length} images, ${vides.length} sans alt`);
   t("…aucun alt « illuminée pour les Fêtes » sans dire ce qui est posé", alts.every((a) => !/illuminée? pour les Fêtes/.test(a)), alts.filter((a) => /illuminée? pour les Fêtes/.test(a)).join(" | "));
   t("…et aucun alt en double", new Set(alts).size === alts.length, `${alts.length - new Set(alts).size} doublon(s)`);
   // Un filtre sans chantier de la saison : aucun titre, la grille d'avant.
@@ -152,7 +154,7 @@ console.log("\n--- 1b. Par ville / site (2026-11-24), et un alt sur chaque photo
   await attendre(400);
   const grande = await page.evaluate(() => { const i = document.querySelector(".visionneuse img"); return i ? decodeURIComponent(i.currentSrc || i.src) : ""; });
   t("🚨 la visionneuse montre l'entière (ni -16x9 ni -4x5)", /05-ferme-moderne-facade\.jpg/.test(grande), grande.slice(-70));
-  t("…avec le compte du chantier", /^Photo 1\/9 · Chantier 12 \/ 35/.test(await page.locator(".visionneuse__compte").innerText()), await page.locator(".visionneuse__compte").innerText());
+  t("…avec le compte du chantier", /^Photo 1\/9 · Chantier 13 \/ 38/.test(await page.locator(".visionneuse__compte").innerText()), await page.locator(".visionneuse__compte").innerText());
   await page.keyboard.press("Escape");
   await attendre(200);
 }

@@ -6,6 +6,7 @@
 //   lot 2 : npm run images:2026 -- ~/Downloads/lumiere-header/photos/nouvelles-2 --lot 2
 //   lot 3 : npm run images:2026 -- ~/Downloads/lumiere-header/photos/nouvelles-3 --lot 3
 //   lot 4 : npm run images:2026 -- ~/Downloads/lumiere-header/photos/nouvelles-4 --lot 4
+//   lot 5 : npm run images:2026 -- ~/Downloads/lumiere-header/photos/nouvelles-5 --lot 5
 //
 // Les originaux (JPEG de l'appareil, 2 576 px) ne sont PAS dans le dépôt.
 // Ce script est la trace exacte de ce qu'on leur a fait, et rien d'autre :
@@ -248,6 +249,70 @@ export const PHOTOS_2026_LOT4 = [
   },
 ];
 
+// ── LOT 5 (2026-12-06) : ~/Downloads/lumiere-header/photos/nouvelles-5 ─────
+//   node scripts/preparer-photos-2026.mjs <dossier nouvelles-5> --lot 5
+// Trois chantiers, six photos, déjà nettoyées AVANT nous (passants retirés,
+// clients attablés floutés dans la vitrine de t01, recadrées, aucune
+// métadonnée) : on ne les retouche pas, on n'agrandit rien (1 532 à 2 326 px),
+// on ne touche à aucune lumière. Regardées en entier à 100 % :
+//   · t01, t02 (Restaurant Le Vieux Terrebonne) : le numéro au-dessus de la
+//     porte fait 5 px de haut, illisible ; aucun visage, aucune plaque ;
+//   · j01 (Les Résidences Le Jour & la Nuit) : UN flou ajouté — un portrait
+//     (un visage) derrière la fenêtre de l'étage, en haut à droite. Résidence
+//     pour aînés : aucun visage à une fenêtre, même encadré. Rien d'autre :
+//     l'enseigne du client reste entière (nom et numéro de la résidence,
+//     commerce public photographié de la rue — CLAUDE.md, 2026-11-13) ;
+//   · j02 : notre pancarte de pelouse au premier plan, gardée ; j03 : auto
+//     garée de profil, aucune plaque visible ;
+//   · h01 (maison de pierre) : aucun numéro civique visible.
+// Les 16:9 et 4:5 ne peuvent pas tout garder (photos presque carrées) :
+// l'ENTIÈRE reste la référence (visionneuse, blocs des pages).
+export const PHOTOS_2026_LOT5 = [
+  {
+    n: "t01", nom: "t01-restaurant-vieux-terrebonne-toiture-balcon",
+    entiere: null,
+    // 16:9 : du parapet d'angle (y ≈ 95) à l'enseigne (y ≈ 1 055).
+    paysage: [0, 60, 1932, h169(1932)],
+    // 4:5 : le coin — parapet d'angle, balcon, enseigne et porte.
+    portrait: [520, 0, 1360, 1700],
+  },
+  {
+    n: "t02", nom: "t02-restaurant-vieux-terrebonne-coin-enseigne",
+    entiere: null,
+    // 16:9 : les deux parapets et le balcon (l'enseigne reste dans l'entière et le 4:5).
+    paysage: [0, 50, 1532, h169(1532)],
+    portrait: [0, 0, 860, 1075],
+  },
+  {
+    n: "j01", nom: "j01-residence-aines-enseigne-cloture",
+    flous: [[1822, 316, 44, 70]],
+    entiere: null,
+    paysage: [0, 110, 1932, h169(1932)],
+    portrait: [880, 0, 1052, 1315],
+  },
+  {
+    n: "j02", nom: "j02-residence-aines-cedres-cloture",
+    entiere: null,
+    // 16:9 : la ligne de toit, les trois cèdres et le haut de la clôture.
+    paysage: [0, 120, 1932, h169(1932)],
+    // 4:5 : presque l'entière — cèdres, clôture et notre pancarte.
+    portrait: [36, 0, 1861, 2326],
+  },
+  {
+    n: "j03", nom: "j03-residence-aines-entree-pierre",
+    entiere: null,
+    paysage: [0, 230, 1932, h169(1932)],
+    portrait: [0, 0, 1464, 1830],
+  },
+  {
+    n: "h01", nom: "h01-maison-pierre-glacons-portique",
+    entiere: null,
+    paysage: [0, 60, 1932, h169(1932)],
+    // 4:5 : les glaçons et le portique entier (le bonhomme sort du cadre).
+    portrait: [340, 0, 1016, 1270],
+  },
+];
+
 // ── La courbe de 07 et 08 ────────────────────────────────────────────────
 // y = x + a · x · (1 − x)^4 · pied(x), sur la LUMINANCE (0..1).
 //   · (1 − x)^4 : le gain s'éteint dans les hautes lumières — une ampoule à
@@ -327,7 +392,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const fichiers = fs.readdirSync(source);
   const iLot = process.argv.indexOf("--lot");
   const lot = iLot > 0 ? process.argv[iLot + 1] : "1";
-  const liste = lot === "4" ? PHOTOS_2026_LOT4 : lot === "3" ? PHOTOS_2026_LOT3 : lot === "2" ? PHOTOS_2026_LOT2 : PHOTOS_2026;
+  const liste = lot === "5" ? PHOTOS_2026_LOT5 : lot === "4" ? PHOTOS_2026_LOT4 : lot === "3" ? PHOTOS_2026_LOT3 : lot === "2" ? PHOTOS_2026_LOT2 : PHOTOS_2026;
   for (const p of liste) {
     const f = fichiers.find((x) => x.startsWith(`${p.n}-`) && /\.jpe?g$/i.test(x));
     if (!f) { console.error(`✖ original introuvable pour ${p.nom}`); process.exit(1); }

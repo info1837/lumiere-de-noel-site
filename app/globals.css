@@ -4080,3 +4080,64 @@ textarea { font-size: var(--t-3); }
   .lot3-arbres__grille--sapin .lot3-arbres__sapin { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
   .lot4-meme__grille { grid-template-columns: 1fr; margin-top: var(--s-4); gap: var(--s-3); }
 }
+
+/* ── Lot 5 (2026-12-06) : restaurant de Terrebonne, résidence pour aînés,
+   ligne de toit en glaçons — components/PartenaireVille.jsx. Chaque boîte
+   porte sa taille (aucun décalage quand l'image arrive après `load`). */
+.lot5-resto__grille {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-areas: "principale texte" "principale coin";
+  grid-template-rows: auto 1fr;
+  gap: var(--s-5) var(--s-7); align-items: start;
+}
+.lot5-resto__texte { grid-area: texte; }
+/* Commerce : la photo entière, à son format (CLAUDE.md, 2026-11-13). */
+.lot5-resto__principale { grid-area: principale; aspect-ratio: 1932 / 1700; }
+.lot5-resto__coin { grid-area: coin; aspect-ratio: 1532 / 1075; align-self: end; }
+.lot5-residences__corps {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  grid-template-areas: ". principale" "texte principale" "galerie principale" ". principale";
+  grid-template-rows: 1fr auto auto 1fr;
+  gap: 0 var(--s-7); align-items: start; max-width: 1040px;
+}
+/* Texte et vignettes se tiennent ensemble, centrés face à la grande photo. */
+.lot5-residences__texte { grid-area: texte; margin-bottom: var(--s-5); }
+.lot5-residences__principale { grid-area: principale; aspect-ratio: 4 / 5; }
+.lot5-residences__galerie {
+  grid-area: galerie; align-self: start;
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3);
+}
+.lot5-residences__vignette { aspect-ratio: 16 / 9; }
+.lot5-residences__vignette figcaption, .lot5-resto__coin figcaption {
+  font-family: 'Nunito Sans', 'Nunito Repli', sans-serif;
+  font-size: var(--t-1); letter-spacing: 0.02em; padding: 26px var(--s-2) var(--s-2);
+}
+.lot5-glacons__corps {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--s-7); align-items: center; max-width: 1040px;
+}
+.lot5-glacons__photo { aspect-ratio: 16 / 9; }
+/* La résidence suit « Copropriétés » sur le même fond : une seule marge entre les deux. */
+.lot5-residences { padding-top: 0; }
+.lot5-rangee { display: contents; }
+/* Téléphone : texte, puis les photos en UNE rangée qu'on glisse du doigt
+   (hauteur fixe, largeur naturelle, photo entière) — les pages de service et
+   de ville tiennent en 8 écrans (check:finition). */
+@media (max-width: 767.98px) {
+  .lot5-resto__grille, .lot5-residences__corps { display: block; }
+  .lot5-resto__texte, .lot5-residences__texte { margin-bottom: var(--s-3); }
+  .lot5-rangee {
+    display: flex; gap: var(--s-2);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
+    margin-inline: -20px; padding-inline: 20px;
+    scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .lot5-rangee::-webkit-scrollbar { display: none; }
+  .lot5-residences__galerie { display: contents; }
+  .lot5-rangee .lot3-photo { flex: none; width: auto; height: var(--rangee-h); scroll-snap-align: start; }
+  .lot5-resto .lot5-rangee { --rangee-h: 272px; }
+  .lot5-residences .lot5-rangee { --rangee-h: 188px; }
+  /* 152 px de large : la légende n'y tient pas, la phrase la dit déjà. */
+  .lot5-residences__principale figcaption { display: none; }
+  .lot5-glacons__corps { grid-template-columns: 1fr; gap: var(--s-5); }
+}

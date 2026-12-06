@@ -67,6 +67,12 @@ const BRUTS = [
   // `categories` : la carte compte une fois, mais sort sous « Résidentiel » ET
   // « Éclairage permanent » (FILTRES_REALISATIONS lit `categories`).
   { id: "s26-sapin-permanent", saison: 2026, categorie: "Résidentiel", categories: ["Résidentiel", "Permanent"], etiquette: "Sapin géant illuminé + éclairage permanent, même propriété", photos: ["s26-sapin-geant-permanent", "s26-permanent-rose"] },
+  // Lot 5 (2026-12-06) : trois chantiers. Le restaurant est SITUÉ à Terrebonne
+  // (groupe « Terrebonne », en tête : ORDRE_2026) ; la résidence pour aînés et
+  // la maison aux glaçons n'ont pas de ville : « Saison 2026 — autres propriétés ».
+  { id: "vieux-terrebonne", saison: 2026, groupe: "Terrebonne", categorie: "Commercial", etiquette: "Restaurant Le Vieux Terrebonne — toiture et balcon illuminés", photos: ["s26-vieux-terrebonne-toiture", "s26-vieux-terrebonne-coin"] },
+  { id: "residences-jour-nuit", saison: 2026, categorie: "Commercial", etiquette: "Les Résidences Le Jour & la Nuit, Pavillon Sainte-Marie — cèdres, toiture et clôture", photos: ["s26-residence-cedres", "s26-residence-enseigne", "s26-residence-entree"] },
+  { id: "s26-glacons", saison: 2026, categorie: "Résidentiel", etiquette: "Maison de pierre — glaçons et portique illuminé", photos: ["s26-glacons-portique"] },
   { id: "s26-ferme-moderne", saison: 2026, categorie: "Résidentiel", etiquette: "Ferme moderne — Sainte-Anne-des-Plaines", photos: ["s26-ferme-facade", "s26-ferme-galerie", "ste-anne-01"] },
   { id: "s26-balcon", saison: 2026, categorie: "Résidentiel", etiquette: "Balcon et pignon de pierre — Terrebonne", photos: ["s26-balcon", "terrebonne-01"] },
 
@@ -124,7 +130,8 @@ const parId = Object.fromEntries(BRUTS.map((c) => [c.id, avecAjouts(c)]));
 const ORDRE_2026 = [
   "vm-nelligan", "vm-hotel-place-d-armes", "vm-modavie", "vm-mama-c", "vm-kyo",
   "vdm-arena-ahuntsic", "vdm-parc-de-mesy", "blainville-2026",
-  "s26-balcon", "terrebonne-sapin", "lorraine-2026", "s26-ferme-moderne",
+  // Terrebonne (lot 5) : le restaurant d'abord — trois cartes, il est la vedette.
+  "vieux-terrebonne", "s26-balcon", "terrebonne-sapin", "lorraine-2026", "s26-ferme-moderne",
   "saint-valentin-2026", "beaconsfield-2026", "westmount-arbre", "lery",
 ];
 // Photos d'appareil EN TÊTE d'une carte 2026 (couverture), devant les images

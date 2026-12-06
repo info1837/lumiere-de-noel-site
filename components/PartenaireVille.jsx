@@ -13,6 +13,8 @@ import { PHOTOS } from "@/components/photos";
 //     ligne, une photo, un lien vers la page commerciale) ;
 //   · <ArbresBrancheParBranche />           — service résidentiel, /secteur/montreal ;
 //   · <Coproprietes />                      — page commerciale.
+//   · lot 5 (2026-12-06), en fin de fichier : <RestaurantVieuxTerrebonne />,
+//     <ResidencesAines />, <LigneDeToitGlacons />.
 //
 // Ville de Montréal : on dit SEULEMENT qu'on illumine des arbres pour la Ville
 // de Montréal dans Ahuntsic-Cartierville. Texte seulement : aucun logo, aucun
@@ -184,6 +186,101 @@ export function MemeProprieteDeuxServices({ fond = "#060E18" }) {
               <figcaption>Le détail : l&apos;éclairage permanent sous la ligne de toit, réglé en rose chaud</figcaption>
             </figure>
           )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// =============================================================================
+// Lot 5 (2026-12-06) : trois blocs — un par page
+// =============================================================================
+//   · <RestaurantVieuxTerrebonne /> — /secteur/terrebonne, juste sous le hero :
+//     un vrai chantier commercial DE la ville. t01 en grand (l'entière : toute
+//     la ligne de toit), t02 à côté (le coin, le balcon, l'enseigne) ;
+//   · <ResidencesAines />          — page commerciale, après les copropriétés :
+//     j02 en grand (4:5 : les cèdres, la clôture, notre pancarte), j01 et j03
+//     en galerie. Section À PART de `.lot3-copros` (le robot QA y compte une
+//     seule image, k01) ;
+//   · <LigneDeToitGlacons />       — service résidentiel, après la bande : h01,
+//     légendée « Lumières en glaçons ». Section à part de `.bande-photos` et
+//     de `.lot3-arbres` (le robot QA compte leurs images).
+// On ne dit que ce qui se voit sur les photos : aucun chiffre, aucune date,
+// aucune citation ; aucune ville pour la résidence ni pour la maison.
+// Images après `load` (ApresChargement), comme tous les blocs sous un hero.
+export function RestaurantVieuxTerrebonne({ fond = "#060E18" }) {
+  if (!PHOTOS["s26-vieux-terrebonne-toiture"]) return null;
+  return (
+    <section id="restaurant-vieux-terrebonne" className="lot5-resto" style={{ background: fond }} aria-labelledby="vieux-terrebonne">
+      <div className="container lot5-resto__grille">
+        <div className="lot5-resto__texte">
+          <SectionTag dark>Commercial à Terrebonne</SectionTag>
+          <SectionTitle light id="vieux-terrebonne" style={{ margin: "0 0 14px" }}>Restaurant Le Vieux Terrebonne, toiture et balcon illuminés</SectionTitle>
+          <p className="section-phrase" style={{ margin: 0, textAlign: "left" }}>
+            Un chantier d&apos;ici : toute la ligne de toit du restaurant, parapets arrondis compris, soulignée d&apos;ampoules blanc chaud, et la balustrade du balcon garnie de mini-lumières.
+          </p>
+          <p className="section-lien" style={{ margin: "18px 0 0", textAlign: "left" }}>
+            <Link href="/services/lumieres-de-noel-commercial">Voir le service commercial →</Link>
+          </p>
+        </div>
+        {/* Téléphone : les deux photos en UNE rangée qu'on glisse (hauteur fixe,
+            photo entière), pour tenir la page en 8 écrans. Ordinateur : la
+            rangée s'efface (`display: contents`), la grille place les photos. */}
+        <div className="lot5-rangee">
+          <Photo cle="s26-vieux-terrebonne-toiture" format="entiere" className="lot5-resto__principale"
+            sizes="(max-width: 760px) 82vw, 680px" />
+          <Photo cle="s26-vieux-terrebonne-coin" format="entiere" className="lot5-resto__coin"
+            sizes="(max-width: 760px) 100vw, 450px" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Même fond que « Copropriétés », sans marge du haut : les deux blocs
+// « immeubles » se lisent comme une seule bande.
+export function ResidencesAines({ fond = "#060E18" }) {
+  const p = PHOTOS["s26-residence-cedres"];
+  if (!p) return null;
+  return (
+    <section className="lot5-residences" style={{ background: fond }} aria-labelledby="residences-aines">
+      <div className="container lot5-residences__corps">
+        <div className="lot5-residences__texte">
+          <SectionTag dark>Milieux de vie</SectionTag>
+          <SectionTitle light id="residences-aines" style={{ margin: "0 0 14px" }}>Résidences pour aînés et immeubles</SectionTitle>
+          <p className="section-phrase" style={{ margin: 0, textAlign: "left" }}>
+            Aux Résidences Le Jour &amp; la Nuit, Pavillon Sainte-Marie : grands cèdres enrubannés, toiture et clôture illuminées.
+          </p>
+        </div>
+        {/* 4:5 : presque l'entière — les cèdres, la clôture et notre pancarte. */}
+        {/* Téléphone : j02, j01 et j03 en UNE rangée qu'on glisse (la page
+            commerciale doit tenir en 8 écrans). */}
+        <div className="lot5-rangee">
+          <Photo cle="s26-residence-cedres" format="portrait" className="lot5-residences__principale"
+            sizes="(max-width: 760px) 45vw, 460px" />
+          <div className="lot5-residences__galerie">
+            <Photo cle="s26-residence-enseigne" className="lot5-residences__vignette" sizes="(max-width: 760px) 90vw, 300px" />
+            <Photo cle="s26-residence-entree" className="lot5-residences__vignette" sizes="(max-width: 760px) 90vw, 300px" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function LigneDeToitGlacons({ fond = "#060E18" }) {
+  if (!PHOTOS["s26-glacons-portique"]) return null;
+  return (
+    <section className="lot5-glacons" style={{ background: fond }} aria-labelledby="ligne-de-toit-glacons">
+      <div className="container lot5-glacons__corps">
+        <Photo cle="s26-glacons-portique" className="lot5-glacons__photo"
+          sizes="(max-width: 760px) 100vw, 640px" />
+        <div>
+          <SectionTag dark>Styles de ligne de toit</SectionTag>
+          <SectionTitle light id="ligne-de-toit-glacons" style={{ margin: "0 0 14px" }}>Ampoules alignées ou lumières en glaçons</SectionTitle>
+          <p className="section-phrase" style={{ margin: 0, textAlign: "left" }}>
+            La ligne de toit se souligne d&apos;ampoules alignées, comme sur la maison du haut de la page, ou de lumières en glaçons, comme ici, où elles bordent aussi le portique.
+          </p>
         </div>
       </div>
     </section>

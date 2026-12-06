@@ -11,7 +11,10 @@ import SectionAvis from "@/components/AvisGoogle";
 import { avisPar, AVIS_RESIDENTIEL } from "@/data/avis-google";
 import GaleriePhotos from "@/components/GaleriePhotos";
 import { PHOTOS } from "@/components/photos";
-import { PartenaireVilleMontreal, ArbresBrancheParBranche, Coproprietes, MemeProprieteDeuxServices } from "@/components/PartenaireVille";
+import {
+  PartenaireVilleMontreal, ArbresBrancheParBranche, Coproprietes, MemeProprieteDeuxServices,
+  ResidencesAines, LigneDeToitGlacons,
+} from "@/components/PartenaireVille";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -94,12 +97,14 @@ export default function ServicePage({ params }) {
       <BandePhotos cles={s.bande || []} />
 
       {/* Galerie au format naturel sous la bande (page commerciale, 2026-11-26) :
-          chaque image légendée du nom du commerce, chargement différé. */}
+          chaque image légendée du nom du commerce, chargement différé.
+          Le lieu de la légende : `lieu` au registre (lot 5 : Terrebonne),
+          sinon le Vieux-Montréal (lot 2). */}
       {s.galerie?.length > 0 && (
         <section className="section-bande section-galerie-service" style={{ background: MARINE }}>
           <div className="container">
             <GaleriePhotos legendes differe defile colonnes={3}
-              photos={s.galerie.map((k) => PHOTOS[k]).filter(Boolean).map((p) => ({ ...p, legende: p.nom ? `${p.nom} — Vieux-Montréal` : p.legende }))} />
+              photos={s.galerie.map((k) => PHOTOS[k]).filter(Boolean).map((p) => ({ ...p, legende: p.nom ? `${p.nom} — ${p.lieu || "Vieux-Montréal"}` : p.legende }))} />
           </div>
         </section>
       )}
@@ -107,8 +112,15 @@ export default function ServicePage({ params }) {
       {/* Lot 3 : copropriétés (k01). */}
       {commercial && <Coproprietes />}
 
+      {/* Lot 5 (2026-12-06) : résidence pour aînés (j02, puis j01 et j03). */}
+      {commercial && <ResidencesAines />}
+
+      {/* Lot 5 (2026-12-06) : la ligne de toit en glaçons (h01), juste après
+          la bande. Les arbres passent au marine pour alterner les fonds. */}
+      {residentiel && <LigneDeToitGlacons fond={MARINE_PROFOND} />}
+
       {/* Lot 3 : l'arbre de Westmount, branche par branche (w02, w01). */}
-      {residentiel && <ArbresBrancheParBranche fond={MARINE_PROFOND} sapin />}
+      {residentiel && <ArbresBrancheParBranche fond={MARINE} sapin />}
 
       {/* Lot 4 (2026-12-02) : la même propriété, l'éclairage permanent ET le
           sapin géant — le gros plan des DEL en rose chaud à côté. */}
