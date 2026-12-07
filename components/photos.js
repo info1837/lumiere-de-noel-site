@@ -119,6 +119,9 @@ const SITUEES = {
   "installateur-vieux-montreal": {
     src: `${REEL_PREFIX}installateur-vieux-montreal.jpg`,
     ville: "Montréal",
+    // `pose` : la photo MONTRE la pose elle-même (nacelle) — seule exception à
+    // la règle « rien du chantier à l'avant-plan » (check-photos §11).
+    pose: true,
     largeur: 1170,
     hauteur: 1685,
     // Placement dans le cadre « ampoule » (components/CadreAmpoule.jsx,
@@ -288,6 +291,7 @@ const SAISON_2026 = {
 const SITUEES_LOT3 = {
   "s26-vdm-arena-nacelle": s26("m02-ville-de-montreal-arena-ahuntsic-nacelle", {
     ville: "Montréal", largeur: 1530, hauteur: 1400,
+    pose: true, // grue et nacelle : la pose elle-même (check-photos §11)
     legende: "Aréna Ahuntsic — pose en nacelle",
     alt: "Notre équipe en nacelle installe les lumières dans les très hautes épinettes de l'Aréna Ahuntsic, pour la Ville de Montréal (Ahuntsic-Cartierville)",
   }),
@@ -319,24 +323,6 @@ SAISON_2026["s26-condos-sapin"] = s26("k01-condos-sapin-decore", {
   legende: "Sapin décoré au complet, projet de condominiums",
   alt: "Grand sapin décoré au complet entre des immeubles de condominiums : mini-lumières blanc chaud serrées sur toutes les branches et grosses boules rouges",
 });
-
-// Lot 4 (2026-12-02) : UNE propriété, deux services — l'éclairage
-// architectural permanent sous la ligne de toit ET le sapin géant illuminé.
-// Génériques : ni ville ni hauteur (non fournies, jamais inventées).
-SAISON_2026["s26-sapin-geant-permanent"] = s26("p02-sapin-geant-et-eclairage-permanent-chantier", {
-  largeur: 2016, hauteur: 1332,
-  legende: "Sapin géant illuminé + éclairage permanent, même propriété",
-  alt: "Au crépuscule, une très grande épinette illuminée de mini-lumières blanc chaud du pied à la cime, à côté d'une maison de pierre dont la ligne de toit et les pignons portent un éclairage architectural permanent DEL ; notre camion et notre échelle à l'avant-plan",
-});
-// p01 : 990 × 388, ENTIÈRE seulement (aucun recadrage) — vignette ou détail,
-// jamais en tête ni étirée au-delà de sa largeur réelle (`petite`).
-SAISON_2026["s26-permanent-rose"] = {
-  src: `${S26}p01-eclairage-permanent-maison-pierre.jpg`,
-  saison: 2026,
-  largeur: 990, hauteur: 388, petite: true,
-  legende: "Éclairage permanent, en rose chaud",
-  alt: "Éclairage architectural permanent DEL posé sous la ligne de toit et le long des pignons d'une maison de pierre, réglé en rose chaud",
-};
 
 // ── LOT 5 (2026-12-06) — public/images/reel/2026/{t,j,h}NN-* ─────────────
 // scripts/preparer-photos-2026.mjs --lot 5. Trois chantiers, six photos.

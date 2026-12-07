@@ -4059,28 +4059,6 @@ textarea { font-size: var(--t-3); }
   .hero-section--maison > .hero-video { transform: translateY(-16%); }
 }
 
-/* ── Lot 4 (2026-12-02) : sapin géant + éclairage permanent, même propriété ──
-   components/PartenaireVille.jsx. p01 (990 × 388) : à son format, jamais plus
-   large que 990 px. */
-.lot3-arbres__grille--sapin { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1180px; }
-.lot3-arbres__sapin { aspect-ratio: 4 / 5; }
-.lot4-meme__grille {
-  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: var(--s-4); align-items: end; margin-top: var(--s-6);
-}
-.lot4-meme__principale { aspect-ratio: 3 / 2; }
-.lot4-meme__detail { margin: 0; }
-.lot4-meme__cadre { width: 100%; border-radius: var(--r-carte); overflow: hidden; background: #060E18; }
-.lot4-meme__detail figcaption {
-  margin-top: var(--s-2);
-  font-size: var(--t-1); line-height: var(--lh-1); letter-spacing: 0.04em; color: var(--texte-2);
-}
-@media (max-width: 767.98px) {
-  .lot3-arbres__grille--sapin { grid-template-columns: 1fr 1fr; }
-  .lot3-arbres__grille--sapin .lot3-arbres__sapin { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
-  .lot4-meme__grille { grid-template-columns: 1fr; margin-top: var(--s-4); gap: var(--s-3); }
-}
-
 /* ── Lot 5 (2026-12-06) : restaurant de Terrebonne, résidence pour aînés,
    ligne de toit en glaçons — components/PartenaireVille.jsx. Chaque boîte
    porte sa taille (aucun décalage quand l'image arrive après `load`). */

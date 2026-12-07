@@ -12,7 +12,7 @@ import { avisPar, AVIS_RESIDENTIEL } from "@/data/avis-google";
 import GaleriePhotos from "@/components/GaleriePhotos";
 import { PHOTOS } from "@/components/photos";
 import {
-  PartenaireVilleMontreal, ArbresBrancheParBranche, Coproprietes, MemeProprieteDeuxServices,
+  PartenaireVilleMontreal, ArbresBrancheParBranche, Coproprietes,
   ResidencesAines, LigneDeToitGlacons,
 } from "@/components/PartenaireVille";
 
@@ -120,11 +120,7 @@ export default function ServicePage({ params }) {
       {residentiel && <LigneDeToitGlacons fond={MARINE_PROFOND} />}
 
       {/* Lot 3 : l'arbre de Westmount, branche par branche (w02, w01). */}
-      {residentiel && <ArbresBrancheParBranche fond={MARINE} sapin />}
-
-      {/* Lot 4 (2026-12-02) : la même propriété, l'éclairage permanent ET le
-          sapin géant — le gros plan des DEL en rose chaud à côté. */}
-      {s.slug === "eclairage-architectural-permanent" && <MemeProprieteDeuxServices />}
+      {residentiel && <ArbresBrancheParBranche fond={MARINE} />}
 
       {commercial && (
         <LienVieuxMontreal

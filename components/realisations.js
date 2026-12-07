@@ -63,10 +63,6 @@ const BRUTS = [
   { id: "westmount-arbre", saison: 2026, groupe: "Westmount", categorie: "Résidentiel", etiquette: "Westmount, arbre illuminé branche par branche", photos: ["s26-westmount-arbre", "s26-westmount-arbre-large"] },
   // Copropriétés (générique, aucune ville) : « Saison 2026 — autres propriétés ».
   { id: "s26-condos-sapin", saison: 2026, categorie: "Commercial", etiquette: "Sapin décoré au complet, projet de condominiums", photos: ["s26-condos-sapin"] },
-  // Lot 4 (2026-12-02) : UNE propriété, DEUX services (générique, aucune ville).
-  // `categories` : la carte compte une fois, mais sort sous « Résidentiel » ET
-  // « Éclairage permanent » (FILTRES_REALISATIONS lit `categories`).
-  { id: "s26-sapin-permanent", saison: 2026, categorie: "Résidentiel", categories: ["Résidentiel", "Permanent"], etiquette: "Sapin géant illuminé + éclairage permanent, même propriété", photos: ["s26-sapin-geant-permanent", "s26-permanent-rose"] },
   // Lot 5 (2026-12-06) : trois chantiers. Le restaurant est SITUÉ à Terrebonne
   // (groupe « Terrebonne », en tête : ORDRE_2026) ; la résidence pour aînés et
   // la maison aux glaçons n'ont pas de ville : « Saison 2026 — autres propriétés ».

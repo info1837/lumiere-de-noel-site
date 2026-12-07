@@ -11,6 +11,9 @@
 //   4. une entrée du registre dont le fichier est absent ;
 //   5. LA MÊME PHOTO DE CHANTIER DEUX FOIS SUR L'ACCUEIL (une maison en
 //      hero et la même dans la vitrine : on a l'air de n'en avoir qu'une).
+//   6. une photo de MOINS DE 1 200 px de large (largeur réelle du fichier), ou
+//      une photo qui montre un camion, une échelle, un outil, une bâche ou un
+//      bac à ordures à l'avant-plan (§11, Yahir, 2026-12-07).
 //
 // Une règle écrite dans un commentaire se perd. Une règle qui casse le build
 // se transmet.
@@ -426,6 +429,134 @@ for (const cle of CLES_GENERIQUES) {
   }
 }
 
+// --- 11. 🚨 Ce qu'une photo doit respecter pour aller sur le site -----------
+// Yahir, 2026-12-07, après le retrait du bloc « Une propriété, deux services »
+// (p02 : notre camion et notre échelle à l'avant-plan ; p01 : 990 px de large).
+//
+//   a. LARGEUR RÉELLE ≥ 1 200 px. Lue DANS LE FICHIER (l'entière), jamais dans
+//      le registre : un `largeur:` déclaré ne prouve rien, et une photo
+//      agrandie pour passer la règle n'est pas plus nette (« jamais agrandie »).
+//   b. RIEN DU CHANTIER À L'AVANT-PLAN : véhicule de travail, échelle, outil,
+//      bâche, bac à ordures. Seule exception : les photos de GRUE ou de NACELLE
+//      qui montrent la pose elle-même (Aréna Ahuntsic) — `pose: true`.
+//
+// Un script ne regarde pas une photo. Pour (b), la garde lit ce que NOUS en
+// disons : un alt ou une légende honnête nomme ce qu'on voit (« notre camion et
+// notre échelle à l'avant-plan », disait l'alt de p02), et c'est là qu'elle
+// l'attrape. Le vrai contrôle reste de REGARDER la photo en entier avant de
+// l'ajouter (CLAUDE.md, « Ce qu'une photo doit respecter »).
+//
+// EN ATTENTE. Le 2026-12-07, toutes les photos du site ont été passées à la
+// règle : celles qui échouent sont listées ici, SANS être retirées — Yahir
+// décide. Ces deux listes ne font que RÉTRÉCIR : y ajouter une photo pour faire
+// passer le build, c'est contourner la règle. Une photo retirée ou remplacée
+// sort de la liste (la garde l'exige).
+{
+  const LARGEUR_MIN = 1200;
+  // 74 photos, TOUTES verticales (900 × 1600 du drone, 1 080 × 1 920, et k01,
+  // c04, l'installateur du Vieux-Montréal). Aucune photo horizontale du site
+  // n'est sous 1 200 px.
+  const LARGEUR_EN_ATTENTE = new Set([
+    "ste-anne-01", "st-donat-01", "st-donat-02", "mercier-01", "montreal-01",
+    "installateur-vieux-montreal", "lorraine-26-01", "lorraine-26-02", "lorraine-26-03",
+    "lorraine-26-04", "lorraine-26-05", "lorraine-26-06", "lorraine-26-07", "saint-valentin-26-01",
+    "saint-valentin-26-02", "saint-valentin-26-03", "saint-valentin-26-04", "saint-valentin-26-05",
+    "saint-valentin-26-06", "saint-valentin-26-07", "saint-valentin-26-08", "beaconsfield-26-04",
+    "beaconsfield-26-06", "blainville-26-02", "blainville-26-03", "blainville-26-04",
+    "blainville-26-05", "blainville-26-06", "lery-26-04", "lery-26-05", "sainte-anne-26-01",
+    "sainte-anne-26-02", "sainte-anne-26-03", "sainte-anne-26-04", "sainte-anne-26-05",
+    "sainte-anne-26-06", "terrebonne-pierre-26-01", "terrebonne-pierre-26-02",
+    "terrebonne-pierre-26-03", "terrebonne-pierre-26-04", "terrebonne-pierre-26-05",
+    "terrebonne-sapin-26-01", "terrebonne-sapin-26-02", "terrebonne-sapin-26-03",
+    "terrebonne-sapin-26-04", "terrebonne-sapin-26-05", "terrebonne-sapin-26-06", "vm-kyo-02",
+    "vm-kyo-04", "vm-modavie-02", "vm-modavie-03", "vm-modavie-04", "vm-modavie-05", "vm-modavie-06",
+    "vm-hotel-place-d-armes-01", "vm-hotel-place-d-armes-02", "vm-hotel-place-d-armes-03",
+    "s26-modavie", "s26-condos-sapin", "g26-commercial-01", "g26-commercial-02", "g26-commercial-03",
+    "g26-commercial-04", "g26-commercial-05", "g26-residentiel-01", "g26-residentiel-02",
+    "g26-residentiel-03", "g26-residentiel-04", "g26-residentiel-05", "g26-residentiel-06",
+    "g26-residentiel-07", "arbre-enrubanne", "arbres-01", "arbres-02",
+  ]);
+  // Ce qu'on voit à l'avant-plan, photo par photo (regardées une à une).
+  const AVANT_PLAN_EN_ATTENTE = {
+    "commercial-02": "notre camionnette et la remorque, une échelle contre la façade, un installateur qui charge",
+    "commercial-01": "notre camionnette, phares allumés",
+    "ste-anne-01": "la remorque ouverte, rampe baissée, et deux camionnettes",
+    "permanent-01": "notre camionnette",
+    "permanent-hero": "notre camionnette",
+    "permanent-02": "notre camionnette, et une personne au bord du cadre",
+    "permanent-03": "une échelle contre la façade et un escabeau",
+    "ste-julienne-01": "une échelle contre la maison, une pelle sur les marches",
+    "avant-ste-julienne": "la même échelle et la même pelle (moitié « avant » du comparateur)",
+    "blainville-26-01": "un bac roulant, en bas à droite",
+    "terrebonne-sapin-26-04": "deux bacs roulants, en bas",
+    "terrebonne-sapin-26-03": "un bac et des sacs de feuilles au bord de la rue",
+    "terrebonne-sapin-26-02": "les sacs de feuilles dans le coin, les bacs près du garage",
+    "g26-residentiel-06": "les sacs de feuilles dans le coin, les bacs près du garage",
+    "g26-residentiel-07": "une camionnette lettrée au milieu de l'entrée",
+  };
+  const MOTS = /(?<!\p{L})(camions?|camionnettes?|remorques?|échelles?|escabeaux?|nacelles?|grues?|bâches?|poubelles?|bacs? (?:à ordures|à déchets|de recyclage|roulants?)|outils?|pelles?)(?!\p{L})/iu;
+
+  /** Largeur réelle d'un fichier image, sans dépendance (JPEG, PNG, WebP). */
+  const largeurReelle = (fichier) => {
+    const b = readFileSync(fichier);
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      for (let i = 2; i + 9 < b.length;) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1];
+        if (m === 0xff) { i++; continue; }
+        if (m === 0x01 || (m >= 0xd0 && m <= 0xd9)) { i += 2; continue; }
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return b.readUInt16BE(i + 7);
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+      return null;
+    }
+    if (b.subarray(1, 4).toString() === "PNG") return b.readUInt32BE(16);
+    if (b.subarray(0, 4).toString() === "RIFF" && b.subarray(8, 12).toString() === "WEBP") {
+      const t = b.subarray(12, 16).toString();
+      if (t === "VP8X") return 1 + b.readUIntLE(24, 3);
+      if (t === "VP8 ") return b.readUInt16LE(26) & 0x3fff;
+      if (t === "VP8L") return 1 + (b[21] | ((b[22] & 0x3f) << 8));
+    }
+    return null;
+  };
+
+  let mesurees = 0;
+  for (const [cle, p] of Object.entries(PHOTOS)) {
+    const f = join(PUBLIC, p.src);
+    if (!existsSync(f)) continue;                     // déjà signalé au §2
+    const l = largeurReelle(f);
+    if (!l) { erreurs.push(`PHOTOS["${cle}"] : largeur illisible (${p.src}) — §11 ne peut pas la vérifier.`); continue; }
+    mesurees++;
+    if (p.largeur && p.largeur !== l)
+      erreurs.push(`PHOTOS["${cle}"] déclare largeur ${p.largeur} mais le fichier fait ${l} px (${p.src}).`);
+    if (l < LARGEUR_MIN && !LARGEUR_EN_ATTENTE.has(cle))
+      erreurs.push(
+        `🚨 PHOTOS["${cle}"] ne fait que ${l} px de large (${p.src}).\n` +
+        `    Aucune photo de moins de ${LARGEUR_MIN} px de large sur le site (Yahir, 2026-12-07).\n` +
+        `    Ne pas l'agrandir, ne pas l'ajouter à LARGEUR_EN_ATTENTE : demander l'original, ou s'en passer.`);
+    if (l >= LARGEUR_MIN && LARGEUR_EN_ATTENTE.has(cle))
+      erreurs.push(`PHOTOS["${cle}"] fait maintenant ${l} px : la retirer de LARGEUR_EN_ATTENTE (check-photos §11).`);
+
+    const dit = [p.alt, p.legende].filter(Boolean).join(" — ");
+    const vu = dit.match(MOTS);
+    if (p.pose && !/nacelle|grue/i.test(p.alt || ""))
+      erreurs.push(`PHOTOS["${cle}"] porte \`pose: true\` sans nacelle ni grue dans son alt : l'exception ne vaut que pour la pose elle-même.`);
+    if (vu && !p.pose && !(cle in AVANT_PLAN_EN_ATTENTE))
+      erreurs.push(
+        `🚨 PHOTOS["${cle}"] montre « ${vu[0]} » (${p.src}).\n` +
+        `    → « ${dit} »\n` +
+        `    Ni véhicule de travail, ni échelle, ni outil, ni bâche, ni bac à ordures à l'avant-plan\n` +
+        `    (Yahir, 2026-12-07). Seule exception : grue ou nacelle qui montre la pose (\`pose: true\`).`);
+  }
+  for (const cle of LARGEUR_EN_ATTENTE)
+    if (!PHOTOS[cle]) erreurs.push(`LARGEUR_EN_ATTENTE nomme "${cle}", qui n'est plus au registre : retirer la ligne (check-photos §11).`);
+  for (const cle of Object.keys(AVANT_PLAN_EN_ATTENTE))
+    if (!PHOTOS[cle]) erreurs.push(`AVANT_PLAN_EN_ATTENTE nomme "${cle}", qui n'est plus au registre : retirer la ligne (check-photos §11).`);
+  // La garde doit avoir mesuré quelque chose : zéro = lecture cassée.
+  if (mesurees < 100) erreurs.push(`§11 n'a mesuré que ${mesurees} photo(s) — la lecture des largeurs est cassée.`);
+  globalThis.__regle_photos = { largeur: LARGEUR_EN_ATTENTE.size, avantPlan: Object.keys(AVANT_PLAN_EN_ATTENTE).length, min: LARGEUR_MIN };
+}
+
 // --- Verdict -----------------------------------------------------------------
 if (erreurs.length) {
   console.error(`\n✖ check-photos : ${erreurs.length} problème(s)\n`);
@@ -445,6 +576,12 @@ console.log(
   `${PHOTOS_MANQUANTES.length} photo(s) attendue(s).`);
 // Les optionnelles ne bloquent pas, mais elles ne se cachent pas non plus :
 // tant qu'elles manquent, la section correspondante ne s'affiche pas.
+{
+  const r = globalThis.__regle_photos;
+  console.log(`  ↳ règle des photos (largeur ≥ ${r.min} px, rien du chantier à l'avant-plan) : ` +
+    `${r.largeur} photo(s) trop étroite(s) et ${r.avantPlan} avec un véhicule, une échelle ou un bac ` +
+    `EN ATTENTE de la décision de Yahir (§11).`);
+}
 if (optionnelles.length) {
   console.log(`  ↳ ${optionnelles.length} image(s) optionnelle(s) encore absente(s) — section masquée tant qu'elles manquent :`);
   optionnelles.forEach((o) => console.log(`     · ${o}`));
