@@ -124,13 +124,9 @@ console.log('\n--- 5. Ce à quoi on ne touche pas ---');
     (pageCode.match(/<QuoteForm/g) || []).length === 1);
   t('🚨 le pixel est intact', /eventID/.test(lire('lib/meta-lead-event.js')));
   t('l\'envoi vers /api/lead est intact', /fetch\("\/api\/lead"/.test(lire('components/data.js')));
-  // Il reçoit maintenant sa donnée du layout — ne pas épingler la balise
-  // entière, elle porte une prop de plus.
-  t('le bandeau de rareté est toujours monté', /<BandeauRarete/.test(lire('app/layout.jsx')));
-  // La rareté vit dans le bandeau du haut, plus dans le hero (bloc 1).
-  // La date de fermeture a quitté le hero avec le formulaire : elle est
-  // dans la section de réservation, en bas, là où quelqu'un hésite.
-  t('la page garde la phrase de saison', /rarete\?\.texte/.test(lire('app/page.jsx')));
+  // Le bandeau et la phrase de saison sont retirés (Yahir, 2026-12-08).
+  t('🚨 le bandeau d\'annonce est retiré (2026-12-08)', !/BandeauRarete|bandeau-rarete/.test(lire('app/layout.jsx')));
+  t('la page ne porte plus de phrase de saison', !/rarete/.test(lire('app/page.jsx')));
 }
 
 console.log(`\n${pass}/${pass + fail} vérifications passées.`);

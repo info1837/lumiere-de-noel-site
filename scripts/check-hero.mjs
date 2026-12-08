@@ -76,25 +76,23 @@ console.log('\n--- 3. 🚨 DEUX portes, et pas une troisième ---');
 
 console.log('\n--- 4. 🚨 Aucun chiffre de rareté dans le hero ---');
 {
-  // La ligne de saison vit en haut de page (components/BandeauRarete.jsx),
-  // composée par lib/season.js. Le hero n'en parle plus du tout : il n'a
-  // même plus la donnée.
+  // La ligne de saison est retirée partout (2026-12-08). Le hero n'en
+  // parle pas : il n'a même pas la donnée.
   t('🚨 le hero ne reçoit plus la rareté', !/rarete/.test(heroCode));
   t('🚨 aucun nombre de places écrit en dur',
     !/\d+ (dates?|places?) restantes?/.test(heroCode));
   t('🚨 plus de « les dates de novembre partent en premier »',
     !/dates de novembre partent en premier/.test(heroCode));
-  // La date de fermeture est descendue dans la section de réservation,
-  // à l'endroit où quelqu'un hésite devant le formulaire.
-  t('🚨 la dernière date est dans la page, pas dans le hero',
-    /\{rarete\.texte\}\. Réservez votre date\./.test(sansCommentaires(page))
+  // Plus de date de fin de saison nulle part (2026-12-08).
+  t('🚨 aucune date de fin de saison, ni dans la page ni dans le hero',
+    !/rarete|dernières installations|12 décembre/.test(sansCommentaires(page))
     && !/hero-fermeture/.test(heroCode));
 }
 
 console.log('\n--- 5. La page lit le CRM côté serveur ---');
 {
   t('🚨 la page est asynchrone', /export default async function/.test(page));
-  t('🚨 elle lit les disponibilités', /await lireDisponibilites\(\)/.test(page));
+  t('🚨 elle lit les disponibilités (rabais d\'octobre)', /rabaisReservation\(await lireDisponibilites\(\)\)/.test(page));
   t('🚨 le hero est monté sans props — il n\'affiche plus de chiffre',
     /<Hero \/>/.test(page));
   // ⚠️ L'ANCIEN TEST EXIGEAIT « use client ». Il le justifiait par le

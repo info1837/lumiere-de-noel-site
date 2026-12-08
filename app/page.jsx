@@ -7,7 +7,7 @@ import RevelationLumiere from "@/components/RevelationLumiere";
 import VitrineDefilante from "@/components/VitrineDefilante";
 import VideoParlee from "@/components/VideoParlee";
 import { PucesVilles } from "@/components/sections";
-import { lireDisponibilites, messageRarete } from "@/lib/disponibilites";
+import { lireDisponibilites, rabaisReservation } from "@/lib/disponibilites";
 import { CTAButton, SectionTag, SectionTitle, FaqAccordion } from "@/components/ui";
 import { PHOTOS, paireAvantApres } from "@/components/photos";
 import { CadreAmpouleOffre } from "@/components/CadreAmpoule";
@@ -45,8 +45,8 @@ export const metadata = {
 //     section de l'offre, à côté de ce qu'il achète. Un prix seul dans sa
 //     section est un prix qu'on compare ; à côté de la liste, c'est un prix
 //     qui s'explique.
-//   · Bandeau ambre « les agendas se remplissent vite » — la ligne de
-//     saison en haut de page le dit déjà, avec un vrai chiffre.
+//   · Bandeau ambre « les agendas se remplissent vite » — retiré, comme
+//     le bandeau de saison du haut de page (2026-12-08).
 //   · « Zone de service » (pastilles de villes) — descend au pied de page,
 //     où les liens /secteur/* gardent toute leur valeur SEO.
 //   · ClientsFideles, Testimonials, trust-edge — le premier répétait le
@@ -58,12 +58,12 @@ export const metadata = {
 // =============================================================================
 
 export default async function Home() {
-  // La page lit le CRM (serveur). Null quand le CRM se tait : aucune
-  // mention de place ni de date, plutôt qu'un chiffre inventé.
-  const rarete = messageRarete(await lireDisponibilites());
+  // La page lit le CRM (serveur) pour le seul rabais de réservation ; 0
+  // quand le CRM se tait. Aucune mention de place ni de date (2026-12-08).
+  const rabais = rabaisReservation(await lireDisponibilites());
   // La question du rabais n'existe que pendant qu'il existe (le CRM le dit).
-  const faq = rarete?.rabaisOctobre > 0
-    ? [faqHome[0], faqRabaisOctobre(rarete.rabaisOctobre), ...faqHome.slice(1)]
+  const faq = rabais > 0
+    ? [faqHome[0], faqRabaisOctobre(rabais), ...faqHome.slice(1)]
     : faqHome;
 
   // ⚠️ LE COMPARATEUR MONTRE MAINTENANT UN VRAI AVANT/APRÈS.
@@ -297,9 +297,6 @@ export default async function Home() {
           <p className="bloc-formulaire__pied bloc-formulaire__pied--sombre">
             Vous préférez parler à quelqu&apos;un ?{" "}
             <LienTelephone />
-            {/* La dernière date est ICI, à l'endroit exact où quelqu'un
-                hésite à remplir le formulaire. Aucun compteur (2026-11-08). */}
-            {rarete?.texte && <><br />{rarete.texte}. Réservez votre date.</>}
           </p>
         </div>
       </section>

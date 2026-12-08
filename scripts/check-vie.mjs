@@ -151,7 +151,7 @@ console.log('\n--- 7. 🚨 L\'entête est une seule surface pleine ---');
     && /<div className="entete-fond" aria-hidden="true" \/>/.test(lire('app/ClientLayout.jsx')));
   t('🚨 …qui descend jusqu\'à un encart SOUS la pilule',
     /\.entete-fond \{[\s\S]{0,120}height: calc\(var\(--entete-total\) \+ var\(--entete-encart\)\);/.test(cssNu)
-    && /body\.avec-bandeau \.entete-fond \{\s*height: calc\(var\(--bandeau-h\) \+ var\(--entete-total\) \+ var\(--entete-encart\)\);/.test(cssNu));
+    && !/avec-bandeau|--bandeau-h/.test(cssNu));
   t('🚨 …et ne capte aucun clic', /\.entete-fond \{[\s\S]{0,300}pointer-events: none;/.test(cssNu));
 }
 

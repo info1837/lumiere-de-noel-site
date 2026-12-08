@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "next dev",
-    "build": "node --no-warnings scripts/check-photos.mjs && node scripts/check-assurance.mjs && next build && node --no-warnings scripts/check-pixel-lead.mjs",
+    "build": "node --no-warnings scripts/check-photos.mjs && node scripts/check-assurance.mjs && node scripts/check-sans-bandeau.mjs && node --import ./scripts/next-alias-register.mjs scripts/check-avis.mjs && next build && node --no-warnings scripts/check-pixel-lead.mjs",
     "start": "next start",
     "check:photos": "node --no-warnings scripts/check-photos.mjs",
     "check:concours-tirage": "node scripts/check-concours-tirage.mjs",
@@ -20,7 +20,8 @@
     "check:utm-navigateur": "node scripts/check-utm-vers-crm.mjs",
     "check:sim": "node scripts/check-simulateur-ordre.mjs",
     "check:accueil": "node scripts/check-hero.mjs && node scripts/check-respiration.mjs && node scripts/check-credibilite.mjs && node scripts/check-moins-de-boutons.mjs",
-    "check:saison": "node --import ./scripts/next-alias-register.mjs scripts/check-bandeau-rarete.mjs",
+    "check:saison": "node scripts/check-sans-bandeau.mjs",
+    "check:avis": "node --import ./scripts/next-alias-register.mjs scripts/check-avis.mjs",
     "check:lead": "node scripts/check-lead-simulateur.mjs",
     "images:avant-apres": "node scripts/preparer-avant-apres.mjs",
     "images:flous": "node scripts/generer-flous.mjs",

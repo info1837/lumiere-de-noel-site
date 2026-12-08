@@ -19,8 +19,8 @@ export const metadata = {
  * POURQUOI DU CSS ET PAS UNE MISE EN PAGE À PART. Le chrome est monté dans
  * `app/layout.jsx`, qui est la racine : un `layout.jsx` imbriqué ici ne peut
  * pas le retirer. Le faire disparaître proprement demanderait soit de rendre
- * NavBar, BandeauRarete, ServerFooter et MobileBottomBar conditionnels — donc
- * de toucher quatre composants partagés par les quarante pages d'un site en
+ * NavBar, ServerFooter et MobileBottomBar conditionnels — donc
+ * de toucher trois composants partagés par les quarante pages d'un site en
  * production, pour une seule page éphémère — soit de découper tout le dépôt en
  * groupes de routes avec deux racines. Les deux coûtent plus cher que ce
  * qu'ils achètent.
@@ -28,8 +28,6 @@ export const metadata = {
  * `display: none` ne se contente pas de cacher : l'élément sort du flux, de
  * l'ordre de tabulation ET de l'arbre d'accessibilité. Aucun de ces liens
  * n'est donc atteignable, ni au doigt, ni au clavier, ni au lecteur d'écran.
- * Le `padding-top` du bandeau est remis à zéro avec lui, sans quoi la page
- * s'ouvrirait sur 40 px de vide.
  *
  * ⚠️ `.tiroir` est dans la liste pour une raison qu'on ne voit pas à l'écran :
  * le menu mobile ne vit PAS dans l'entête, c'est un frère du <main> dans le
@@ -39,8 +37,7 @@ export const metadata = {
  * alors que l'entête avait bien disparu.
  */
 const PAGE_NUE = `
-  body.avec-bandeau { padding-top: 0; }
-  .bandeau-rarete, .entete-fond, .entete-pilule, .mobile-bottom-bar, .skip-link,
+  .entete-fond, .entete-pilule, .mobile-bottom-bar, .skip-link,
   .tiroir, body > footer { display: none !important; }
 `;
 

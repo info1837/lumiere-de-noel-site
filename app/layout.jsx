@@ -2,13 +2,11 @@ import "./globals.css";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { NavBar, MobileBottomBar } from "./ClientLayout";
-import BandeauRarete from "@/components/BandeauRarete";
-import { lireDisponibilites, messageRarete } from "@/lib/disponibilites";
 import { ServerFooter } from "./ServerFooter";
 import TelemetryClient from "./TelemetryClient";
 import FestiveLayer from "@/components/FestiveLayer";
 import { company, serviceArea, services } from "@/components/data";
-import { aggregateRating, sameAs } from "@/components/reviews";
+import { sameAs } from "@/components/reviews";
 import { PHOTOS } from "@/components/photos";
 import { GOOGLE_ADS_ID } from "@/lib/google-ads";
 
@@ -90,16 +88,9 @@ export const metadata = {
   },
 };
 
-export default async function RootLayout({ children }) {
-  // ⚠️ Le layout lit les disponibilités UNE fois et marque le <body>.
-  //
-  // C'est ce marqueur qui décale l'en-tête flottant de la hauteur du
-  // bandeau. Sans lui, la pilule reste collée en haut et RECOUVRE le
-  // bandeau dès qu'on défile — c'est ce que Yahir a vu sur /calculatrice.
-  //
-  // Et quand le CRM se tait, la classe n'est pas posée : aucun décalage,
-  // aucun espace vide en haut de page.
-  const rarete = messageRarete(await lireDisponibilites());
+export default function RootLayout({ children }) {
+  // Plus de bandeau d'annonce au-dessus de l'en-tête (Yahir, 2026-12-08) :
+  // le layout ne lit plus le CRM, et rien ne décale l'en-tête.
   return (
     <html lang="fr">
       <head>
@@ -164,21 +155,17 @@ export default async function RootLayout({ children }) {
                   itemOffered: { "@type": "Service", name: s.title, url: `${BASE}/services/${s.slug}` },
                 })),
               },
-              // aggregateRating + sameAs pilotés par components/reviews.js —
-              // émis seulement quand de vrais avis existent (pas de faux signal Google).
-              ...(aggregateRating ? {
-                aggregateRating: {
-                  "@type": "AggregateRating",
-                  ratingValue: aggregateRating.value,
-                  reviewCount: aggregateRating.count,
-                },
-              } : {}),
+              // ⚠️ JAMAIS de note ni d'avis en données structurées (2026-12-02,
+              // redit le 2026-12-08) : Google refuse les avis « autoproclamés »
+              // d'une entreprise locale. Les avis sont du contenu visible
+              // seulement (data/avis-google.js, scripts/check-avis.mjs).
+              // sameAs piloté par components/reviews.js.
               ...(sameAs && sameAs.length ? { sameAs } : {}),
             }),
           }}
         />
       </head>
-      <body className={rarete ? "avec-bandeau" : undefined}>
+      <body>
         <a href="#contenu" className="skip-link">Aller au contenu</a>
         <FestiveLayer />
 
@@ -224,11 +211,6 @@ export default async function RootLayout({ children }) {
           __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${GOOGLE_ADS_ID}');`,
         }} />
 
-        {/* Le bandeau AU-DESSUS de l'entête : c'est le premier chiffre que
-            le visiteur lit, et il ne doit pas disparaître au défilement
-            comme le ferait un élément de la nav. Il rend null quand le CRM
-            ne répond pas — aucun espace réservé, aucun squelette. */}
-        <BandeauRarete rarete={rarete} />
         <NavBar />
         <main id="contenu">{children}</main>
         <ServerFooter />

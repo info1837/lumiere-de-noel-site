@@ -62,22 +62,16 @@ console.log('\n--- 2. 🚨 DEUX portes dans le hero, jamais trois ---');
 
 console.log('\n--- 3. 🚨 La ligne de saison ne se lit qu\'UNE fois ---');
 {
-  const bandeau = lire('components/BandeauRarete.jsx');
+  // 2026-12-08 : la ligne de saison et le bandeau sont retirés partout
+  // (scripts/check-sans-bandeau.mjs garde le retrait).
   t('🚨 elle a quitté le hero', !/rarete/.test(heroCode));
   t('🚨 plus de « Installations octobre–novembre »', !/Installations octobre/.test(heroCode));
-  t('🚨 le bandeau la porte, et il la compose par lib/season.js',
-    /ligneSaison/.test(bandeau) && /segments\.map/.test(bandeau));
-  t('🚨 UNE seule écriture de la phrase dans tout le dépôt',
-    /export function ligneSaison/.test(lire('lib/season.js')));
-  // La date de fermeture est descendue en bas de l'accueil, dans la
-  // section de réservation.
-  t('🚨 la dernière date est dans la section de réservation',
-    /\{rarete\.texte\}\. Réservez votre date\./.test(lire('app/page.jsx')));
+  t('🚨 et la section de réservation ne la porte plus', !/rarete/.test(lire('app/page.jsx')));
 }
 
 console.log('\n--- 4. Ce à quoi on ne touche pas ---');
 {
-  t('🚨 le bandeau de rareté est intact', /<BandeauRarete/.test(lire('app/layout.jsx')));
+  t('🚨 le bandeau d\'annonce est retiré (2026-12-08)', !/BandeauRarete|bandeau-rarete/.test(lire('app/layout.jsx')));
   t('🚨 le pixel est intact', /eventID/.test(lire('lib/meta-lead-event.js')));
   t('🚨 l\'envoi vers /api/lead est intact', /fetch\("\/api\/lead"/.test(lire('components/data.js')));
   // Le formulaire a changé de place, pas de nature : il est en section 8

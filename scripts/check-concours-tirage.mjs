@@ -90,7 +90,7 @@ for (const [nomNav, moteur] of [["Chromium", chromium], ["WebKit", webkit]]) {
     t("bouton exact", norme(await p.textContent("button")) === "Dévoiler la gagnante");
     t("petit texte exact", norme(await p.textContent(".petit")) === "Tirage effectué le 6 novembre 2026, sous réserve du règlement");
     t("un seul H1", (await p.locator("h1").count()) === 1);
-    t("ni en-tête ni pied de page du site", (await p.locator("nav, .bandeau-rarete, #contenu").count()) === 0);
+    t("ni en-tête ni pied de page du site", (await p.locator("nav, #contenu").count()) === 0);
     t("polices Lumière chargées", await p.evaluate(async () => { await document.fonts.ready; return document.fonts.check('40px "Bebas Neue"') && document.fonts.check('16px "Nunito Sans"'); }));
     t("logo affiché", await p.evaluate(() => { const i = document.querySelector(".logo"); return i.complete && i.naturalWidth > 0; }));
     t("rien de la gagnante avant le clic", !/Laura|Sainte-Thérèse|Félicitations/.test(await p.evaluate(() => document.body.innerText)));

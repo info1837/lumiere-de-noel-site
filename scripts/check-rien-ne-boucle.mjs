@@ -36,7 +36,6 @@ console.log('\n--- 1. 🚨 Plus AUCUNE animation infinie, sauf la démo des DEL 
   const intruses = infinies.filter((r) => !AUTORISEES.includes(r));
   t('🚨 aucune boucle décorative ne subsiste', intruses.length === 0, intruses.join(' | ') || 'aucune');
   t('🚨 la neige du hero est partie', !infinies.includes('.flake') && !/snowFall/.test(cssNu));
-  t('🚨 le point du bandeau ne clignote plus', !infinies.includes('.bandeau-rarete__pastille'));
   t('🚨 la bande des réalisations ne tourne plus', !/defileGauche/.test(cssNu));
   t('🚨 les puces de liste ne scintillent pas', !/\.bulb--tw \{ animation/.test(cssNu));
   t('🚨 la guirlande LightString (morte) est retirée', !/lsAllume|\.ls-bulb/.test(cssNu)
@@ -58,7 +57,7 @@ console.log('\n--- 3. Ce à quoi on ne touche pas ---');
     /mobile-bottom-bar\$\{visible \? " est-visible" : ""\}/.test(lire('app/ClientLayout.jsx')));
   t('🚨 le pixel est intact', /eventID/.test(lire('lib/meta-lead-event.js')));
   t('🚨 l\'envoi vers /api/lead est intact', /fetch\("\/api\/lead"/.test(lire('components/data.js')));
-  t('🚨 le bandeau de rareté est intact', /<BandeauRarete/.test(lire('app/layout.jsx')));
+  t('🚨 le bandeau d\'annonce est retiré (2026-12-08)', !/BandeauRarete|bandeau-rarete/.test(lire('app/layout.jsx')));
 }
 
 console.log(`\n${pass}/${pass + fail} vérifications passées.`);

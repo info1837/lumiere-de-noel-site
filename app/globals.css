@@ -468,9 +468,6 @@ header > .container { max-width: 1320px; }
   z-index: 99;
   pointer-events: none;
 }
-body.avec-bandeau .entete-fond {
-  height: calc(var(--bandeau-h) + var(--entete-total) + var(--entete-encart));
-}
 
 .header-cta {
   display: inline-flex; align-items: center; gap: 8px;
@@ -1179,53 +1176,11 @@ textarea:focus-visible,
   .gallery-grid--large .gallery-grid { grid-template-columns: 1fr; gap: 16px; }
 }
 
-/* ── Bandeau de rareté ───────────────────────────────────────────────
-   ⚠️ IL EST FIXE, EN PLEINE LARGEUR, ET RIEN NE PASSE PAR-DESSUS.
-
-   Il vivait dans le flux normal : il défilait, et l'en-tête — une pilule
-   `position: fixed` — lui passait dessus dès le premier geste de
-   défilement. Sur /calculatrice, où le contenu commence haut, il était
-   recouvert avant même qu'on bouge.
-
-   Deux règles indissociables :
-     1. le bandeau est `fixed` à top:0, au-dessus de la pilule (z-index) ;
-     2. `body.avec-bandeau` pousse la pilule ET le contenu de sa hauteur.
-
-   La classe n'est posée que si le CRM a répondu. Sans bandeau, aucun
-   décalage, aucun espace vide.
-
-   ⚠️ L'APLAT AMBRE EST RETIRÉ, et ce n'est pas un choix de goût.
-   L'ambre est la couleur de la LUMIÈRE sur ce site : les points qui
-   brillent, les états actifs. Une bande jaune pleine largeur en haut de
-   chaque page s'en servait comme d'un fond, et lisait comme un
-   avertissement de navigateur — c'est le contraire d'une marque haut de
-   gamme. La barre passe en marine profond, le texte en crème (#F0EADE sur
-   #0A1524), et l'ambre ne reste que sur la pastille.
-   ⚠️ PLUS DE FILET DU BAS : la barre et le fond de l'entête (.entete-fond)
-   sont le MÊME marine #0A1524 et forment une seule surface. La pilule,
-   avec sa bordure, suffit à distinguer l'entête de la barre. */
-:root { --bandeau-h: 40px; }
-
-.bandeau-rarete {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  /* Au-dessus de la pilule (100) et de la neige (45), sous le tiroir
-     (1090) qui doit pouvoir tout couvrir. */
-  z-index: 200;
-  min-height: var(--bandeau-h);
-  display: flex;
-  align-items: center;
-  background: #0A1524;
-  color: var(--texte);
-  font-size: var(--t-2);
-  line-height: 1.35;
-}
-body.avec-bandeau .entete-pilule {
-  top: calc(var(--bandeau-h) + var(--entete-encart)) !important;
-}
-body.avec-bandeau { padding-top: var(--bandeau-h); }
-/* Une ancre cliquée ne doit pas atterrir SOUS la barre. */
-body.avec-bandeau [id] { scroll-margin-top: calc(var(--bandeau-h) + var(--entete-h) + 12px); }
+/* ── Ancres sous l'entête fixe ───────────────────────────────────────
+   Le bandeau d'annonce du haut de page est RETIRÉ (Yahir, 2026-12-08) :
+   plus de `body.avec-bandeau`, plus de `--bandeau-h`. Seule l'entête est
+   fixe ; une ancre cliquée atterrit juste sous elle. */
+[id] { scroll-margin-top: calc(var(--entete-total) + 12px); }
 
 /* ⚠️ Un CHAMP de formulaire arrive seul. Mesuré sur /soumission à 390 px,
    entête jusqu'à 110 px : le champ atterrissait à y=114 — correct — mais son
@@ -1236,100 +1191,14 @@ body.avec-bandeau [id] { scroll-margin-top: calc(var(--bandeau-h) + var(--entete
    Le navigateur fait défiler vers le CHAMP (validation, focus, ancre) : c'est
    donc au champ de réserver la place de son étiquette. 72 px couvrent une
    étiquette sur deux lignes avec de la marge.
-   Le [id] n'est pas décoratif : la règle d'ancre juste au-dessus pèse (0,2,1)
-   et l'emporterait sur un sélecteur qui ne compte que des éléments. Le
-   navigateur ne fait défiler que vers des champs qui ont un id, de toute
-   façon — c'est par leur id que la validation les désigne.
+   Le [id] compte : la règle d'ancre juste au-dessus pèse (0,1,0) et ce
+   sélecteur doit l'emporter. Le navigateur ne fait défiler que vers des
+   champs qui ont un id, de toute façon — c'est par leur id que la
+   validation les désigne.
    Les Select sur mesure sont des <button class="ld-select__trigger"> : d'où
    `button` dans la liste, et non un nom de classe deviné. */
-form :is(input, select, textarea, button)[id],
-body.avec-bandeau form :is(input, select, textarea, button)[id] {
-  scroll-margin-top: calc(var(--bandeau-h, 0px) + var(--entete-h) + 72px);
-}
-
-.bandeau-rarete__contenu {
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 8px 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.bandeau-rarete__pastille {
-  width: 7px; height: 7px; border-radius: var(--r-pilule);
-  background: #F0BA54;
-  /* La lueur fait la différence entre « une puce » et « une lumière ». */
-  box-shadow: 0 0 7px rgba(240, 186, 84, 0.85);
-  flex-shrink: 0;
-  /* Elle ne respire plus (passe « effets sobres ») : premier écran, donc
-     rien ne bouge. La lueur suffit à dire « lumière ». */
-}
-/* UN seul jeu de segments. Il y en avait deux — une version « large » et
-   une version « compacte » rendues en parallèle, le CSS cachant l'une ou
-   l'autre. Deux écritures de la même donnée dans le même HTML, c'était
-   deux occasions de les faire diverger. Maintenant lib/season.js compose
-   la phrase, et le CSS ne fait que la laisser respirer ou non. */
-.bandeau-rarete__seg {
-  color: var(--texte-2);
-  white-space: nowrap;
-}
-.bandeau-rarete__seg--marque {
-  color: var(--texte);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-/* Le point médian sépare, plutôt qu'un filet vertical : sur une ligne fine
-   un filet pèse plus que le mot qu'il sépare. */
-.bandeau-rarete__seg + .bandeau-rarete__seg::before {
-  content: "·";
-  margin-right: 10px;
-  color: var(--texte-2);
-}
-.bandeau-rarete__lien {
-  color: var(--texte);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  margin-left: auto;
-  font-weight: 700;
-}
-
-/* Sur téléphone la ligne passe à deux niveaux : le chiffre du mois le plus
-   proche reste seul sur la première, c'est lui l'information. La hauteur du
-   token suit — sinon la pilule se replacerait sur l'ancienne mesure et
-   recouvrirait la deuxième ligne. */
-@media (max-width: 720px) {
-  /* Valeur de DÉPART seulement : MesureBandeau la corrige au rendu. */
-  :root { --bandeau-h: 36px; }
-  .bandeau-rarete { font-size: var(--t-1); }
-  .bandeau-rarete__contenu { padding: 7px 16px; gap: 8px; flex-wrap: nowrap; overflow: hidden; }
-  .bandeau-rarete__lien { margin-left: 0; }
-  /* 2026-11-08 : la phrase « Places limitées — dernières installations le
-     12 décembre » ne tient pas sur une ligne à 390 px avec le lien. Sur
-     téléphone : « Saison 2026 » saute, la phrase peut se replier, et le
-     lien « Réservez votre date » passe dessous au lieu d'être coupé. */
-  .bandeau-rarete__contenu { flex-wrap: wrap; overflow: visible; row-gap: 2px; }
-  .bandeau-rarete__seg { white-space: normal; }
-  .bandeau-rarete__seg--marque { display: none; }
-  .bandeau-rarete__seg--marque + .bandeau-rarete__seg::before { content: none; }
-}
-
-/* ── ≤ 480 px : UNE seule ligne ──────────────────────────────────────
-   La ligne complète se repliait sur trois niveaux et le bandeau prenait
-   88 px — un quart de l'écran d'un téléphone, avant même d'avoir vu la
-   marque. La version compacte tient sur une ligne, et le token descend
-   avec elle (MesureBandeau le confirme au rendu). */
-@media (max-width: 480px) {
-  :root { --bandeau-h: 34px; }
-  .bandeau-rarete { font-size: var(--t-1); }
-  .bandeau-rarete__contenu { padding: 6px 14px; gap: 7px; }
-  /* ⚠️ La DATE DE FERMETURE sort de la barre sous 480 px — elle n'est pas
-     perdue : la section de réservation la porte, en bas de l'accueil, à
-     l'endroit exact où quelqu'un hésite à remplir le formulaire. La garder
-     ici repliait la ligne sur trois niveaux : 88 px pris en haut de
-     l'écran, avant même d'avoir vu la marque. */
-  .bandeau-rarete__seg:nth-child(n+4) { display: none; }
+form :is(input, select, textarea, button)[id] {
+  scroll-margin-top: calc(var(--entete-h) + 72px);
 }
 
 /* La mention de fermeture sous le bouton du hero — téléphone seulement.
@@ -3512,32 +3381,9 @@ section, .bande-accueil, .section-bande, .section-puces, .section-avis {
 @media (max-width: 767.98px) { .masque-mobile { display: none !important; } }
 @media (min-width: 768px) { .masque-bureau { display: none !important; } }
 
-/* ═══ CHROME MOBILE : bandeau 36 px, entête 56 px, barre du bas 62 px ═══ */
+/* ═══ CHROME MOBILE : entête 56 px, barre du bas 62 px (plus de bandeau, 2026-12-08) ═══ */
 @media (max-width: 767.98px) {
-  :root { --entete-h: 56px; --entete-encart: 0px; --bandeau-h: 36px; --gouttiere: 20px; }
-
-  /* Bandeau : une ligne, coupée proprement, un bouton Fermer. */
-  .bandeau-rarete { height: var(--bandeau-h); min-height: 0; font-size: var(--t-1); transition: transform 220ms ease-out; }
-  .bandeau-rarete__contenu { height: 100%; padding: 0 0 0 16px; gap: var(--s-2); flex-wrap: nowrap !important; overflow: hidden; }
-  .bandeau-rarete__texte {
-    flex: 1; min-width: 0; display: block;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    color: var(--texte); text-decoration: none;
-  }
-  .bandeau-rarete__texte .bandeau-rarete__seg { white-space: nowrap; display: inline; }
-  .bandeau-rarete__texte .bandeau-rarete__seg:nth-child(n+4) { display: inline; }
-  .bandeau-rarete__lien { display: none; }
-  .bandeau-rarete__fermer {
-    flex: none; width: 44px; height: var(--bandeau-h);
-    display: grid; place-items: center;
-    background: none; border: 0; color: var(--texte); cursor: pointer;
-  }
-  /* Repliée en défilant vers le bas, fermée pour la visite. */
-  html.bandeau-replie .bandeau-rarete { transform: translateY(-100%); }
-  /* L'entête monte avec le bandeau : une translation, jamais `top` animé. */
-  html.bandeau-replie body.avec-bandeau .entete-pilule { transform: translateY(calc(-1 * var(--bandeau-h))); }
-  html.bandeau-ferme body.avec-bandeau { padding-top: 0; }
-  html.bandeau-ferme body.avec-bandeau .entete-pilule { top: 0 !important; }
+  :root { --entete-h: 56px; --entete-encart: 0px; --gouttiere: 20px; }
 
   /* Entête : pleine largeur, 56 px, OPAQUE. */
   .entete-fond { display: none; }
@@ -3551,7 +3397,6 @@ section, .bande-accueil, .section-bande, .section-puces, .section-avis {
     backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
     transition: transform 220ms ease-out;
   }
-  body.avec-bandeau .entete-pilule { top: var(--bandeau-h) !important; }
   .entete-pilule .header-row { padding: 0 8px 0 16px !important; min-height: 0; height: 100%; }
   .site-logo { height: 32px; }
   .header-cta { padding: 0 14px; min-height: 40px; font-size: var(--t-1); letter-spacing: var(--bouton-espacement); text-transform: uppercase; }
@@ -3562,8 +3407,6 @@ section, .bande-accueil, .section-bande, .section-puces, .section-avis {
   body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (min-width: 768px) {
-  .bandeau-rarete__fermer { display: none; }
-  .bandeau-rarete__texte { display: contents; color: inherit; text-decoration: none; }
   .entete-pilule { background: rgba(11, 27, 43, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: background 0.25s; }
   .entete-pilule[data-solide] { background: rgba(11, 27, 43, 0.92); }
 }
@@ -3571,11 +3414,10 @@ section, .bande-accueil, .section-bande, .section-puces, .section-avis {
 /* ═══ HERO AU TÉLÉPHONE : la maison d'abord, le texte sur le dégradé ═══ */
 @media (max-width: 767.98px) {
   .hero-section {
-    min-height: calc(100svh - var(--bandeau-h, 0px));
+    min-height: 100svh;
     padding: 0 0 var(--s-6);
     align-items: flex-end;
   }
-  body:not(.avec-bandeau) .hero-section { min-height: 100svh; }
   .hero-section > picture img, .hero-section > img, .hero-video { object-position: center 30%; }
   /* Rien sur la maison : le voile ne prend que le bas. */
   .hero-voile-gauche { background: none; }
@@ -3872,14 +3714,12 @@ textarea { font-size: var(--t-3); }
 }
 @media (max-width: 767.98px) {
   .hero-ligne > .masque-mobile + *::before { content: none; margin: 0; }
-  .bandeau-rarete__texte .bandeau-rarete__seg + .bandeau-rarete__seg::before { content: "·"; margin: 0 6px; }
 }
 
 /* ═══ Accueil au téléphone : tenir en 8 écrans ═════════════════════════ */
 @media (max-width: 767.98px) {
   /* Le hero laisse dépasser la bande de confiance au premier écran. */
-  .hero-section { min-height: calc(100svh - var(--bandeau-h, 0px) - 64px); }
-  body:not(.avec-bandeau) .hero-section { min-height: calc(100svh - 64px); }
+  .hero-section { min-height: calc(100svh - 64px); }
 
   /* Bande de confiance : une seule ligne qu'on fait glisser. */
   .bande-confiance { padding: var(--s-2) 0; }
@@ -3931,8 +3771,7 @@ textarea { font-size: var(--t-3); }
      titre dit déjà la même chose. Un sur-titre seul (sans titre dessous)
      reste. Règle unique, partout (2026-12-02). */
   .sur-titre:has(+ h2), .sur-titre:has(+ h1) { display: none; }
-  .hero-section { min-height: calc(100svh - var(--bandeau-h, 0px) - 110px); }
-  body:not(.avec-bandeau) .hero-section { min-height: calc(100svh - 110px); }
+  .hero-section { min-height: calc(100svh - 110px); }
   .section-simulateur .revel-legende { display: none; }
   .offre-permanent { margin-top: var(--s-1) !important; }
   .pied-liens-bas > a:not([href="/confidentialite"]) { display: none; }
@@ -3952,8 +3791,7 @@ textarea { font-size: var(--t-3); }
   .galerie-compte, .defile + .section-lien { margin-top: var(--s-3); }
 }
 @media (max-width: 767.98px) {
-  .hero-section { min-height: calc(100svh - var(--bandeau-h, 0px) - 130px); }
-  body:not(.avec-bandeau) .hero-section { min-height: calc(100svh - 130px); }
+  .hero-section { min-height: calc(100svh - 130px); }
   .frise--trois { gap: var(--s-3); }
   .faq-item button { padding: 14px 4px !important; }
   .formulaire__progression { margin-bottom: var(--s-3); }

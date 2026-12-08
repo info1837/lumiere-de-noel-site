@@ -64,10 +64,9 @@ console.log('\n--- 1. 🚨 Le défilement est celui du navigateur ---');
   t('🚨 aucun scrollTo/scrollBy « smooth » dans le code', ou(/behavior:\s*["']smooth["']/).length === 0, ou(/behavior:\s*["']smooth["']/).join(', '));
   // Plus rien de piloté par le défilement : ni le comparateur, ni la frise.
   const ecoutes = ou(/addEventListener\(\s*["']scroll["']/);
-  // Deux écouteurs, passifs, qui ne font que poser un état : l'opacité de
-  // l'entête, et le repli du bandeau au téléphone (2026-12-02). Rien d'autre.
-  t('🚨 deux écouteurs de défilement seulement : entête, repli du bandeau', ecoutes.length === 2 && ecoutes.includes('app/ClientLayout.jsx') && ecoutes.includes('components/BandeauRarete.jsx'), ecoutes.join(', '));
-  t('🚨 …le bandeau aussi en passif', /addEventListener\("scroll", auDefilement, \{ passive: true \}\)/.test(lire('components/BandeauRarete.jsx')));
+  // Un écouteur, passif, qui ne fait que poser un état : l'opacité de
+  // l'entête. Le repli du bandeau est parti avec le bandeau (2026-12-08).
+  t('🚨 un seul écouteur de défilement : l\'entête', ecoutes.length === 1 && ecoutes.includes('app/ClientLayout.jsx'), ecoutes.join(', '));
   t('🚨 …et il est passif', /addEventListener\("scroll", onScroll, \{ passive: true \}\)/.test(lire('app/ClientLayout.jsx')));
   t('🚨 le comparateur ne suit plus le défilement', !/surDefilement|progressionDansEcran/.test(revel));
   t('🚨 la frise ne se trace plus au défilement', !/--frise-p/.test(css) && !/frise/.test(couche.replace(/\.frise-etape/g, '')));
@@ -143,7 +142,7 @@ console.log('\n--- 7. Ce à quoi on ne touche pas ---');
 {
   t('🚨 le pixel est intact', /eventID/.test(lire('lib/meta-lead-event.js')));
   t('🚨 l\'envoi vers /api/lead est intact', /fetch\("\/api\/lead"/.test(lire('components/data.js')));
-  t('🚨 le bandeau de rareté est intact', /<BandeauRarete/.test(lire('app/layout.jsx')));
+  t('🚨 le bandeau d\'annonce est retiré (2026-12-08)', !/BandeauRarete|bandeau-rarete/.test(lire('app/layout.jsx')));
   t('🚨 la barre du bas reste conditionnelle', /mobile-bottom-bar\$\{visible \? " est-visible" : ""\}/.test(lire('app/ClientLayout.jsx')));
 }
 

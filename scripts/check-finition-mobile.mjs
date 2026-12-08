@@ -3,8 +3,8 @@
 //   BASE_URL=http://127.0.0.1:3000 node scripts/check-finition-mobile.mjs
 //
 // Contre un serveur lancé (`next start`). Vérifie, à 390 × 844 sauf mention :
-//   1. le chrome fixe (bandeau + entête + barre du bas) couvre ≤ 120 px en
-//      cours de défilement ; bandeau ≤ 36 px, une ligne, bouton Fermer ;
+//   1. le chrome fixe (entête + barre du bas) couvre ≤ 120 px en
+//      cours de défilement ; plus de bandeau d'annonce (retiré le 2026-12-08) ;
 //      entête 56 px opaque ;
 //   2. la barre du bas : absente tant que le hero est à l'écran, présente
 //      après, absente pendant que le formulaire est à l'écran ;
@@ -14,11 +14,16 @@
 //      sections à 48–56 px ;
 //   5. aucun débordement horizontal à 360, 390, 430, 768 et 1440 ;
 //   6. les avis Google : bande de confiance (5 éléments, la note en tête),
-//      9 cartes sur l'accueil, lien vers la fiche, et AUCUN JSON-LD
+//      une carte par texte de data/avis-google.js sur l'accueil, lien vers la fiche, et AUCUN JSON-LD
 //      Review / AggregateRating nulle part ;
 //   7. le formulaire en deux étapes au téléphone, champs ≥ 48 px ;
 //   8. (450) 400-NOEL partout (+14504006635, la fiche Google et Sophie), jamais le 438 812.
 import { chromium } from "playwright";
+import fs from "node:fs";
+// Le compte et le nombre de textes viennent de la source unique (data/avis-google.js).
+const AVIS_SRC = fs.readFileSync(new URL("../data/avis-google.js", import.meta.url), "utf8");
+const AVIS_TOTAL = Number(AVIS_SRC.match(/total: (\d+),/)[1]);
+const AVIS_TEXTES = (AVIS_SRC.match(/^\s*\{\s*id: "/gm) || []).length;
 
 const BASE = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
 let pass = 0, fail = 0;
@@ -69,18 +74,18 @@ for (const [u, max] of Object.entries(PAGES)) {
   await p.goto(BASE + "/", { waitUntil: "load" });
   await p.waitForTimeout(400);
   const b = await p.evaluate(() => {
-    const ba = document.querySelector(".bandeau-rarete"), en = document.querySelector(".entete-pilule");
-    const lh = ba ? parseFloat(getComputedStyle(ba.querySelector(".bandeau-rarete__texte") || ba).lineHeight) || 18 : 0;
+    const en = document.querySelector(".entete-pilule");
     return {
-      bandeau: ba ? Math.round(ba.getBoundingClientRect().height) : 0,
-      fermer: !!ba?.querySelector(".bandeau-rarete__fermer"),
-      uneLigne: ba ? ba.querySelector(".bandeau-rarete__texte").getBoundingClientRect().height <= lh * 1.5 : true,
+      // Le bandeau d'annonce est retiré (2026-12-08) : rien au-dessus de l'entête.
+      bandeau: document.querySelectorAll(".bandeau-rarete, [class*='bandeau-rarete']").length,
+      haut: Math.round(en.getBoundingClientRect().top),
+      padHaut: getComputedStyle(document.body).paddingTop,
       entete: Math.round(en.getBoundingClientRect().height),
       fondEntete: getComputedStyle(en).backgroundColor,
       barre: getComputedStyle(document.querySelector(".mobile-bottom-bar")).opacity,
     };
   });
-  t("bandeau ≤ 36 px, une ligne, bouton Fermer", b.bandeau <= 36 && b.uneLigne && (b.bandeau === 0 || b.fermer), JSON.stringify({ h: b.bandeau, l: b.uneLigne, f: b.fermer }));
+  t("plus de bandeau d'annonce ; l'entête colle au haut, aucun vide au-dessus", b.bandeau === 0 && b.haut === 0 && b.padHaut === "0px", JSON.stringify({ n: b.bandeau, haut: b.haut, pad: b.padHaut }));
   t("entête 56 px, opaque", b.entete === 56 && /^rgb\(/.test(b.fondEntete), `${b.entete} px, ${b.fondEntete}`);
   t("barre du bas absente au premier écran (hero visible)", +b.barre < 0.1, `opacité ${b.barre}`);
   await p.evaluate(() => scrollTo(0, document.querySelector(".hero-section").getBoundingClientRect().bottom + scrollY + 40));
@@ -91,13 +96,6 @@ for (const [u, max] of Object.entries(PAGES)) {
   t("barre du bas absente pendant que le formulaire est à l'écran", +(await p.evaluate(() => getComputedStyle(document.querySelector(".mobile-bottom-bar")).opacity)) < 0.1);
   const pad = await p.evaluate(() => getComputedStyle(document.querySelector(".mobile-bottom-bar")).paddingBottom);
   t("barre du bas : zone sûre d'iOS prévue (env(safe-area-inset-bottom))", (await p.evaluate(() => [...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => /safe-area-inset-bottom/.test(r.cssText) && /mobile-bottom-bar/.test(r.cssText)); } catch { return false; } }))), pad);
-  // Fermer le bandeau
-  if (b.bandeau) {
-    await p.evaluate(() => scrollTo(0, 0));
-    await p.click(".bandeau-rarete__fermer");
-    await p.waitForTimeout(200);
-    t("le bandeau se ferme", (await p.$(".bandeau-rarete")) === null);
-  }
   await p.close();
 }
 
@@ -154,9 +152,9 @@ console.log("\n--- 6. Avis Google : visibles, jamais en données structurées --
     lien: document.querySelector("#avis a[href*='google.com/maps?cid=3327085805956900720']")?.target,
     ordre: [...document.querySelectorAll("main > section, main > nav")].map((s) => s.id || s.className.split(" ")[0]),
   }));
-  t("bande de confiance : la note Google en tête, 5 éléments", r.bande.length === 5 && /^5,0 ★ sur Google · 14 avis$/.test(r.bande[0]), r.bande.join(" | "));
+  t("bande de confiance : la note Google en tête, 5 éléments", r.bande.length === 5 && r.bande[0] === `5,0 ★ sur Google · ${AVIS_TOTAL} avis`, r.bande.join(" | "));
   t("bande de confiance : seulement des noms déjà sur le site", ["Fier partenaire de la Ville de Montréal", "Hôtel Nelligan", "Hôtel Place d'Armes", "3e saison"].every((x) => r.bande.includes(x)));
-  t("accueil : 9 cartes d'avis", r.cartes === 9, String(r.cartes));
+  t(`accueil : ${AVIS_TEXTES} cartes d'avis`, r.cartes === AVIS_TEXTES, String(r.cartes));
   t("« Voir tous les avis sur Google » ouvre la fiche dans un nouvel onglet", r.lien === "_blank");
   const iInclus = r.ordre.indexOf("inclus"), iAvis = r.ordre.indexOf("avis");
   t("les avis suivent « ce qui est inclus + prix »", iAvis === iInclus + 1, r.ordre.join(" > "));

@@ -89,7 +89,7 @@ console.log('\n--- 5. Ce à quoi on ne touche pas ---');
 {
   t('🚨 le pixel est intact', /eventID/.test(lire('lib/meta-lead-event.js')));
   t('🚨 l\'envoi vers /api/lead est intact', /fetch\("\/api\/lead"/.test(lire('components/data.js')));
-  t('🚨 le bandeau de rareté est intact', /<BandeauRarete/.test(lire('app/layout.jsx')));
+  t('🚨 le bandeau d\'annonce est retiré (2026-12-08)', !/BandeauRarete|bandeau-rarete/.test(lire('app/layout.jsx')));
   t('les deux liens de la barre sont toujours là',
     /className="bottom-bar-call"/.test(layout) && /className="bottom-bar-quote"/.test(layout));
   t('le numéro est toujours le bon', /company\.phoneHref/.test(layout));

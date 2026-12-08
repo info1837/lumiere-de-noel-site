@@ -77,22 +77,22 @@ console.log('\n--- 4. 🚨 Un champ arrive avec son étiquette ---');
   t('🚨 les champs de formulaire ont leur propre marge d\'ancrage',
     /form :is\(input, select, textarea, button\)\[id\]/.test(cssNu));
   t('🚨 elle dégage 72 px de plus que l\'entête',
-    /scroll-margin-top: calc\(var\(--bandeau-h, 0px\) \+ var\(--entete-h\) \+ 72px\)/.test(cssNu));
-  // ⚠️ body.avec-bandeau [id] pèse (0,2,1). Un sélecteur qui ne compte que des
-  // éléments perd, silencieusement : la règle existe et ne s'applique jamais.
+    /scroll-margin-top: calc\(var\(--entete-h\) \+ 72px\)/.test(cssNu));
+  // ⚠️ [id] pèse (0,1,0). Un sélecteur qui ne compte que des éléments perd,
+  // silencieusement : la règle existe et ne s'applique jamais.
   t('🚨 le [id] final lui donne le poids de battre la règle d\'ancre',
-    /body\.avec-bandeau form :is\(input, select, textarea, button\)\[id\] \{/.test(cssNu));
+    /form :is\(input, select, textarea, button\)\[id\] \{/.test(cssNu));
   t('🚨 les Select sur mesure sont couverts (ce sont des <button>)',
     /:is\(input, select, textarea, button\)/.test(cssNu));
-  t('la règle d\'ancre générale est intacte',
-    /body\.avec-bandeau \[id\] \{ scroll-margin-top: calc\(var\(--bandeau-h\) \+ var\(--entete-h\) \+ 12px\); \}/.test(cssNu));
+  t('la règle d\'ancre générale est intacte (sous l\'entête, sans bandeau)',
+    /\[id\] \{ scroll-margin-top: calc\(var\(--entete-total\) \+ 12px\); \}/.test(cssNu));
 }
 
 console.log('\n--- 5. Ce à quoi on ne touche pas ---');
 {
   t('🚨 le pixel est intact', /eventID/.test(lire('lib/meta-lead-event.js')));
   t('🚨 l\'envoi vers /api/lead est intact', /fetch\("\/api\/lead"/.test(lire('components/data.js')));
-  t('🚨 le bandeau de rareté est intact', /<BandeauRarete/.test(lire('app/layout.jsx')));
+  t('🚨 le bandeau d\'annonce est retiré (2026-12-08)', !/BandeauRarete|bandeau-rarete/.test(lire('app/layout.jsx')));
   t('🚨 la barre du bas reste conditionnelle (bloc 2)',
     /mobile-bottom-bar\$\{visible \? " est-visible" : ""\}/.test(lire('app/ClientLayout.jsx')));
   // Deux, depuis la refonte : « Réserver ma date » et « Voir ma maison
