@@ -374,6 +374,18 @@ SAISON_2026["s26-glacons-portique"] = s26("h01-maison-pierre-glacons-portique", 
   alt: "Maison de pierre : lumières en glaçons blanc chaud le long de la ligne de toit, portique bordé de glaçons et poteaux enrubannés de verdure illuminée, près du bonhomme de neige et des cannes de bonbon du propriétaire",
 });
 
+// ── LOT 6 (2026-12-09) — public/images/reel/2026/a01-* ───────────────────
+// scripts/preparer-photos-2026.mjs --lot 6. Une photo, une maison : très
+// grande épinette illuminée du pied à la cime, à côté d'une maison de pierre.
+// GÉNÉRIQUE : aucune ville, aucune rue, aucune hauteur dans l'alt ni la légende.
+// Où : vitrine de l'accueil (2e carte), photo principale du bloc des arbres du
+// service résidentiel, carte « Saison 2026 — autres propriétés » de /realisations.
+SAISON_2026["s26-epinette-geante"] = s26("a01-epinette-geante-illuminee-maison-pierre", {
+  largeur: 1694, hauteur: 1898,
+  legende: "Épinette illuminée du pied à la cime",
+  alt: "Très grande épinette garnie de lumières blanc chaud du pied à la cime, le tronc enrubanné à sa base, à côté d'une maison de pierre à la tombée du jour",
+});
+
 const GENERIQUES = {
   ...SAISON_2026,
   ...GENERIQUES_2026,

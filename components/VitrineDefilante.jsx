@@ -24,6 +24,8 @@ export const TAILLES_VITRINE = "(max-width: 631px) 240px, (max-width: 1105px) 38
 // La VEDETTE (`vedette: true`, la première photo) : au téléphone, une carte de
 // la bande comme les autres ; à partir de 769 px, toute la rangée, puis la
 // moitié gauche de la grille (deux colonnes × deux rangées) à partir de 1024.
+// `haute` (l'épinette géante, 2026-12-09) : deux rangées de la grille dès 769 px,
+// une carte comme les autres au téléphone ; `position` = son object-position.
 export const TAILLES_VEDETTE = "(max-width: 631px) 240px, (max-width: 768px) 38vw, (max-width: 1023px) 100vw, 590px";
 
 export default function VitrineDefilante({ items = [] }) {
@@ -62,9 +64,9 @@ export default function VitrineDefilante({ items = [] }) {
     >
       <div className={`defile-piste${items[0]?.vedette ? " defile-piste--vedette" : ""}`}>
         {items.map((p, i) => (
-          <figure className="defile-item" key={`${i}-${p.image}`}>
+          <figure className={`defile-item${p.haute ? " defile-item--haute" : ""}`} key={`${i}-${p.image}`}>
             <Image src={p.image} alt={p.alt} fill sizes={i === 0 && p.vedette ? TAILLES_VEDETTE : TAILLES_VITRINE}
-              draggable={false} style={{ objectFit: "cover" }} />
+              draggable={false} style={{ objectFit: "cover", ...(p.position ? { objectPosition: p.position } : null) }} />
             <figcaption>{p.caption}</figcaption>
           </figure>
         ))}

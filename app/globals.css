@@ -2562,6 +2562,13 @@ a[class*="cta"], button[class*="cta"], .sim-cta {
   gap: 18px; margin-top: 36px; max-width: 980px; margin-inline: auto;
 }
 .lot3-arbres__principale, .lot3-arbres__large { aspect-ratio: 4 / 5; }
+/* Lot 6 (2026-12-09) : l'épinette géante, photo principale (service
+   résidentiel). Ordinateur : trois portraits de même hauteur, l'épinette plus
+   large ; téléphone : l'épinette haute à gauche, Westmount empilé à droite. */
+.lot3-arbres__grille--epinette { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); max-width: 1180px; }
+.lot3-arbres__epinette { aspect-ratio: 4 / 5; }
+.lot3-arbres__grille--epinette .lot3-arbres__principale,
+.lot3-arbres__grille--epinette .lot3-arbres__large { aspect-ratio: auto; height: 100%; }
 .lot3-copros__corps {
   display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
   gap: 56px; align-items: center; max-width: 980px;
@@ -2574,7 +2581,7 @@ a[class*="cta"], button[class*="cta"], .sim-cta {
   .lot3-ville__compact { grid-template-columns: 1fr; gap: 24px; }
   /* Deux portraits côte à côte : la principale en grand, l'autre à côté. */
   .lot3-arbres__grille { gap: 10px; margin-top: 26px; }
-  .lot3-arbres__principale figcaption, .lot3-arbres__large figcaption { font-size: var(--t-2); padding: 26px 10px 10px; }
+  .lot3-arbres__principale figcaption, .lot3-arbres__large figcaption, .lot3-arbres__epinette figcaption { font-size: var(--t-2); padding: 26px 10px 10px; }
   .lot3-copros__corps { grid-template-columns: 1fr; gap: 24px; }
   .lot3-photo { border-radius: var(--r-carte); }
 }
@@ -3202,6 +3209,8 @@ section.concours-reglement { background: #060E18; padding: clamp(48px, 8vw, 80px
   .defile-item { width: auto; }
   /* La vedette (saison 2026) : toute la rangée, au-dessus des quatre autres. */
   .defile-piste--vedette > :first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  /* L'épinette géante (2026-12-09) : une case haute, deux rangées. */
+  .defile-item--haute { grid-row: span 2; aspect-ratio: auto; }
 
   /* 6 · Les vidéos de Yahir : affiche propre et UN bouton lecture ; les
      contrôles du navigateur seulement une fois lancée (VideoParlee.jsx). */
@@ -3239,6 +3248,10 @@ section.concours-reglement { background: #060E18; padding: clamp(48px, 8vw, 80px
   /* …puis la moitié gauche : deux colonnes, deux rangées, à côté du carré
      des quatre photos situées (qui gardent leur taille). */
   .defile-piste--vedette > :first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; height: 100%; }
+  /* Six cartes (2026-12-09) : vedette (2 × 2), l'épinette (1 × 2), Blainville
+     et Saint-Jérôme empilées à droite ; les deux suivantes en deux larges
+     dessous (2 : 1). */
+  .defile-piste--vedette > .defile-item--haute ~ :nth-child(n + 5) { grid-column: span 2; aspect-ratio: 2 / 1; }
 }
 @media (min-width: 769px) {
   /* 6 · La vidéo du fondateur s'aligne sur la grille de la page (bord
@@ -3851,6 +3864,11 @@ textarea { font-size: var(--t-3); }
   .carte-service__corps { padding: var(--s-3) var(--s-4) var(--s-4); }
   /* Arbres branche par branche : deux carrés. */
   .lot3-arbres__principale, .lot3-arbres__large { aspect-ratio: 1 / 1; }
+  /* …avec l'épinette : elle à gauche sur deux rangées, les deux carrés empilés. */
+  .lot3-arbres__grille--epinette { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lot3-arbres__grille--epinette .lot3-arbres__epinette { grid-row: span 2; aspect-ratio: auto; height: 100%; }
+  .lot3-arbres__grille--epinette .lot3-arbres__principale,
+  .lot3-arbres__grille--epinette .lot3-arbres__large { aspect-ratio: 1 / 1; height: auto; }
 }
 /* Tiroir, secteurs en deux colonnes : 15 px (--t-2) — à 17, « Saint-Eustache »
    et « Boucherville » passaient à la ligne à 390 px. */

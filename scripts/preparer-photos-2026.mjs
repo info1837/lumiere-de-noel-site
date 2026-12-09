@@ -7,6 +7,7 @@
 //   lot 3 : npm run images:2026 -- ~/Downloads/lumiere-header/photos/nouvelles-3 --lot 3
 //   lot 4 : retiré du site le 2026-12-07 (camion et échelle à l'avant-plan, photo de 990 px)
 //   lot 5 : npm run images:2026 -- ~/Downloads/lumiere-header/photos/nouvelles-5 --lot 5
+//   lot 6 : npm run images:2026 -- ~/Downloads/lumiere-header/photos/nouvelles-6 --lot 6
 //
 // Les originaux (JPEG de l'appareil, 2 576 px) ne sont PAS dans le dépôt.
 // Ce script est la trace exacte de ce qu'on leur a fait, et rien d'autre :
@@ -295,6 +296,26 @@ export const PHOTOS_2026_LOT5 = [
   },
 ];
 
+// ── LOT 6 (2026-12-09) : ~/Downloads/lumiere-header/photos/nouvelles-6 ─────
+//   node scripts/preparer-photos-2026.mjs <dossier nouvelles-6> --lot 6
+// UNE photo, déjà nettoyée AVANT nous (véhicule retiré, panneaux de rue hors
+// cadre, aucune métadonnée) : on ne la retouche pas, on n'agrandit rien
+// (1 694 × 1 898), on ne touche à aucune lumière. Regardée en entier à 100 % :
+// aucun visage, aucun passant, aucun numéro civique ni plaque ; le dos d'un
+// panneau sur le lampadaire de gauche, vierge.
+//   · a01 (épinette géante, maison de pierre) : l'arbre va de y ≈ 140 (cime)
+//     à y ≈ 1 420 (le tronc enrubanné). Un 16:9 de 1 694 px n'a que 953 px de
+//     haut : il garde la CIME et les trois quarts de l'arbre (le pied reste
+//     dans l'entière et le 4:5). Le 4:5 garde tout l'arbre et la maison.
+export const PHOTOS_2026_LOT6 = [
+  {
+    n: "a01", nom: "a01-epinette-geante-illuminee-maison-pierre",
+    entiere: null,
+    paysage: [0, 110, 1694, h169(1694)],
+    portrait: [176, 0, 1518, 1898],
+  },
+];
+
 // ── La courbe de 07 et 08 ────────────────────────────────────────────────
 // y = x + a · x · (1 − x)^4 · pied(x), sur la LUMINANCE (0..1).
 //   · (1 − x)^4 : le gain s'éteint dans les hautes lumières — une ampoule à
@@ -374,7 +395,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const fichiers = fs.readdirSync(source);
   const iLot = process.argv.indexOf("--lot");
   const lot = iLot > 0 ? process.argv[iLot + 1] : "1";
-  const liste = lot === "5" ? PHOTOS_2026_LOT5 : lot === "3" ? PHOTOS_2026_LOT3 : lot === "2" ? PHOTOS_2026_LOT2 : PHOTOS_2026;
+  const liste = lot === "6" ? PHOTOS_2026_LOT6 : lot === "5" ? PHOTOS_2026_LOT5 : lot === "3" ? PHOTOS_2026_LOT3 : lot === "2" ? PHOTOS_2026_LOT2 : PHOTOS_2026;
   for (const p of liste) {
     const f = fichiers.find((x) => x.startsWith(`${p.n}-`) && /\.jpe?g$/i.test(x));
     if (!f) { console.error(`✖ original introuvable pour ${p.nom}`); process.exit(1); }

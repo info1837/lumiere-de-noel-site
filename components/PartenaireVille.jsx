@@ -95,7 +95,11 @@ export function PartenaireVilleMontreal({ fond = "#0A1524", compact = false }) {
   );
 }
 
-export function ArbresBrancheParBranche({ fond = "#060E18", tag = "Arbres" }) {
+// `epinette` (2026-12-09, service résidentiel seulement) : l'épinette géante
+// illuminée du pied à la cime (lot 6, a01) devient la photo PRINCIPALE du bloc,
+// devant l'arbre de Westmount — le bloc était revenu à deux photos au retrait
+// du lot 4 (2026-12-07). /secteur/montreal garde ses deux photos de Westmount.
+export function ArbresBrancheParBranche({ fond = "#060E18", tag = "Arbres", epinette = false }) {
   return (
     <section className="lot3-arbres" style={{ background: fond }} aria-labelledby="branche-par-branche">
       <div className="container">
@@ -106,7 +110,11 @@ export function ArbresBrancheParBranche({ fond = "#060E18", tag = "Arbres" }) {
             Le tronc et chaque branche maîtresse enrubannés un à un : l&apos;arbre se dessine dans la nuit, même sans ses feuilles.
           </p>
         </div>
-        <div className="lot3-arbres__grille">
+        <div className={`lot3-arbres__grille${epinette ? " lot3-arbres__grille--epinette" : ""}`}>
+          {epinette && (
+            <Photo cle="s26-epinette-geante" format="portrait" className="lot3-arbres__epinette"
+              sizes="(max-width: 767px) 50vw, 440px" />
+          )}
           <Photo cle="s26-westmount-arbre" format="portrait" className="lot3-arbres__principale"
             sizes="(max-width: 760px) 100vw, 560px" />
           <Photo cle="s26-westmount-arbre-large" format="portrait" className="lot3-arbres__large"

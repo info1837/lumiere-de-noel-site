@@ -1072,6 +1072,11 @@ export const noelPage = {
     // légende dit ce qu'on a installé. Ajoutée À LA FIN : les indices
     // ci-dessus ne bougent pas.
     { image: PHOTOS["s26-escalier"].paysage, alt: PHOTOS["s26-escalier"].alt, caption: PHOTOS["s26-escalier"].legende, vedette: true },
+    // 15 — lot 6 (2026-12-09), l'épinette géante. L'ENTIÈRE (1694 × 1898) :
+    // aucun recadrage fixe ne tient l'arbre entier dans les deux boîtes de la
+    // vitrine (4:3 au téléphone, case haute à l'ordinateur) ; `position` garde
+    // la cime et le pied dans les deux. `haute` : deux rangées de la grille.
+    { image: PHOTOS["s26-epinette-geante"].src, alt: PHOTOS["s26-epinette-geante"].alt, caption: PHOTOS["s26-epinette-geante"].legende, haute: true, position: "57% 23%" },
   ],
 };
 
@@ -1101,7 +1106,13 @@ export const homePortfolio = HOME_PORTFOLIO_INDICES.map((i) => noelPage.gallery[
 // moitié gauche (deux colonnes, deux rangées) et les quatre photos situées
 // forment un carré à sa droite — elles gardent leur taille et leur ville ;
 // elle n'en nomme aucune. Quatre + la vedette : toujours pas six.
-const HOME_VITRINE_INDICES = [14, 0, 2, 10, 9];
+//
+// 2026-12-09 (Yahir) : l'épinette géante (15) entre en DEUXIÈME carte, juste
+// après la vedette. À l'ordinateur elle prend une case haute (une colonne,
+// deux rangées) à côté de la vedette ; Blainville et Saint-Jérôme restent
+// empilées à droite, Montréal et Mercier passent dessous, en deux larges
+// (CSS `.defile-item--haute`). Les quatre photos situées gardent leur ordre.
+const HOME_VITRINE_INDICES = [14, 15, 0, 2, 10, 9];
 export const homeVitrine = HOME_VITRINE_INDICES.map((i) => noelPage.gallery[i]);
 
 // --- Formulaire de soumission (7 champs, incl. groupe radio budget) ----------

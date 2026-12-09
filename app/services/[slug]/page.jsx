@@ -119,8 +119,9 @@ export default function ServicePage({ params }) {
           la bande. Les arbres passent au marine pour alterner les fonds. */}
       {residentiel && <LigneDeToitGlacons fond={MARINE_PROFOND} />}
 
-      {/* Lot 3 : l'arbre de Westmount, branche par branche (w02, w01). */}
-      {residentiel && <ArbresBrancheParBranche fond={MARINE} />}
+      {/* Lot 3 : l'arbre de Westmount, branche par branche (w02, w01) ;
+          lot 6 (2026-12-09) : l'épinette géante en photo principale. */}
+      {residentiel && <ArbresBrancheParBranche fond={MARINE} epinette />}
 
       {commercial && (
         <LienVieuxMontreal

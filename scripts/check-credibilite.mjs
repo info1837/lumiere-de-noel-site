@@ -50,7 +50,11 @@ console.log('\n--- 2. 🚨 Elle est plus GRANDE ---');
     /max-width: 640px[\s\S]{0,400}\.vitrine \{ grid-template-columns: 1fr/.test(css));
   // 2026-11-23 : la maison à l'escalier (saison 2026) ouvre la bande, en
   // vedette ; les QUATRE photos situées restent, dans le même ordre.
-  t('🚨 QUATRE photos situées + la vedette, pas six', /HOME_VITRINE_INDICES = \[14, 0, 2, 10, 9\]/.test(lire('components/data.js')));
+  // 2026-12-09 (Yahir) : l'épinette géante (15) en DEUXIÈME carte, sans
+  // retirer aucune des quatre photos situées ni changer leur ordre.
+  t('🚨 vedette + épinette géante + les QUATRE photos situées, dans l\'ordre', /HOME_VITRINE_INDICES = \[14, 15, 0, 2, 10, 9\]/.test(lire('components/data.js')));
+  t('🚨 l\'épinette prend une case haute à côté de la vedette',
+    /\.defile-item--haute \{ grid-row: span 2;/.test(css) && /haute: true/.test(lire('components/data.js')));
   t('🚨 la vedette ne casse pas la grille (2 colonnes × 2 rangées à côté du carré)',
     /\.defile-piste--vedette > :first-child \{ grid-column: span 2; grid-row: span 2;/.test(css)
     && /vedette: true \}/.test(lire('components/data.js')));
