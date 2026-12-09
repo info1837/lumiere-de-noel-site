@@ -65,7 +65,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import { PHOTOS, cityVisuel, legendeVisuel, servicePhoto, cadre } from "@/components/photos";
 import { lireUtm } from "@/lib/utm";
 import { lireGoogleAds } from "@/lib/google-ads";
-import { PERMANENT_FR } from "@/data/eclairage-permanent";
+import { PERMANENT_FR, PERMANENT_FAITS } from "@/data/eclairage-permanent";
 
 const DOMAIN = "lumieredenoelinc.com";
 
@@ -115,6 +115,10 @@ export const company = {
   },
   // Tarif d'entrée réel fourni par le client.
   priceFrom: "1 000 $",
+  // Éclairage permanent (Yahir, 2026-12-09) : un chiffre TYPIQUE (façade avant
+  // d'une maison typique), jamais un prix fixe ni un minimum. Source :
+  // data/eclairage-permanent.js (PERMANENT_FAITS).
+  prixPermanentTypique: PERMANENT_FAITS.prixTypique.fr,
   // Confirmé par Yahir le 2026-11-25 : service en français ET en anglais.
   // Une seule ligne, affichée telle quelle (pied de page, « À propos » des
   // zones `langues: true`, Vieux-Montréal). JSON-LD : availableLanguage.
@@ -227,11 +231,11 @@ export const faqHome = [
   },
   {
     q: "Que se passe-t-il si une lumière brûle pendant la saison ?",
-    a: "Pour les lumières saisonnières, le service après-vente est inclus : un appel et on repasse sans frais, autant de fois qu'il le faut, de la pose au retrait. L'éclairage permanent est garanti 10 ans.",
+    a: "Pour les lumières saisonnières, le service après-vente est inclus : un appel et on repasse sans frais, autant de fois qu'il le faut, de la pose au retrait. L'éclairage permanent est garanti 10 ans sur les pièces et 1 an sur la main-d'œuvre.",
   },
   {
     q: "Faites-vous aussi de l'éclairage permanent ?",
-    a: "Oui. Des pastilles DEL discrètes, installées une seule fois sous les soffites, allumées toute l'année et réglées par application (couleurs, scènes, minuteries). Garantie 10 ans, prix sur soumission.",
+    a: `Oui. Des pastilles DEL discrètes, installées une seule fois sous les soffites, allumées toute l'année et réglées par application (couleurs, scènes, minuteries). Garantie 10 ans sur les pièces ; pour la façade avant d'une maison typique, comptez environ ${PERMANENT_FAITS.prixTypique.fr}, prix ferme par écrit après l'appel.`,
   },
   {
     q: "Quelles régions desservez-vous ?",
@@ -430,7 +434,7 @@ export const services = [
       "DEL discrètes, invisibles le jour",
       "Des millions de couleurs et animations via l'application",
       "Contrôle par zones, minuteries et scènes prédéfinies",
-      "Garantie 10 ans",
+      "Garantie 10 ans sur les pièces, 1 an sur la main-d'œuvre",
     ],
     body: "L'éclairage architectural permanent élimine la pose annuelle : un seul investissement et votre propriété change de visage à chaque fête. La technologie DEL utilisée est basse consommation et conçue pour résister aux hivers québécois. La plupart des résidences sont installées en une seule journée.",
     // La maison aux trois ambiances a sa carte animée juste au-dessus
@@ -439,12 +443,15 @@ export const services = [
     ambiances: true,
     paire: null,
     compris: {
-      texte: "Des pastilles DEL fixées une seule fois sous les soffites, et une application pour tout le reste de l'année.",
-      items: ["Pastilles DEL discrètes, invisibles le jour", "Couleurs et animations par application", "Contrôle par zones, minuteries et scènes", "Installé une seule fois, allumé toute l'année", "Garantie 10 ans"],
-      prix: "Sur soumission",
-      prixNote: "prix ferme, écrit",
+      // Pas de phrase d'intro (2026-12-09) : « En bref », juste sous le hero,
+      // dit déjà l'essentiel — et la page tient en 8 écrans au téléphone.
+      texte: null,
+      items: ["Pastilles DEL discrètes le jour", "Rail d'aluminium, filage caché", "Couleurs et scènes par application", "Allumé toute l'année", "10 ans pièces, 1 an main-d'œuvre"],
+      // Chiffre typique (2026-12-09), pas un prix fixe : la note le dit.
+      prix: `Environ ${PERMANENT_FAITS.prixTypique.fr}`,
+      prixNote: "façade avant typique · prix ferme, écrit",
     },
-    faqService: { q: "Est-ce que les pastilles se voient le jour?", a: "Très peu. Elles épousent la couleur du soffite ; on remarque l'éclairage seulement une fois allumé." },
+    faqService: { q: "Est-ce que les pastilles se voient le jour?", a: "Très peu. Elles sont dans un rail d'aluminium sous le soffite, en épousent la couleur, et tout le filage est caché ; on remarque l'éclairage seulement une fois allumé." },
     // ⚠️ FUSION DE /eclairage-architectural (partie 2, octobre 2026).
     // Deux pages se disputaient le même sujet, avec le même titre. Ce que
     // l'ancienne avait de mieux vit maintenant ici : la démo de
@@ -455,7 +462,7 @@ export const services = [
     // data/eclairage-permanent.js. Le JSON-LD FAQPage reprend les 12.
     faq: PERMANENT_FR.faq,
     faqMax: 12,
-    faqVisibles: 5,
+    faqVisibles: 4,
   },
 ];
 
@@ -991,7 +998,7 @@ export function inCity(cityName) {
 // =============================================================================
 // Blog — métadonnées des articles SEO
 // =============================================================================
-// Le contenu Markdown-like de chaque article vit dans `app/blog/posts.js`.
+// Le contenu Markdown-like de chaque article vit dans `app/(fr)/blog/posts.js`.
 export const blogPosts = [
   {
     slug: "cout-installation-lumieres-de-noel-quebec",

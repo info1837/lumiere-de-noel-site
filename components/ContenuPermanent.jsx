@@ -59,7 +59,17 @@ export default function ContenuPermanent({ contenu, fond = "#060E18", toutSavoir
         <div className="section-entete">
           <SectionTag dark>{essentiel.tag}</SectionTag>
           <SectionTitle light id="permanent-essentiel" style={{ margin: "0 auto 14px" }}>{essentiel.titre}</SectionTitle>
-          <p className="section-phrase" style={{ margin: "0 auto" }}>{essentiel.texte}</p>
+          {essentiel.texte && <p className="section-phrase" style={{ margin: "0 auto" }}>{essentiel.texte}</p>}
+          {/* « En bref » / « At a glance » (2026-12-09) : les faits du
+              propriétaire (prix typique, garantie, délai, hiver, fixation),
+              dans le HTML servi. */}
+          {essentiel.bref && (
+            <dl className="permanent-bref">
+              {essentiel.bref.map(([dt, dd]) => (
+                <div key={dt}><dt>{dt}</dt><dd>{dd}</dd></div>
+              ))}
+            </dl>
+          )}
           {autreLangue && (
             <p className="section-lien permanent-langue">
               <Link href={autreLangue.href} hrefLang={autreLangue.lang} lang={autreLangue.lang}>{autreLangue.texte} →</Link>

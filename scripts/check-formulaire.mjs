@@ -29,8 +29,8 @@ console.log('\n--- 1. 🚨 Titre et sous-titre, aux trois endroits ---');
   // illuminée. Le titre et le sous-titre, eux, n'ont pas changé d'un mot —
   // ils sont juste 1 800 px plus bas.
   const endroits = [
-    ['la bande de l\'accueil', 'app/page.jsx'],
-    ['la page /soumission', 'app/soumission/page.jsx'],
+    ['la bande de l\'accueil', 'app/(fr)/page.jsx'],
+    ['la page /soumission', 'app/(fr)/soumission/page.jsx'],
   ];
   for (const [quoi, f] of endroits) {
     const s = sansCommentaires(lire(f));
@@ -38,9 +38,9 @@ console.log('\n--- 1. 🚨 Titre et sous-titre, aux trois endroits ---');
     t(`🚨 ${quoi} dit le sous-titre exact`, s.includes(SOUS_TITRE), quoi);
   }
   t('🚨 plus de « Demande de soumission » en étiquette',
-    !/<SectionTag>Demande de soumission<\/SectionTag>/.test(lire('app/page.jsx')));
+    !/<SectionTag>Demande de soumission<\/SectionTag>/.test(lire('app/(fr)/page.jsx')));
   t('🚨 plus de « Demander ma soumission » en bouton',
-    !/Demander ma soumission/.test(sansCommentaires(lire('app/page.jsx'))));
+    !/Demander ma soumission/.test(sansCommentaires(lire('app/(fr)/page.jsx'))));
 }
 
 console.log('\n--- 2. 🚨 Les champs n\'ont PAS changé ---');
@@ -104,7 +104,7 @@ console.log('\n--- 5. 🚨 L\'envoi vers /api/lead n\'a PAS changé ---');
 
 console.log('\n--- 6. Un seul formulaire par page ---');
 {
-  const accueil = sansCommentaires(lire('app/page.jsx'));
+  const accueil = sansCommentaires(lire('app/(fr)/page.jsx'));
   // ⚠️ L'ACCUEIL PORTE MAINTENANT LE FORMULAIRE, ET UN SEUL.
   //
   // Avant : zéro ici, parce que le hero l'avait. Maintenant : exactement un,
@@ -114,7 +114,7 @@ console.log('\n--- 6. Un seul formulaire par page ---');
   t('🚨 l\'accueil a UN formulaire, en bas', (accueil.match(/<QuoteForm/g) || []).length === 1);
   t('🚨 …et il est après la preuve, pas avant',
     accueil.indexOf('<QuoteForm') > accueil.indexOf('RevelationLumiere'));
-  const soum = sansCommentaires(lire('app/soumission/page.jsx'));
+  const soum = sansCommentaires(lire('app/(fr)/soumission/page.jsx'));
   t('/soumission n\'en a qu\'un', (soum.match(/<QuoteForm/g) || []).length === 1);
   // ⚠️ Ne PAS épingler la ligne entière : elle porte maintenant aussi
   // `serviceInitial`, et l'assertion échouait sur du code correct. On

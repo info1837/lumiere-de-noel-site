@@ -24,7 +24,7 @@ const sansCommentaires = (x) => x
 
 const hero = lire('components/Hero.jsx');
 const heroCode = sansCommentaires(hero);
-const page = lire('app/page.jsx');
+const page = lire('app/(fr)/page.jsx');
 
 console.log('\n--- 1. 🚨 Le titre ---');
 {

@@ -100,12 +100,14 @@ const BRUTS = [
   { id: "chocolaterie", categorie: "Commercial", etiquette: "Commercial — chocolaterie", photos: ["commercial-01", "commercial-02"] },
 
   // ── Permanent ────────────────────────────────────────────────────────────
-  // UNE maison, trois ambiances : la carte passe de l'une à l'autre.
+  // UNE maison, deux ambiances : la carte passe de l'une à l'autre.
+  // 2026-12-09 : la multicolore (permanent-02) est retirée du site (Yahir :
+  // notre camionnette à l'avant-plan et une personne en capuchon).
   {
     id: "toutes-les-ambiances", categorie: "Permanent", etiquette: "Une maison, toutes les ambiances",
     ambiances: true,
-    photos: ["permanent-02", "permanent-hero", "permanent-01"],
-    couleurs: ["Multicolore", "Bleu, blanc, rouge", "Rose et rouge"],
+    photos: ["permanent-hero", "permanent-01"],
+    couleurs: ["Bleu, blanc, rouge", "Rose et rouge"],
   },
   { id: "permanent-blanc-chaud", categorie: "Permanent", etiquette: "Blanc chaud, toute l'année", photos: ["permanent-03"] },
   { id: "pastilles", categorie: "Permanent", etiquette: "Le détail : pastilles DEL dans le rail", photos: ["permanent-detail"] },
@@ -172,5 +174,5 @@ export const CHANTIERS = ORDONNES.map((c) => ({
   })),
 }));
 
-/** Les trois ambiances de la maison du permanent — réutilisées ailleurs. */
+/** Les deux ambiances de la maison du permanent — réutilisées ailleurs. */
 export const AMBIANCES_PERMANENT = CHANTIERS.find((c) => c.ambiances).photos;

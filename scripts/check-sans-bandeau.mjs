@@ -40,13 +40,13 @@ console.log("\n--- 1. Le bandeau n'existe plus ---");
   t("🚨 components/MesureBandeau.jsx retiré", !existe("components/MesureBandeau.jsx"));
   t("🚨 lib/season.js (la phrase de saison) retiré", !existe("lib/season.js"));
   t("🚨 /api/disponibilites (le relais du bandeau) retiré", !existe("app/api/disponibilites/route.js"));
-  const layout = lire("app/layout.jsx");
+  const layout = lire("app/RacineSite.jsx");
   t("🚨 le layout ne le monte plus", !/BandeauRarete|bandeau-rarete|messageRarete/.test(layout));
   t("🚨 le <body> ne porte plus de classe de décalage", !/avec-bandeau/.test(layout));
   const css = lire("app/globals.css").replace(/\/\*[\s\S]*?\*\//g, "");
   t("🚨 aucune règle CSS du bandeau ni de son décalage", !/bandeau-rarete|avec-bandeau|--bandeau-h|bandeau-replie|bandeau-ferme/.test(css));
   t("🚨 plus de messageRarete dans lib/disponibilites.js", !/messageRarete|SAISON_DERNIERE_INSTALLATION/.test(lire("lib/disponibilites.js")));
-  t("🚨 l'accueil ne porte plus de phrase de saison", !/rarete/.test(lire("app/page.jsx")));
+  t("🚨 l'accueil ne porte plus de phrase de saison", !/rarete/.test(lire("app/(fr)/page.jsx")));
 }
 
 console.log("\n--- 2. La phrase n'est écrite nulle part ---");

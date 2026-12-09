@@ -88,11 +88,16 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+// La racine HTML du site, partagée par les DEUX layouts racines (2026-12-09) :
+// app/(fr)/layout.jsx (lang="fr-CA", toutes les pages) et app/(en)/layout.jsx
+// (lang="en-CA", /en/permanent-lighting). Next 14 n'écrit <html lang> que
+// dans un layout racine : deux groupes de routes, une seule racine ici.
+export default function RacineSite({ children, lang = "fr-CA" }) {
+  const en = lang.startsWith("en");
   // Plus de bandeau d'annonce au-dessus de l'en-tête (Yahir, 2026-12-08) :
   // le layout ne lit plus le CRM, et rien ne décale l'en-tête.
   return (
-    <html lang="fr">
+    <html lang={lang}>
       <head>
         {/* LES POLICES SONT SERVIES PAR LE SITE ET PRÉCHARGÉES.
             Avant : Google Fonts, en « media=print puis onload » pour ne pas
@@ -166,7 +171,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <a href="#contenu" className="skip-link">Aller au contenu</a>
+        <a href="#contenu" className="skip-link">{en ? "Skip to content" : "Aller au contenu"}</a>
         <FestiveLayer />
 
         {PIXEL_ENABLED && (

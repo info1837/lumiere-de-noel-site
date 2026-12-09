@@ -110,8 +110,8 @@ console.log('\n--- 3. 🚨 Une simulation ne se fait pas passer pour une photo -
 console.log('\n--- 4. 🚨 Les deux comparateurs disent lequel est lequel ---');
 {
   const cas = [
-    ['app/page.jsx', 'Léry', 'avant-lery'],
-    ['app/simulateur/Simulateur.jsx', 'Sainte-Julienne', 'avant-ste-julienne'],
+    ['app/(fr)/page.jsx', 'Léry', 'avant-lery'],
+    ['app/(fr)/simulateur/Simulateur.jsx', 'Sainte-Julienne', 'avant-ste-julienne'],
   ];
   for (const [f, ville, cle] of cas) {
     const src = lire(f);

@@ -30,7 +30,7 @@ const sansCommentaires = (x) => x
   .replace(/\/\*[\s\S]*?\*\//g, '')
   .replace(/^\s*\/\/.*$/gm, '');
 
-const sim = lire('app/simulateur/Simulateur.jsx');
+const sim = lire('app/(fr)/simulateur/Simulateur.jsx');
 const simCode = sansCommentaires(sim);
 const route = lire('app/api/simulateur/route.js');
 const routeCode = sansCommentaires(route);
@@ -59,7 +59,7 @@ console.log('\n--- 1. 🚨 AUCUNE imagerie Google, nulle part ---');
   t('🚨 aucun appel à Street View dans tout le dépôt', coupables.length === 0,
     coupables.map((f) => path.relative(ROOT, f)).join(' '));
   t('🚨 la seule entrée d\'image est un <input type="file">',
-    /type="file"/.test(lire('app/simulateur/EtapePhoto.jsx')));
+    /type="file"/.test(lire('app/(fr)/simulateur/EtapePhoto.jsx')));
   t('🚨 la note légale est toujours en tête du composant',
     /JAMAIS DE STREET VIEW/.test(sim) && /3\.2\.3/.test(sim));
 }
@@ -198,7 +198,7 @@ console.log('\n--- 8. 🚨 Le plafond et le cache ---');
 
 console.log('\n--- 9. 🚨 Le titre n\'ajoute plus la marque deux fois ---');
 {
-  // Le gabarit de app/layout.jsx ajoute « | Solution Lumière de Noël » à
+  // Le gabarit de app/RacineSite.jsx ajoute « | Solution Lumière de Noël » à
   // tout titre non absolu. Une page qui l'écrit AUSSI le fait apparaître
   // deux fois.
   const marcher = (d, acc = []) => {
@@ -218,7 +218,7 @@ console.log('\n--- 9. 🚨 Le titre n\'ajoute plus la marque deux fois ---');
   });
   t('🚨 aucune page ne réécrit la marque dans son titre', fautifs.length === 0,
     fautifs.map((f) => path.relative(ROOT, f)).join(' '));
-  t('le gabarit l\'ajoute une fois', /template: `%s \| \$\{company\.titleSuffix\}`/.test(lire('app/layout.jsx')));
+  t('le gabarit l\'ajoute une fois', /template: `%s \| \$\{company\.titleSuffix\}`/.test(lire('app/RacineSite.jsx')));
 }
 
 console.log(`\n${pass}/${pass + fail} vérifications passées.`);

@@ -95,7 +95,7 @@ t("🚨 pied de page : les lettres PUIS les chiffres", /<LienTelephone[\s\S]{0,2
 t("🚨 un lien d'appel ne se coupe jamais (globals.css)", /a\[href\^="tel:"\]\s*\{[^}]*white-space:\s*nowrap/.test(lire("app/globals.css")));
 
 console.log("\n--- 3. Moteurs de recherche : les chiffres seulement ---");
-for (const f of ["app/layout.jsx", "components/jsonld.jsx"]) {
+for (const f of ["app/RacineSite.jsx", "components/jsonld.jsx"]) {
   const src = lire(f);
   t(`${f} : telephone = chiffres (phoneHref), jamais les lettres`, /telephone: company\.phoneHref/.test(src) && !/phoneVanity/.test(src));
 }

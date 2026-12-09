@@ -437,10 +437,6 @@ const GENERIQUES = {
     src: `${REEL_PREFIX}perm-led.jpg`,
     alt: "La même maison, pastilles DEL permanentes réglées en rose et rouge",
   },
-  "permanent-02": {
-    src: `${REEL_PREFIX}perm-led2.jpg`,
-    alt: "La même maison, pastilles DEL permanentes réglées en multicolore",
-  },
   "permanent-03": {
     src: `${REEL_PREFIX}perm-led3.jpg`,
     alt: "Pose de l'éclairage permanent en blanc chaud sous les soffites d'une maison à pignons, échelle appuyée sur la façade",
@@ -645,9 +641,11 @@ export const RESIDENTIEL_PAR_VILLE = {
 // chocolaterie, et une autre ambiance de la maison du permanent (en
 // alternance d'une ville à l'autre).
 const PERMANENT_PAR_VILLE = {
-  blainville: "permanent-01", terrebonne: "permanent-02",
-  "saint-jerome": "permanent-01", laval: "permanent-02",
-  montreal: "permanent-01", "rive-sud": "permanent-02",
+  blainville: "permanent-01", terrebonne: "permanent-hero",
+  "saint-jerome": "permanent-01", laval: "permanent-hero",
+  montreal: "permanent-01", "rive-sud": "permanent-hero",
+  // 2026-12-09 : permanent-02 (multicolore) retirée du site ; ses trois villes
+  // passent à permanent-hero, qui avait de la place (règle des 8 pages).
   // 2026-11-24 — les 13 nouvelles villes se partagent les photos du permanent
   // qui avaient encore de la place sous la règle des 8 pages.
   ...PERMANENT_PAR_VILLE_2026,
@@ -694,6 +692,6 @@ export const photosDeVille = (citySlug) => (PHOTOS_VILLE_2026[citySlug] || []).m
 /** La carte d'un service sur /services (sans ville). */
 export function carteService(serviceSlug) {
   // Le permanent : une autre ambiance que le hero de sa page (règle des 8 pages).
-  if (serviceSlug === "eclairage-architectural-permanent") return photo("permanent-02");
+  if (serviceSlug === "eclairage-architectural-permanent") return photo("permanent-hero");
   return servicePhoto(serviceSlug);
 }

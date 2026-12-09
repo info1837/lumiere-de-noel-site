@@ -213,7 +213,7 @@ export default function QuoteForm({ compact = false, source = "Formulaire de sou
             doit pouvoir lire SON produit, pas celui de la saison. */}
         {/permanent/i.test(data.service) && (
           <p className="formulaire__petit" style={{ marginTop: 8 }}>
-            Installé une seule fois, allumé toute l&apos;année, garanti 10 ans.{" "}
+            Installé une seule fois, allumé toute l&apos;année, pièces garanties 10 ans.{" "}
             <a href="/services/eclairage-architectural-permanent" style={{ textDecoration: "underline" }}>L&apos;éclairage permanent en détail</a>
           </p>
         )}

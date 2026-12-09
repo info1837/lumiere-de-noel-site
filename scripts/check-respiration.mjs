@@ -15,7 +15,7 @@ const t = (nom, ok, d = '') => { console.log(`  ${ok ? '✅' : '❌'} ${nom}${d 
 const lire = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
 const css = lire('app/globals.css');
-const page = lire('app/page.jsx');
+const page = lire('app/(fr)/page.jsx');
 const hero = lire('components/Hero.jsx');
 // Mes propres commentaires citent les valeurs d'avant : les lire ferait passer
 // des assertions sur du texte explicatif. (Déjà arrivé trois fois.)
@@ -92,7 +92,7 @@ console.log('\n--- 5. Ce à quoi on ne touche pas ---');
 {
   t('🚨 le pixel est intact', /eventID/.test(lire('lib/meta-lead-event.js')));
   t('🚨 l\'envoi vers /api/lead est intact', /fetch\("\/api\/lead"/.test(lire('components/data.js')));
-  t('🚨 le bandeau d\'annonce est retiré (2026-12-08)', !/BandeauRarete|bandeau-rarete/.test(lire('app/layout.jsx')));
+  t('🚨 le bandeau d\'annonce est retiré (2026-12-08)', !/BandeauRarete|bandeau-rarete/.test(lire('app/RacineSite.jsx')));
   t('🚨 la barre du bas reste conditionnelle (bloc 2)',
     /mobile-bottom-bar\$\{visible \? " est-visible" : ""\}/.test(lire('app/ClientLayout.jsx')));
   // Deux, depuis la refonte : « Réserver ma date » et « Voir ma maison

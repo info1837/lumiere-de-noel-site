@@ -286,14 +286,14 @@ for (const cle of CLES_GENERIQUES) {
   }
 
   // c. Le comparateur — les DEUX moitiés.
-  const page = lireSrc("app/page.jsx");
+  const page = lireSrc("app/(fr)/page.jsx");
   const mPaire = page.match(/paireAvantApres\("([^"]+)"\)/);
   if (!mPaire) {
     erreurs.push(`Aucun paireAvantApres() trouvé dans app/page.jsx — §7 ne peut pas vérifier le comparateur.`);
   } else {
     const paire = paireAvantApres(mPaire[1]);
     if (!paire) {
-      erreurs.push(`app/page.jsx demande la paire « ${mPaire[1] } », qui n'existe pas.`);
+      erreurs.push(`app/(fr)/page.jsx demande la paire « ${mPaire[1] } », qui n'existe pas.`);
     } else {
       usages.push({ src: paire.apres.src, ou: "le comparateur (après)" });
       usages.push({ src: paire.avant.src, ou: "le comparateur (avant)" });
@@ -483,7 +483,6 @@ for (const cle of CLES_GENERIQUES) {
     "ste-anne-01": "la remorque ouverte, rampe baissée, et deux camionnettes",
     "permanent-01": "notre camionnette",
     "permanent-hero": "notre camionnette",
-    "permanent-02": "notre camionnette, et une personne au bord du cadre",
     "permanent-03": "une échelle contre la façade et un escabeau",
     "ste-julienne-01": "une échelle contre la maison, une pelle sur les marches",
     "avant-ste-julienne": "la même échelle et la même pelle (moitié « avant » du comparateur)",

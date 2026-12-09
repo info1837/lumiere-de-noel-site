@@ -15,7 +15,7 @@ import { QUIZ } from '@/lib/formation-quiz';
 export const dynamic = 'force-static';
 
 export async function GET() {
-  const html = await readFile(path.join(process.cwd(), 'app/formation/formation.html'), 'utf8');
+  const html = await readFile(path.join(process.cwd(), 'app/(fr)/formation/formation.html'), 'utf8');
   return new Response(html.replace('/*QUIZ*/[]', () => JSON.stringify(QUIZ)), {
     headers: { 'Content-Type': 'text/html; charset=utf-8' },
   });

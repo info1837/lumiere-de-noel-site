@@ -72,7 +72,7 @@ console.log("\n--- 3. Le compte s'écrit à UN endroit ---");
   t("🚨 aucun « N avis » écrit en dur dans le code", enDur.length === 0, enDur.join(", "));
   t("la bande de confiance lit la source", /\$\{AVIS_GOOGLE\.total\} avis/.test(lire("components/BandeConfiance.jsx")));
   t("l'en-tête « Ce que nos clients disent » lit la source", /\{AVIS_GOOGLE\.total\} avis/.test(lire("components/AvisGoogle.jsx")));
-  t("/soumission lit la source", /\{AVIS_GOOGLE\.total\} avis/.test(lire("app/soumission/page.jsx")));
+  t("/soumission lit la source", /\{AVIS_GOOGLE\.total\} avis/.test(lire("app/(fr)/soumission/page.jsx")));
   // Un `"@type": "Review"` / `"AggregateRating"` écrit dans le code, ou une
   // clé `aggregateRating:` posée dans un objet (JSON-LD). Les commentaires
   // ne comptent pas.

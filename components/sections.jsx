@@ -180,7 +180,7 @@ export function CeQuiEstCompris({ compris, titre = "Ce qui est compris", tag = "
         <div className="offre-intro">
           <SectionTag dark>{tag}</SectionTag>
           <SectionTitle light style={{ margin: "0 0 20px" }}>{titre}</SectionTitle>
-          <p className="offre-texte">{compris.texte}</p>
+          {compris.texte && <p className="offre-texte">{compris.texte}</p>}
         </div>
         {photoCadre && (
           <div className="offre-cadre">
@@ -418,8 +418,9 @@ export function CartesServices({ ville, fond = MARINE_PROFOND }) {
 
 // ── 11 · Une maison, toutes les ambiances (éclairage permanent) ──────────
 // La carte animée de /realisations, en tête de la page du permanent : la
-// même façade passe d'une couleur à l'autre. Les trois images sont
-// prioritaires ici — c'est le premier écran sous le hero.
+// même façade passe d'une couleur à l'autre (deux ambiances depuis le
+// 2026-12-09). Plus prioritaires : « En bref » passe maintenant juste sous le
+// hero, la carte n'est plus au premier écran.
 // `traduction` (version anglaise) : { phrase, libelleChoix, photos: { cle: { alt, couleur } } }.
 export function SectionAmbiances({ fond = MARINE, traduction = null }) {
   const photos = traduction
@@ -429,11 +430,11 @@ export function SectionAmbiances({ fond = MARINE, traduction = null }) {
     <section className="section-bande" style={{ background: fond }}>
       <div className="container">
         <div className="carte-ambiances">
-          <AmbiancesPermanent photos={photos} prioritaire libelleChoix={traduction?.libelleChoix}
+          <AmbiancesPermanent photos={photos} libelleChoix={traduction?.libelleChoix}
             sizes="(max-width: 1180px) 100vw, 1132px" />
         </div>
         <p className="section-phrase" style={{ textAlign: "center" }}>
-          {traduction ? traduction.phrase : <>Une maison, toutes les ambiances : la même façade, trois réglages de l&apos;application.</>}
+          {traduction ? traduction.phrase : <>Une maison, deux ambiances : la même façade, deux réglages de l&apos;application.</>}
         </p>
       </div>
     </section>

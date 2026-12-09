@@ -142,7 +142,7 @@ console.log('\n--- 7. Ce à quoi on ne touche pas ---');
 {
   t('🚨 le pixel est intact', /eventID/.test(lire('lib/meta-lead-event.js')));
   t('🚨 l\'envoi vers /api/lead est intact', /fetch\("\/api\/lead"/.test(lire('components/data.js')));
-  t('🚨 le bandeau d\'annonce est retiré (2026-12-08)', !/BandeauRarete|bandeau-rarete/.test(lire('app/layout.jsx')));
+  t('🚨 le bandeau d\'annonce est retiré (2026-12-08)', !/BandeauRarete|bandeau-rarete/.test(lire('app/RacineSite.jsx')));
   t('🚨 la barre du bas reste conditionnelle', /mobile-bottom-bar\$\{visible \? " est-visible" : ""\}/.test(lire('app/ClientLayout.jsx')));
 }
 

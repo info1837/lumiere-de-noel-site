@@ -45,7 +45,7 @@ function* fichiersDe(dir, garder, ignorer = new Set()) {
 // il crée désormais la fiche à l'écran 4, donc il tire un Lead.
 const FORMULAIRES = [
   ['components/QuoteForm.jsx', 'soumission (complet)'],
-  ['app/simulateur/Simulateur.jsx', 'simulateur'],
+  ['app/(fr)/simulateur/Simulateur.jsx', 'simulateur'],
   ['components/RenewalForm.jsx', 'renouvellement'],
   ['components/CalculatriceToiture.jsx', 'calculatrice toiture'],
 ];
@@ -67,7 +67,7 @@ for (const [f, nom] of FORMULAIRES) {
 
 console.log('\n--- 2. 🚨 /merci ne compte pas une deuxième conversion ---');
 {
-  const s = lire('app/merci/page.jsx');
+  const s = lire('app/(fr)/merci/page.jsx');
   t('elle lit ?eid dans l\'URL', /URLSearchParams\([^)]*\)\.get\('eid'\)/.test(s));
   t('🚨 elle rejoue avec eventID, pas un Lead nu', /fbq\('track', 'Lead', \{\}, \{ eventID: eid \}\)/.test(s));
   // Le pixel s'initialise en afterInteractive, comme ce script : sans
@@ -139,7 +139,7 @@ const CONVERSIONS = ['1628133445697419', '38658775160436170'];
 
 console.log('\n--- 5. Un seul pixel, et c\'est le pixel partagé ---');
 {
-  const layout = lire('app/layout.jsx');
+  const layout = lire('app/RacineSite.jsx');
   t('le code du pixel est bien dans le layout', /fbevents\.js/.test(layout));
   t('il est conditionné à la variable', /PIXEL_ENABLED/.test(layout));
   // L'id vient de l'environnement et n'est PAS écrit dans le composant :

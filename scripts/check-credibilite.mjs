@@ -12,7 +12,7 @@ const lire = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const sansCommentaires = (x) => x
   .replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 
-const page = lire('app/page.jsx');
+const page = lire('app/(fr)/page.jsx');
 const pageCode = sansCommentaires(page);
 
 console.log('\n--- 1. 🚨 La galerie monte AVANT les arguments ---');
@@ -129,8 +129,8 @@ console.log('\n--- 5. Ce à quoi on ne touche pas ---');
   t('🚨 le pixel est intact', /eventID/.test(lire('lib/meta-lead-event.js')));
   t('l\'envoi vers /api/lead est intact', /fetch\("\/api\/lead"/.test(lire('components/data.js')));
   // Le bandeau et la phrase de saison sont retirés (Yahir, 2026-12-08).
-  t('🚨 le bandeau d\'annonce est retiré (2026-12-08)', !/BandeauRarete|bandeau-rarete/.test(lire('app/layout.jsx')));
-  t('la page ne porte plus de phrase de saison', !/rarete/.test(lire('app/page.jsx')));
+  t('🚨 le bandeau d\'annonce est retiré (2026-12-08)', !/BandeauRarete|bandeau-rarete/.test(lire('app/RacineSite.jsx')));
+  t('la page ne porte plus de phrase de saison', !/rarete/.test(lire('app/(fr)/page.jsx')));
 }
 
 console.log(`\n${pass}/${pass + fail} vérifications passées.`);

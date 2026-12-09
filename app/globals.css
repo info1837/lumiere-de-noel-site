@@ -4036,3 +4036,18 @@ textarea { font-size: var(--t-3); }
 /* Le lien « Gardez-les toute l'année… » du service résidentiel (2026-12-09) :
    assez long pour devoir passer à la ligne au téléphone. */
 .offre-suite-lien a { white-space: normal; }
+/* « En bref » de l'éclairage permanent (2026-12-09) : une liste de faits,
+   l'étiquette en ambre à gauche, le fait à droite ; empilée au téléphone. */
+.permanent-bref { max-width: 800px; margin: var(--s-4) auto 0; padding: 0; text-align: left; }
+.permanent-bref > div {
+  display: grid; grid-template-columns: 9rem 1fr; gap: var(--s-3);
+  padding: var(--s-3) 0; border-bottom: 1px solid rgba(240, 234, 222, 0.16);
+}
+.permanent-bref > div:first-child { border-top: 1px solid rgba(240, 234, 222, 0.16); }
+.permanent-bref dt { color: var(--accent); font-size: var(--t-2); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.permanent-bref dd { margin: 0; color: var(--texte); font-size: var(--t-3); }
+@media (max-width: 767.98px) {
+  /* Téléphone : l'étiquette reste à côté du fait (la page tient en 8 écrans). */
+  .permanent-bref > div { grid-template-columns: 5.5rem 1fr; gap: var(--s-2); padding: var(--s-2) 0; }
+  .permanent-bref dt { font-size: var(--t-1); padding-top: 3px; }
+}

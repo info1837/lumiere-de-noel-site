@@ -17,7 +17,7 @@ const lire = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const sansCommentaires = (x) => x
   .replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 
-const page = sansCommentaires(lire('app/calculatrice/page.jsx'));
+const page = sansCommentaires(lire('app/(fr)/calculatrice/page.jsx'));
 const calc = sansCommentaires(lire('components/CalculatriceToiture.jsx'));
 const route = sansCommentaires(lire('app/api/calc-noel/route.js'));
 

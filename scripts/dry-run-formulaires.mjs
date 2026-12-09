@@ -288,7 +288,7 @@ await nav.close();
 // ── 3. Le simulateur et la calculatrice : au niveau de la route ─────────────
 console.log("\n--- 3. Le simulateur et la calculatrice (inchangés) : la route ---");
 {
-  const sim = fs.readFileSync(path.join(ROOT, "app/simulateur/Simulateur.jsx"), "utf8");
+  const sim = fs.readFileSync(path.join(ROOT, "app/(fr)/simulateur/Simulateur.jsx"), "utf8");
   t("🚨 simulateur : UN eventId, au pixel ET dans le corps",
     /const eventId = newLeadEventId\(\);[\s\S]{0,200}sendLeadEtRendreId\(\{[\s\S]{0,120}meta_pixel: metaPixelBlock\(eventId\)/.test(sim)
     && /await trackLead\(eventId\)/.test(sim));

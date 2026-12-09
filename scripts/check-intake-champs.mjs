@@ -36,7 +36,7 @@ const champsDe = (f) => {
 // rendait donc une liste vide, et la ligne imprimée mentait par omission.
 // Le simulateur, lui, a maintenant ses propres champs.
 const complet = champsDe('components/QuoteForm.jsx');
-const simulateur = (src('app/simulateur/Simulateur.jsx').match(/const \[coord, setCoord\] = useState\(\{([^}]*)\}/) || [, ''])[1]
+const simulateur = (src('app/(fr)/simulateur/Simulateur.jsx').match(/const \[coord, setCoord\] = useState\(\{([^}]*)\}/) || [, ''])[1]
   .match(/(\w+):/g)?.map((x) => x.slice(0, -1)) || [];
 console.log('\n--- 1. Ce que les formulaires collectent ---');
 console.log(`  complet    : ${complet.join(', ')}`);

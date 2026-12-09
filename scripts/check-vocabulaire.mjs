@@ -64,7 +64,7 @@ console.log('\n--- 3. « Calculatrice » devient « Estimer mon projet » ---');
   const affiche = TOUS.filter((p) => />\s*Calculatrice\s*<|label: "Calculatrice"|"Calculatrice de prix"/.test(sansCode(lire(p))));
   t('🚨 plus de « Calculatrice » à l\'écran', affiche.length === 0, affiche.map(rel).join(' '));
   t('🚨 …mais la ROUTE /calculatrice existe toujours',
-    fs.existsSync(path.join(ROOT, 'app/calculatrice/page.jsx')));
+    fs.existsSync(path.join(ROOT, 'app/(fr)/calculatrice/page.jsx')));
   const nav = lire(path.join(ROOT, 'app/ClientLayout.jsx'));
   t('la nav pointe encore vers /calculatrice', /href: "\/calculatrice"/.test(nav));
   t('avec le nouveau libellé', /label: "Estimer mon projet"/.test(nav));
@@ -81,7 +81,7 @@ console.log('\n--- 4. 🚨 Le seuil, pas un prix d\'appel ---');
 
 console.log('\n--- 5. 🚨 Les méta et l\'OG ne promettent plus du gratuit ---');
 {
-  const layout = lire(path.join(ROOT, 'app/layout.jsx'));
+  const layout = lire(path.join(ROOT, 'app/RacineSite.jsx'));
   t('🚨 la description racine', !/gratuit/i.test(layout), 'layout.jsx');
   t('🚨 l\'OG aussi', !/Soumission gratuite/i.test(layout));
   t('elle dit la rareté', /nombre limité de propriétés/.test(layout));
@@ -127,7 +127,7 @@ console.log('\n--- 7. Ce à quoi on NE touche pas ---');
   t('🚨 le consentement est intact', fs.existsSync(path.join(ROOT, 'components/ConsentementAttribution.jsx')));
   const pixel = lire(path.join(ROOT, 'lib/meta-lead-event.js'));
   t('🚨 le pixel et l\'event_id sont intacts', /eventID/.test(pixel) && /event_id/.test(pixel));
-  t('la route /soumission existe toujours', fs.existsSync(path.join(ROOT, 'app/soumission/page.jsx')));
+  t('la route /soumission existe toujours', fs.existsSync(path.join(ROOT, 'app/(fr)/soumission/page.jsx')));
 }
 
 console.log(`\n${pass}/${pass + fail} vérifications passées.`);

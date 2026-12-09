@@ -39,7 +39,7 @@ export default function PermanentLightingPage() {
   const s = findService(SLUG);
   const t = PERMANENT_EN;
   return (
-    <div lang="en">
+    <>
       <BreadcrumbJsonLd items={[{ name: "Home", url: "/" }, { name: t.h1, url: URL_EN }]} />
       <ServiceJsonLd service={s} areaServed={cities.map((c) => c.name)} urlPath={URL_EN} langue="en-CA"
         type="Permanent architectural lighting" nom={t.h1} description={t.description}
@@ -62,19 +62,21 @@ export default function PermanentLightingPage() {
         )}
       />
 
+      {/* « At a glance » juste sous le hero, comme la version française. */}
+      <ContenuPermanent contenu={t} toutSavoir="Learn more" colonnesLibelle="Criterion" />
+
       <SectionAmbiances traduction={t.ambiances} />
 
       {/* Pas la bande de deux photos de la version française : permanent-detail
           et permanent-03 sont déjà sur 8 pages (npm run check:usage). */}
 
-      <ContenuPermanent contenu={t} toutSavoir="Learn more" colonnesLibelle="Criterion" />
 
       <CeQuiEstCompris compris={t.compris} titre={t.compris.titre} tag={t.compris.tag}
         bouton={{ href: "#reserver", texte: t.boutonReserver }} />
 
       <Parcours etapes={t.parcours.etapes} titre={t.parcours.titre} tag={t.parcours.tag} />
 
-      <FaqCourte items={t.faq} max={12} visibles={5} tag={t.faqTag} titre={t.faqTitre}
+      <FaqCourte items={t.faq} max={12} visibles={4} tag={t.faqTag} titre={t.faqTitre}
         toutesLibelle="See all questions" />
 
       <section id="reserver" className="section-reserver" style={{ background: MARINE }}>
@@ -93,6 +95,6 @@ export default function PermanentLightingPage() {
           </p>
         </div>
       </section>
-    </div>
+    </>
   );
 }

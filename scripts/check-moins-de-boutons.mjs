@@ -66,18 +66,18 @@ console.log('\n--- 3. 🚨 La ligne de saison ne se lit qu\'UNE fois ---');
   // (scripts/check-sans-bandeau.mjs garde le retrait).
   t('🚨 elle a quitté le hero', !/rarete/.test(heroCode));
   t('🚨 plus de « Installations octobre–novembre »', !/Installations octobre/.test(heroCode));
-  t('🚨 et la section de réservation ne la porte plus', !/rarete/.test(lire('app/page.jsx')));
+  t('🚨 et la section de réservation ne la porte plus', !/rarete/.test(lire('app/(fr)/page.jsx')));
 }
 
 console.log('\n--- 4. Ce à quoi on ne touche pas ---');
 {
-  t('🚨 le bandeau d\'annonce est retiré (2026-12-08)', !/BandeauRarete|bandeau-rarete/.test(lire('app/layout.jsx')));
+  t('🚨 le bandeau d\'annonce est retiré (2026-12-08)', !/BandeauRarete|bandeau-rarete/.test(lire('app/RacineSite.jsx')));
   t('🚨 le pixel est intact', /eventID/.test(lire('lib/meta-lead-event.js')));
   t('🚨 l\'envoi vers /api/lead est intact', /fetch\("\/api\/lead"/.test(lire('components/data.js')));
   // Le formulaire a changé de place, pas de nature : il est en section 8
   // de l'accueil, et c'est le MÊME QuoteForm que /soumission.
   t('🚨 le formulaire vit en bas de l\'accueil et envoie toujours',
-    /<QuoteForm/.test(lire('app/page.jsx')) && /onSubmit=\{submit\}/.test(lire('components/QuoteForm.jsx')));
+    /<QuoteForm/.test(lire('app/(fr)/page.jsx')) && /onSubmit=\{submit\}/.test(lire('components/QuoteForm.jsx')));
   t('le consentement est intact', fs.existsSync(path.join(ROOT, 'components/ConsentementAttribution.jsx')));
 }
 

@@ -113,6 +113,7 @@ export default function ServicePage({ params }) {
         // Le permanent est sur soumission : pas de « À partir de 1 000 $ »
         // (le prix des lumières saisonnières), et pas le simulateur de Noël.
         prixDepart={!permanent}
+        ligne={permanent ? PERMANENT_FR.ligne : null}
         boutons={permanent ? (
           <>
             <CTAButton href="#reserver" variant="creme">Réserver ma date</CTAButton>
@@ -120,6 +121,11 @@ export default function ServicePage({ params }) {
           </>
         ) : null}
       />
+
+      {/* Éclairage permanent : « En bref » (prix typique, garantie, délai,
+          hiver, fixation) juste sous le hero (2026-12-09), puis « Tout savoir »
+          en <details> (texte dans le HTML, replié à l'écran). */}
+      {permanent && <ContenuPermanent contenu={PERMANENT_FR} colonnesLibelle="Critère" />}
 
       {s.ambiances && <SectionAmbiances />}
 
@@ -129,9 +135,6 @@ export default function ServicePage({ params }) {
 
       <BandePhotos cles={s.bande || []} />
 
-      {/* Éclairage permanent (2026-12-09) : l'essentiel, puis « Tout savoir »
-          en <details> (texte dans le HTML, replié à l'écran). */}
-      {permanent && <ContenuPermanent contenu={PERMANENT_FR} colonnesLibelle="Critère" />}
 
       {/* Galerie au format naturel sous la bande (page commerciale, 2026-11-26) :
           chaque image légendée du nom du commerce, chargement différé.
