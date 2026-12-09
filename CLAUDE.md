@@ -22,7 +22,7 @@
 - **Pages longues** : /realisations = filtres Tout · Résidentiel · Commercial · Ville de Montréal · Éclairage permanent (`FILTRES_REALISATIONS`), 2 colonnes au téléphone, 12 cartes puis « Voir plus » (le reste en `hidden`, dans le HTML), visionneuse au toucher. Vieux-Montréal, villes, galerie commerciale : `GaleriePhotos defile` / `Gallery defile` (rangée, hauteur fixe, photo entière). /secteur : grille de cartes 2 colonnes. « À propos de {ville} » : premier paragraphe puis « Lire la suite » (`Repliable`, texte dans le HTML). Pied : villes repliées au téléphone (`PiedVilles`, liens dans le HTML). Cartes de services d'une ville : rangée au téléphone.
 - **Avis Google** : source unique `data/avis-google.js` (note, total, date du relevé, liste ; textes copiés tels quels, `extrait` = phrases entières retirées seulement, jamais reformulé). Accueil (9), service résidentiel (3), /soumission (2 courts), les 6 villes d'origine (3 chacune, en rotation : `avisVille`). **AUCUN JSON-LD Review / AggregateRating** (avis autoproclamés interdits par Google) — `check:finition` le vérifie. Lien « Voir tous les avis sur Google » (cid de la fiche, nouvel onglet ; le cid est permis par `check-pixel-lead`).
 - **Noms d'hôtels dans la bande de confiance** : Hôtel Nelligan et Hôtel Place d'Armes y sont nommés à la demande de Yahir (2026-12-02), en plus de la page Vieux-Montréal.
-- Robot QA (operator-core-suite) : flux `finition-mobile` (84).
+- Robot QA (operator-core-suite) : flux `finition-mobile` (84), `permanent-seo` (page FR/EN, hreflang, llms.txt, FAQ).
 
 ## Cohérence site ↔ CRM ↔ Sophie ↔ pubs (règle permanente)
 - **Source unique** pour le téléphone, le courriel, les réseaux sociaux, le prix d'entrée et la région : `company` dans `components/data.js`. Jamais un numéro, un courriel ou un prix écrit en dur dans une page, une meta, l'OG ou le JSON-LD.
@@ -185,6 +185,15 @@
 - **Les 19 pages de ville restent** : une fois la matrice retirée, chacune a 313 à 446 mots propres et au plus 56 % de texte commun avec une autre. **Ne jamais recréer de pages ville × service**, ni une ville sans texte local vérifiable (`local`, `body`, `faq` propres) : viser ≥ 300 mots propres et < 60 % de recouvrement.
 - **Vieux-Montréal** reste la page modèle (études de cas réelles) : ne pas l'affaiblir.
 - Robot QA (operator-core-suite, flux 83) : l'étape « ville × résidentiel » vérifie maintenant la 301 vers la page de la ville.
+
+## Éclairage permanent : la page de référence, FR + EN (2026-12-09)
+- **Contenu** : `data/eclairage-permanent.js` (`PERMANENT_FR`, `PERMANENT_EN`, `URL_FR`, `URL_EN`) — titre ≤ 60 c. (`title.absolute`, sans suffixe), description, intro, l'essentiel, 5 blocs « Tout savoir » (fonctionnement, usages, kit ou pro, pour qui, architectural et paysager), parcours en 5 temps (appel → conception → installation → application → suivi ; `frise--n5`), 12 questions de FAQ (5 montrées, les 12 dans le HTML et dans le FAQPage). Rendu : `components/ContenuPermanent.jsx` (serveur, `<details>` : le texte est dans le HTML replié).
+- **Faits seulement** : rien qui n'est pas déjà dans le dépôt. Pas de prix (sur soumission ; le hero n'affiche PAS « À partir de 1 000 $ », `prixDepart={false}`), pas de marque installée, pas de durée de vie en heures, pas de consommation chiffrée. Govee, Gemstone, Celebright : nommés seulement comme ce que les gens comparent, aucune affirmation sur ces produits.
+- **Version anglaise** : `/en/permanent-lighting` (`app/en/permanent-lighting/page.jsx`, `<div lang="en">`), traduction complète ; formulaire en français (bouton vers /soumission, téléphone d'abord) ; sans la bande de deux photos ni la démo de l'application (photos déjà à 8 pages / démo en français). hreflang fr-CA / en-CA / x-default sur les deux pages ; au sitemap ; carte Twitter propre (sinon celle du layout dit « à partir de 1 000 $ »).
+- **`/llms.txt`** (`app/llms.txt/route.js`) : fiche pour les assistants IA, tout tiré de `company` / `cities`.
+- **JSON-LD Service** : `serviceType`, `areaServed` = les villes qui ont une page (Rive-Sud en AdministrativeArea), `provider` = `@id` du LocalBusiness. Jamais de Review / AggregateRating.
+- **Liens internes** : accueil (« Lumières permanentes, allumées toute l'année »), service résidentiel (« Gardez-les toute l'année… » sous « Ce qui est compris »), page commerciale (lien dans la réponse « Qui retire l'installation? » : la page est au plafond de 8 écrans), cartes de service des 6 villes d'origine (`ancrePermanent` dans `villesBrutes`, une ancre différente par ville).
+- **Mesures** : 7,9 écrans à 390 (8,1 à 360) ; ~1 200 mots. Photos : Boucherville passe à `permanent-hero` pour que `perm-led` reste à 8 pages.
 
 ## Concours 2026 : terminé
 - `/concours` montre l'état « terminé » (plus de compte à rebours, de formulaire ni de 15 %), garde le règlement et la mention Meta. Le pied de page n'a plus aucun lien du concours. Garde : `node scripts/check-concours.mjs <url>`.

@@ -75,7 +75,7 @@ export function SectionTitle({ children, light, style = {}, id }) {
 // `visibles` (2026-12-02) : les N premières questions, puis « Voir toutes les
 // questions ». Les autres restent dans le HTML (attribut `hidden` jusqu'au
 // clic) : robots et JSON-LD FAQPage voient toujours tout.
-export function FaqAccordion({ items, dark, visibles = null }) {
+export function FaqAccordion({ items, dark, visibles = null, toutesLibelle = "Voir toutes les questions" }) {
   const [open, setOpen] = useState(null);
   const [toutes, setToutes] = useState(false);
   const cache = (i) => visibles != null && !toutes && i >= visibles;
@@ -119,6 +119,10 @@ export function FaqAccordion({ items, dark, visibles = null }) {
                   fontSize: "var(--t-3)", maxWidth: "none",
                 }}>
                   {it.a}
+                  {/* `lien` (2026-12-09) : un lien interne après la réponse —
+                      hors de la tabulation tant que la réponse est repliée.
+                      Le JSON-LD ne reprend que `a`. */}
+                  {it.lien && <>{" "}<Link href={it.lien.href} tabIndex={isOpen ? undefined : -1} style={{ color: "var(--accent)" }}>{it.lien.texte}&nbsp;→</Link></>}
                 </p>
               </div>
             </div>
@@ -128,7 +132,7 @@ export function FaqAccordion({ items, dark, visibles = null }) {
       {visibles != null && !toutes && items.length > visibles && (
         <p className="section-lien faq-toutes">
           <button type="button" className="lien-texte" onClick={() => setToutes(true)} aria-expanded="false">
-            Voir toutes les questions ({items.length})
+            {toutesLibelle} ({items.length})
           </button>
         </p>
       )}

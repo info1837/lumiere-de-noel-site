@@ -65,6 +65,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import { PHOTOS, cityVisuel, legendeVisuel, servicePhoto, cadre } from "@/components/photos";
 import { lireUtm } from "@/lib/utm";
 import { lireGoogleAds } from "@/lib/google-ads";
+import { PERMANENT_FR } from "@/data/eclairage-permanent";
 
 const DOMAIN = "lumieredenoelinc.com";
 
@@ -405,7 +406,10 @@ export const services = [
       { q: "Qui fait le travail?", a: "Notre propre équipe, de la pose au retrait : harnais pour le travail en hauteur, et nacelle quand le bâtiment l'exige." },
       { q: "Combien coûte un projet commercial?", a: "C'est sur soumission : le prix dépend de la hauteur du bâtiment, de l'accès à l'électricité et de l'envergure du design. Il est confirmé par écrit après un court appel." },
       { q: "L'entretien est-il compris?", a: "Oui. Une section tombe ou une lumière brûle : un appel et on repasse sans frais pendant toute la saison." },
-      { q: "Qui retire l'installation?", a: "Nous, en janvier. Le retrait fait partie du service." },
+      { q: "Qui retire l'installation?", a: "Nous, en janvier. Le retrait fait partie du service.",
+        // Lien interne vers le permanent (2026-12-09) : dans la réponse, pour ne
+        // pas allonger la page (au plafond de 8 écrans au téléphone).
+        lien: { href: "/services/eclairage-architectural-permanent", texte: "Une façade illuminée toute l'année ? Voyez l'éclairage architectural permanent" } },
     ],
     faqService: { q: "Qui fait le travail?", a: "Notre propre équipe, de la pose au retrait : harnais pour le travail en hauteur, et nacelle quand le bâtiment l'exige." },
   },
@@ -417,10 +421,11 @@ export const services = [
     kicker: "Installé une seule fois — illuminé toute l'année",
     heroImage: servicePhoto("eclairage-architectural-permanent").src,
     heroImageAlt: servicePhoto("eclairage-architectural-permanent").alt,
-    metaDescription:
-      "Pastilles DEL discrètes sous les soffites, installées une seule fois. Couleurs et animations par application, pour toutes les fêtes de l'année.",
-    intro:
-      "Des pastilles DEL fixées discrètement sous les soffites et les corniches : invisibles le jour, programmables le soir. Blanc-chaud pour le quotidien, couleurs et animations pour chaque occasion — Halloween, Noël, Saint-Valentin, Saint-Jean.",
+    // 2026-12-09 : titre, description, intro et FAQ viennent du contenu de la
+    // page (data/eclairage-permanent.js), partagé avec la version anglaise.
+    titreAbsolu: PERMANENT_FR.titre,
+    metaDescription: PERMANENT_FR.description,
+    intro: PERMANENT_FR.intro,
     bullets: [
       "DEL discrètes, invisibles le jour",
       "Des millions de couleurs et animations via l'application",
@@ -446,13 +451,11 @@ export const services = [
     // l'application, le gros plan des pastilles (en tête de `bande`), la FAQ. L'ancienne URL
     // redirige en 308 (next.config.mjs).
     appDemo: true,
-    faq: [
-      { q: "Est-ce que les lumières sont visibles le jour ?", a: "Très peu. Les pastilles épousent la couleur du soffite et restent discrètes ; on remarque l'éclairage seulement une fois allumé." },
-      { q: "Puis-je changer les couleurs moi-même ?", a: "Oui. Tout se contrôle depuis une application : couleurs, zones, animations, minuteries et scènes pour chaque fête." },
-      { q: "Combien de temps dure l'installation ?", a: "La plupart des résidences se font en une seule visite, selon la dimension et l'architecture du bâtiment." },
-      { q: "Est-ce que le système résiste à l'hiver québécois ?", a: "Oui. Les composantes sont conçues pour l'extérieur et les écarts de température du Québec." },
-      { q: "Qu'arrive-t-il en cas de bris ?", a: "Le système est garanti 10 ans : un appel et on repasse. Rien n'est retiré en janvier — l'installation reste en place toute l'année." },
-    ],
+    // 12 questions (2026-12-09), 5 montrées puis « Voir toutes les questions » :
+    // data/eclairage-permanent.js. Le JSON-LD FAQPage reprend les 12.
+    faq: PERMANENT_FR.faq,
+    faqMax: 12,
+    faqVisibles: 5,
   },
 ];
 
@@ -464,6 +467,8 @@ export const services = [
 const villesBrutes = [
   {
     slug: "blainville",
+    // Ancre de la carte du permanent (2026-12-09) : variée d'une ville à l'autre.
+    ancrePermanent: "Éclairage permanent à Blainville",
     name: "Blainville",
     regionLabel: "Couronne nord — Laurentides",
     metaDescription:
@@ -498,6 +503,8 @@ const villesBrutes = [
   },
   {
     slug: "terrebonne",
+    // Ancre de la carte du permanent (2026-12-09) : variée d'une ville à l'autre.
+    ancrePermanent: "Lumières permanentes sous les soffites",
     name: "Terrebonne",
     regionLabel: "Lanaudière — couronne nord",
     metaDescription:
@@ -522,6 +529,8 @@ const villesBrutes = [
   },
   {
     slug: "saint-jerome",
+    // Ancre de la carte du permanent (2026-12-09) : variée d'une ville à l'autre.
+    ancrePermanent: "Lumières de Noël permanentes",
     name: "Saint-Jérôme",
     regionLabel: "Laurentides",
     metaDescription:
@@ -546,6 +555,8 @@ const villesBrutes = [
   },
   {
     slug: "laval",
+    // Ancre de la carte du permanent (2026-12-09) : variée d'une ville à l'autre.
+    ancrePermanent: "Éclairage permanent toute l'année",
     name: "Laval",
     regionLabel: "Île Jésus",
     metaDescription:
@@ -570,6 +581,8 @@ const villesBrutes = [
   },
   {
     slug: "montreal",
+    // Ancre de la carte du permanent (2026-12-09) : variée d'une ville à l'autre.
+    ancrePermanent: "Lumières permanentes à Montréal",
     langues: true, // ligne « Service offert en français et en anglais » (2026-11-25)
     name: "Montréal",
     regionLabel: "Île de Montréal",
@@ -595,6 +608,8 @@ const villesBrutes = [
   },
   {
     slug: "rive-sud",
+    // Ancre de la carte du permanent (2026-12-09) : variée d'une ville à l'autre.
+    ancrePermanent: "Éclairage DEL permanent, par application",
     langues: true, // ligne « Service offert en français et en anglais » (2026-11-25)
     name: "Rive-Sud",
     regionLabel: "Rive-Sud de Montréal",

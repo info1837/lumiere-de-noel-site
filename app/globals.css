@@ -3557,6 +3557,15 @@ section, .bande-accueil, .section-bande, .section-puces, .section-avis {
   .frise--trois .frise-quand { flex-basis: 100%; padding-left: 25px; }
 }
 
+/* Un parcours de CINQ étapes (éclairage permanent, 2026-12-09). Au
+   téléphone, la frise verticale de base s'applique telle quelle. */
+.frise--n5 { grid-template-columns: repeat(5, 1fr); }
+.frise--n5::before { left: 10%; right: 10%; }
+@media (max-width: 720px) {
+  .frise--n5 { grid-template-columns: 1fr; }
+  .frise--n5::before { left: 5px; right: auto; }
+}
+
 /* ═══ Vidéos parlées, en court (affiche 4:5, toucher pour lancer) ══════ */
 .video-parlee--court .video-parlee__cadre { position: relative; }
 .video-parlee--court.video-parlee--affiche video { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; }
@@ -3975,3 +3984,55 @@ textarea { font-size: var(--t-3); }
   .lot5-residences__principale figcaption { display: none; }
   .lot5-glacons__corps { grid-template-columns: 1fr; gap: var(--s-5); }
 }
+
+/* ═══ Éclairage permanent : l'essentiel + « Tout savoir » (2026-12-09) ═══
+   components/ContenuPermanent.jsx. <details> natifs : texte dans le HTML,
+   replié à l'écran. Mêmes jetons que la FAQ (taille, couleurs, filet). */
+.visuellement-cache {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.permanent-langue { margin-top: var(--s-3); }
+.permanent-blocs { max-width: 800px; margin: var(--s-5) auto 0; }
+.permanent-bloc { border-bottom: 1px solid rgba(240, 234, 222, 0.16); }
+.permanent-bloc summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  min-height: 56px; padding: 14px 4px;
+}
+.permanent-bloc summary::-webkit-details-marker { display: none; }
+.permanent-bloc summary::after {
+  content: "+"; flex-shrink: 0;
+  font-size: var(--t-5); line-height: 1; color: var(--accent);
+}
+.permanent-bloc[open] summary::after { content: "–"; }
+.permanent-bloc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.permanent-bloc__titre {
+  margin: 0;
+  font-family: 'Nunito Sans', 'Nunito Repli', sans-serif;
+  font-size: var(--t-3); font-weight: 700; letter-spacing: 0; text-transform: none;
+  color: var(--texte); line-height: var(--lh-3, 1.4);
+}
+.permanent-bloc__corps { padding: 0 4px var(--s-5); color: var(--texte-2); font-size: var(--t-3); }
+.permanent-bloc__corps p { margin: 0 0 var(--s-3); max-width: none; color: var(--texte-2); }
+.permanent-bloc__corps strong { color: var(--texte); }
+.permanent-liste { margin: 0 0 var(--s-3); padding-left: 1.1em; }
+.permanent-liste li { margin-bottom: var(--s-2); }
+.permanent-comparaison { width: 100%; border-collapse: collapse; margin: 0 0 var(--s-4); font-size: var(--t-2); }
+.permanent-comparaison th, .permanent-comparaison td {
+  text-align: left; vertical-align: top; padding: var(--s-2) var(--s-3);
+  border-top: 1px solid rgba(240, 234, 222, 0.16);
+}
+.permanent-comparaison thead th { color: var(--accent); font-weight: 700; border-top: 0; }
+.permanent-comparaison tbody th { color: var(--texte); font-weight: 700; }
+.permanent-comparaison td { color: var(--texte-2); }
+@media (max-width: 767.98px) {
+  /* Téléphone : chaque rangée devient une petite fiche (critère, puis les deux façons). */
+  .permanent-comparaison thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .permanent-comparaison tr { display: block; padding: var(--s-2) 0; border-top: 1px solid rgba(240, 234, 222, 0.16); }
+  .permanent-comparaison th, .permanent-comparaison td { display: block; border: 0; padding: 2px 0; }
+  .permanent-comparaison td::before { content: attr(data-colonne) " : "; color: var(--texte); font-weight: 700; }
+}
+/* Le lien « Gardez-les toute l'année… » du service résidentiel (2026-12-09) :
+   assez long pour devoir passer à la ligne au téléphone. */
+.offre-suite-lien a { white-space: normal; }

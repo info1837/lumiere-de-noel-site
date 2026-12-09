@@ -9,7 +9,7 @@ import { processSteps, processEnTrois, navy, offWhite, ivory, gold, charcoal, go
 //   variant="dark"  — cartes sur fond navy, pour intercaler entre sections
 //                     sombres (défaut).
 //   variant="light" — cartes claires sur fond off-white.
-export default function HowItWorks({ variant = "dark", showTitle = true, fond = null }) {
+export default function HowItWorks({ variant = "dark", showTitle = true, fond = null, etapes: etapesPropres = null, titre = null, tag = null }) {
   // ── variant="ligne" : la frise de l'accueil ────────────────────────
   //
   // Cinq cartes pour dire « on vient, on pose, on retire » faisaient cinq
@@ -19,19 +19,19 @@ export default function HowItWorks({ variant = "dark", showTitle = true, fond = 
   // garde les cartes.
   // variant="trois" (2026-12-02) : la même frise, trois temps.
   if (variant === "ligne" || variant === "trois") {
-    const etapes = variant === "trois" ? processEnTrois : processSteps;
+    const etapes = etapesPropres || (variant === "trois" ? processEnTrois : processSteps);
     return (
       <section style={{ background: fond || navy }}>
         <div className="container">
           {showTitle && (
             <div className="section-entete">
-              <SectionTag dark>Le parcours</SectionTag>
+              <SectionTag dark>{tag || "Le parcours"}</SectionTag>
               <SectionTitle light style={{ margin: "0 auto" }}>
-                De la consultation au rangement, c&apos;est nous.
+                {titre || <>De la consultation au rangement, c&apos;est nous.</>}
               </SectionTitle>
             </div>
           )}
-          <ol className={`frise${variant === "trois" ? " frise--trois" : ""}`}>
+          <ol className={`frise${etapesPropres ? ` frise--n${etapesPropres.length}` : variant === "trois" ? " frise--trois" : ""}`}>
             {etapes.map((s) => (
               <li key={s.num} className="frise-etape">
                 <span className="frise-point" aria-hidden="true" />

@@ -184,7 +184,7 @@ export default async function Home() {
                   permanent est l'inverse — installé une fois, jamais retiré —
                   et il a sa propre porte. */}
               <p className="section-lien offre-permanent">
-                <Link href="/services/eclairage-architectural-permanent">Éclairage permanent, allumé toute l&apos;année&nbsp;→</Link>
+                <Link href="/services/eclairage-architectural-permanent">Lumières permanentes, allumées toute l&apos;année&nbsp;→</Link>
               </p>
             </div>
           </div>

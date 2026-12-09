@@ -31,6 +31,7 @@ export default function AmbiancesPermanent({
   onOuvrir = null,
   onChange = null,
   libelleOuvrir = "Agrandir",
+  libelleChoix = "Choisir une ambiance",
   className = "",
   // /realisations : chaque ambiance garde son alt (ce sont trois vraies
   // photos), même masquée — elle reste `aria-hidden` tant qu'elle l'est.
@@ -76,7 +77,7 @@ export default function AmbiancesPermanent({
 
       <div className="ambiances__barre">
         <span className="ambiances__etiquette">{courante.couleur}</span>
-        <span className="ambiances__points" role="group" aria-label="Choisir une ambiance">
+        <span className="ambiances__points" role="group" aria-label={libelleChoix || "Choisir une ambiance"}>
           {photos.map((p, n) => (
             <button key={p.cle} type="button" className="ambiances__point"
               aria-pressed={n === i} aria-label={`Ambiance : ${p.couleur}`}

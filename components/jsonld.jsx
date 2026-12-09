@@ -80,25 +80,32 @@ export function VideoObjectJsonLd({ name, description, thumbnail, contentUrl, du
   );
 }
 
-export function ServiceJsonLd({ service, areaServed, urlPath }) {
+// `areaServed` : des noms (chaînes). « Rive-Sud » est une région, pas une
+// ville : AdministrativeArea ; le reste, City.
+// `type` / `nom` / `description` / `langue` : la page du permanent et sa
+// version anglaise (2026-12-09). Jamais de Review ni d'AggregateRating.
+export function ServiceJsonLd({ service, areaServed, urlPath, type = null, nom = null, description = null, langue = null, autresTypes = null }) {
   if (!service) return null;
   return (
     <Script
       data={{
         "@context": "https://schema.org",
         "@type": "Service",
-        serviceType: service.title,
-        name: service.h1 || service.title,
-        description: service.metaDescription,
+        serviceType: type || service.title,
+        ...(autresTypes ? { alternateName: autresTypes } : {}),
+        name: nom || service.h1 || service.title,
+        description: description || service.metaDescription,
+        ...(langue ? { inLanguage: langue } : {}),
         provider: {
           "@type": "LocalBusiness",
+          "@id": `${BASE}/#business`,
           name: company.name,
           telephone: company.phoneHref ? company.phoneHref.replace("tel:", "") : undefined,
           email: company.email,
           url: BASE,
           availableLanguage: company.langues,
         },
-        areaServed: (areaServed || []).map((c) => ({ "@type": "City", name: c })),
+        areaServed: (areaServed || []).map((c) => ({ "@type": /^Rive-/.test(c) ? "AdministrativeArea" : "City", name: c })),
         url: `${BASE}${urlPath || ""}`,
         image: service.heroImage ? `${BASE}${service.heroImage}` : undefined,
       }}

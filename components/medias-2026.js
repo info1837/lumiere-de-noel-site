@@ -714,7 +714,10 @@ export const PERMANENT_PAR_VILLE_2026 = {
   lery: "permanent-03", "sainte-therese": "permanent-03",
   rosemere: "permanent-detail", boisbriand: "permanent-detail",
   mirabel: "permanent-detail", "saint-eustache": "permanent-detail",
-  longueuil: "permanent-01", brossard: "permanent-01", boucherville: "permanent-01",
+  longueuil: "permanent-01", brossard: "permanent-01",
+  // 2026-12-09 : la page anglaise du permanent reprend permanent-01 (ambiances) ;
+  // Boucherville passe à permanent-hero (3 pages) pour tenir la règle des 8.
+  boucherville: "permanent-hero",
 };
 // La galerie « Nos installations à {ville} » : les images tournées DANS la
 // ville, sans celle de « À propos » (qui est déjà sur la page).

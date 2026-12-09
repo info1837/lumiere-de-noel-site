@@ -58,7 +58,10 @@ export const MARINE_PROFOND = "#060E18";
 // Sans `montage`, rien ne change (blog, ville × service, services sans vidéo)
 // — sauf qu'une photo qui a ses recadrages (saison 2026) montre son 16:9 sur
 // un écran large et son 4:5 sur un écran vertical (PhotoCadree).
-export function HeroPage({ photo, kicker, titre, phrase, filAriane = null, reserver = "#reserver", preuve = true, montage = false, boutons = null, confiance = true, ici = {} }) {
+// `prixDepart={false}` : la ligne de faits sans « À partir de 1 000 $ » (ce prix
+// est celui des lumières SAISONNIÈRES ; le permanent est sur soumission).
+// `ligne` : remplace toute la ligne de faits (version anglaise).
+export function HeroPage({ photo, kicker, titre, phrase, filAriane = null, reserver = "#reserver", preuve = true, montage = false, boutons = null, confiance = true, ici = {}, prixDepart = true, ligne = null }) {
   let affiches = null;
   const m = montage === true ? HERO_MONTAGES : montage || null;
   if (m) {
@@ -107,9 +110,13 @@ export function HeroPage({ photo, kicker, titre, phrase, filAriane = null, reser
           </div>
           {preuve && (
             <p className="hero-ligne" data-gabarit>
-              <span className="masque-mobile">3e saison · résidentiel et commercial</span>
-              <span>À partir de {company.priceFrom}</span>
-              <span>Rive-Nord · Montréal · Rive-Sud</span>
+              {ligne ? ligne.map((t, i) => <span key={t} className={i === 0 ? "masque-mobile" : undefined}>{t}</span>) : (
+                <>
+                  <span className="masque-mobile">3e saison · résidentiel et commercial</span>
+                  {prixDepart && <span>À partir de {company.priceFrom}</span>}
+                  <span>Rive-Nord · Montréal · Rive-Sud</span>
+                </>
+              )}
             </p>
           )}
         </div>
@@ -155,7 +162,9 @@ export function BandePhotos({ cles, legende = true, fond = MARINE }) {
 // et le prix à droite, au bas de ce qu'il achète.
 // `cadre` : clé d'une photo de PHOTOS à montrer dans le cadre « ampoule »
 // (components/CadreAmpoule.jsx) — la page commerciale seulement, pour l'instant.
-export function CeQuiEstCompris({ compris, titre = "Ce qui est compris", tag = "Forfait tout inclus", fond = MARINE_PROFOND, cadre = null, bouton = { href: "#reserver", texte: "Réserver ma date" } }) {
+// `suite` : { href, avant, texte } — une ligne de lien sous le bouton (service
+// résidentiel → éclairage permanent, « gardez-les toute l'année », 2026-12-09).
+export function CeQuiEstCompris({ compris, titre = "Ce qui est compris", tag = "Forfait tout inclus", fond = MARINE_PROFOND, cadre = null, bouton = { href: "#reserver", texte: "Réserver ma date" }, suite = null }) {
   if (!compris) return null;
   const photoCadre = cadre ? PHOTOS[cadre] : null;
   return (
@@ -189,6 +198,11 @@ export function CeQuiEstCompris({ compris, titre = "Ce qui est compris", tag = "
             <span>{compris.prixNote}</span>
           </p>
           <CTAButton href={bouton.href} variant="creme">{bouton.texte}</CTAButton>
+          {suite && (
+            <p className="offre-renouvellement offre-suite-lien">
+              {suite.avant}<Link href={suite.href}>{suite.texte}&nbsp;→</Link>
+            </p>
+          )}
         </div>
       </div>
     </section>
@@ -232,17 +246,22 @@ export function AvantApres({ cle, fond = MARINE }) {
 // preuve, frise, en-tête de réservation). check-pages-locales l'exclut de sa
 // mesure de texte commun — et seulement elle : les blocs rédigés (ce qui est
 // compris, À propos, FAQ) restent comptés.
-export function Parcours() {
-  return <div data-gabarit><HowItWorks variant="trois" /></div>;
+// `etapes` / `titre` / `tag` : un autre parcours (éclairage permanent : appel,
+// conception, installation, application, suivi — aucun retrait).
+export function Parcours({ etapes = null, titre = null, tag = null }) {
+  return <div data-gabarit><HowItWorks variant="trois" etapes={etapes} titre={titre} tag={tag} /></div>;
 }
 
 // ── 6 · La FAQ ───────────────────────────────────────────────────────────
 // Cinq questions au plus : au-delà, on ne répond plus, on remplit. Le
 // JSON-LD FAQPage reprend exactement les questions affichées.
 export const FAQ_MAX = 5;
-export function FaqCourte({ items, titre = "Vos questions", tag = "Questions fréquentes", fond = MARINE_PROFOND }) {
+// `max` / `visibles` (éclairage permanent, 2026-12-09) : 12 questions, 5
+// montrées puis « Voir toutes les questions » — les 12 sont dans le HTML et
+// dans le JSON-LD, qui reprend exactement les questions de la page.
+export function FaqCourte({ items, titre = "Vos questions", tag = "Questions fréquentes", fond = MARINE_PROFOND, max = FAQ_MAX, visibles = null, toutesLibelle }) {
   if (!items?.length) return null;
-  const q = items.slice(0, FAQ_MAX);
+  const q = items.slice(0, max);
   return (
     <section style={{ background: fond }}>
       <script
@@ -264,7 +283,7 @@ export function FaqCourte({ items, titre = "Vos questions", tag = "Questions fr�
           <SectionTag dark>{tag}</SectionTag>
           <SectionTitle light style={{ margin: 0 }}>{titre}</SectionTitle>
         </div>
-        <FaqAccordion items={q} dark />
+        <FaqAccordion items={q} dark visibles={visibles} toutesLibelle={toutesLibelle} />
       </div>
     </section>
   );
@@ -384,7 +403,7 @@ export function CartesServices({ ville, fond = MARINE_PROFOND }) {
                       sizes="(max-width: 767px) 74vw, (max-width: 900px) 34vw, 380px" />
                   </span>
                   <span className="carte-service__corps">
-                    <span className="carte-service__titre">{s.seoTitle || s.title}</span>
+                    <span className="carte-service__titre">{(cle === "permanent" && ville.ancrePermanent) || s.seoTitle || s.title}</span>
                     <span className="carte-service__note">{ville.parService[cle]}</span>
                   </span>
                 </Link>
@@ -401,16 +420,20 @@ export function CartesServices({ ville, fond = MARINE_PROFOND }) {
 // La carte animée de /realisations, en tête de la page du permanent : la
 // même façade passe d'une couleur à l'autre. Les trois images sont
 // prioritaires ici — c'est le premier écran sous le hero.
-export function SectionAmbiances({ fond = MARINE }) {
+// `traduction` (version anglaise) : { phrase, libelleChoix, photos: { cle: { alt, couleur } } }.
+export function SectionAmbiances({ fond = MARINE, traduction = null }) {
+  const photos = traduction
+    ? AMBIANCES_PERMANENT.map((p) => ({ ...p, ...(traduction.photos[p.cle] || {}) }))
+    : AMBIANCES_PERMANENT;
   return (
     <section className="section-bande" style={{ background: fond }}>
       <div className="container">
         <div className="carte-ambiances">
-          <AmbiancesPermanent photos={AMBIANCES_PERMANENT} prioritaire
+          <AmbiancesPermanent photos={photos} prioritaire libelleChoix={traduction?.libelleChoix}
             sizes="(max-width: 1180px) 100vw, 1132px" />
         </div>
         <p className="section-phrase" style={{ textAlign: "center" }}>
-          Une maison, toutes les ambiances : la même façade, trois réglages de l&apos;application.
+          {traduction ? traduction.phrase : <>Une maison, toutes les ambiances : la même façade, trois réglages de l&apos;application.</>}
         </p>
       </div>
     </section>
