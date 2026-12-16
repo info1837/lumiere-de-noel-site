@@ -18,6 +18,7 @@ import {
   PartenaireVilleMontreal, ArbresBrancheParBranche, Coproprietes,
   ResidencesAines, LigneDeToitGlacons,
 } from "@/components/PartenaireVille";
+import { imageOG } from "@/lib/og";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -40,11 +41,11 @@ export function generateMetadata({ params }) {
       ...(permanent ? { locale: "fr_CA", alternateLocale: ["en_CA"] } : {}),
       description: s.metaDescription,
       url: `/services/${s.slug}`,
-      images: s.heroImage ? [s.heroImage] : undefined,
+      images: s.heroImage ? [imageOG(s.heroImage, s.heroImageAlt)] : undefined,
     },
     twitter: {
       card: "summary_large_image",
-      images: s.heroImage ? [s.heroImage] : undefined,
+      images: s.heroImage ? [imageOG(s.heroImage, s.heroImageAlt)] : undefined,
       title: s.titreAbsolu || `${s.seoTitle || s.h1 || s.title} | Solution Lumière de Noël`,
       description: s.metaDescription,
     },

@@ -24,6 +24,26 @@
 - **Noms d'hôtels dans la bande de confiance** : Hôtel Nelligan et Hôtel Place d'Armes y sont nommés à la demande de Yahir (2026-12-02), en plus de la page Vieux-Montréal.
 - Robot QA (operator-core-suite) : flux `finition-mobile` (84), `permanent-seo` (page FR/EN, hreflang, llms.txt, FAQ).
 
+## Standard de finition : la liste des 17 (passe de finition 2, 2026-12-16)
+Toute passe de design se relit contre cette liste avant la fusion. Les points 1 à 4 sont tenus par du code (jetons, `check:og`) ; les autres se vérifient sur captures 390 et 1440.
+1. **Dégradés adoucis** : un voile sur photo a au moins 4 arrêts et s'éteint dans SA couleur à 0 d'opacité, jamais vers `transparent` (noir transparent → bande grise). Jetons `--voile-legende` / `--voile-legende-fort` (`app/globals.css`), aucun dégradé de légende écrit à la main.
+2. **Ombres teintées** : jamais `rgba(0,0,0,…)` en `box-shadow` ; on passe par `--ombre-s/m/l/xl` ou `rgba(var(--ombre-teinte), α)` (marine). Les lueurs dorées restent dorées.
+3. **Focus visible partout** : jamais `outline: none` sans remplaçant visible. Anneau doré 3 px décalé (règle globale) ; un contrôle masqué (le curseur avant/après) le montre sur son élément visible (la poignée). Test clavier : Tab, flèches, Début, Fin.
+4. **Images de partage** : chaque page indexable a un `og:image` 1200 × 630 recadré (jamais étiré) avec `og:image:width`, `og:image:height` et `og:image:alt`, via `imageOG()` (`lib/og.js`). Nouvelle image : `next build`, `npm run images:og`, revoir la planche, rebuild (`check:og` est dans le build).
+5. **Jetons seulement** : tailles, couleurs de texte, rayons et espaces viennent des jetons (6 tailles, 4 couleurs, 2 rayons, grille de 4/8).
+6. **Contraste AA** sur tout texte posé sur photo, ciel clair compris ; sinon le voile fort.
+7. **Une seule source de lumière** : l'ambre est l'accent (lueur, état actif), jamais un fond de bouton.
+8. **Alignement optique** : icônes centrées sur la ligne du texte, ponctuation et guillemets en retrait optique dans les grands titres.
+9. **Rayons emboîtés** : rayon intérieur = rayon extérieur − marge intérieure.
+10. **Rythme vertical** : marges de section `--section-y`, jamais au-delà de 56 px au téléphone ; titres plus proches de leur texte que de la section précédente.
+11. **Longueur de ligne** : 45 à 75 caractères pour le corps ; `text-wrap: balance` sur les titres, `pretty` sur les paragraphes.
+12. **États complets** : survol, actif, focus, désactivé, chargement et erreur pour chaque contrôle.
+13. **Mouvement court et adouci** : 150 à 300 ms, `ease-out` à l'entrée ; `prefers-reduced-motion` respecté ; on anime `transform` et `opacity` seulement.
+14. **Cibles tactiles ≥ 44 px** (champs ≥ 48 px) au téléphone.
+15. **Images sans saut** : dimensions ou ratio posés, flou de chargement (`photos-flou.js`), aucune image étirée, sujet gardé au recadrage.
+16. **Chiffres alignés** : `font-variant-numeric: tabular-nums` sur prix, compteurs et tableaux.
+17. **Rien ne déborde** à 360 / 390 / 430 / 768 / 1440, et le thème sombre reste lisible partout (`check:debordement`, `check:theme`).
+
 ## Cohérence site ↔ CRM ↔ Sophie ↔ pubs (règle permanente)
 - **Source unique** pour le téléphone, le courriel, les réseaux sociaux, le prix d'entrée et la région : `company` dans `components/data.js`. Jamais un numéro, un courriel ou un prix écrit en dur dans une page, une meta, l'OG ou le JSON-LD.
 - **Places de la saison** : le CRM, et rien d'autre (`lum_places_saison`, posé par `palencia-crm/scripts/multi-business/poser-places-saison-lumiere.mjs` ; capacité par mois `lum_capacite_semaine` en repli). Le site les lit via `lib/disponibilites.js`. Les pubs Meta doivent dire le même chiffre — si on le change, on change la clé ET les pubs.

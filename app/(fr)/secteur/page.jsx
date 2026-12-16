@@ -7,6 +7,7 @@ import { BreadcrumbJsonLd } from "@/components/jsonld";
 import { cities, inCity, navy, ivory, gold } from "@/components/data";
 import { PHOTOS } from "@/components/photos";
 import { GALERIE_VIEUX_MONTREAL } from "@/components/vieux-montreal";
+import { imageOG } from "@/lib/og";
 
 export const metadata = {
   title: "Zones desservies — Grand Montréal",
@@ -17,7 +18,7 @@ export const metadata = {
     title: "Zones desservies | Solution Lumière de Noël inc.",
     description: "Service complet dans le Grand Montréal — couronne nord, Laval, Montréal et Rive-Sud.",
     url: "/secteur",
-    images: [PHOTOS["blainville-01"].src],
+    images: [imageOG(PHOTOS["blainville-01"].src)],
   },
 };
 

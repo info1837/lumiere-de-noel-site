@@ -6,6 +6,7 @@ import { AVIS_GOOGLE, avisPar, AVIS_SOUMISSION } from "@/data/avis-google";
 import { SectionTag } from "@/components/ui";
 import { company, navy, ivory, serviceOptions, processSteps } from "@/components/data";
 import { PHOTOS } from "@/components/photos";
+import { imageOG } from "@/lib/og";
 
 export const metadata = {
   title: "Réserver ma date",
@@ -16,7 +17,7 @@ export const metadata = {
     title: { absolute: "Réserver ma date | Solution Lumière de Noël" },
     description: "Réservez votre date pour vos lumières de Noël ou votre éclairage permanent. Un nombre limité de propriétés chaque saison.",
     url: "/soumission",
-    images: [PHOTOS["blainville-01"].src],
+    images: [imageOG(PHOTOS["blainville-01"].src)],
   },
 };
 

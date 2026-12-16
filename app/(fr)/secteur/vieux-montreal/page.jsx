@@ -9,6 +9,7 @@ import { PHOTOS } from "@/components/photos";
 import GaleriePhotos from "@/components/GaleriePhotos";
 import { company } from "@/components/data";
 import { MONTAGES } from "@/lib/hero-media";
+import { imageOG } from "@/lib/og";
 
 // =============================================================================
 // /secteur/vieux-montreal — les commerces du Vieux-Montréal (2026-11-12)
@@ -61,7 +62,7 @@ export const metadata = {
     title: `${TITRE} | Solution Lumière de Noël inc.`,
     description: DESCRIPTION,
     url: "/secteur/vieux-montreal",
-    images: [IMAGES_CAS[0].images[0].src],
+    images: [imageOG(IMAGES_CAS[0].images[0].src)],
   },
 };
 

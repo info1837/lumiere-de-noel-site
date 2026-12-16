@@ -186,7 +186,7 @@ export function Gallery({ items, prechargees = 2, defile = false }) {
             <figcaption style={{
               position: "absolute", left: 0, right: 0, bottom: 0,
               padding: "28px 16px 12px",
-              background: "linear-gradient(to top, rgba(6,18,31,0.85), transparent)",
+              background: "var(--voile-legende)",
               color: ivory, fontFamily: "'Bebas Neue', 'Bebas Repli', sans-serif",
               fontSize: "var(--t-3)", letterSpacing: "0.05em",
             }}>

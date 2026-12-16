@@ -5,6 +5,7 @@ import { company } from "@/components/data";
 import HeroConcours from "./HeroConcours";
 import Reglement from "./Reglement";
 import { FIN_TEXTE, TIRAGE_TEXTE } from "@/lib/concours";
+import { imageOG } from "@/lib/og";
 
 // /concours — le concours 2026 est TERMINÉ (2026-11-11, demande de Yahir).
 //
@@ -25,7 +26,7 @@ export const metadata = {
     title: "Le concours 2026 est terminé | Solution Lumière de Noël",
     description: DESCRIPTION,
     url: "/concours",
-    images: [PHOTOS["lery-01"].src],
+    images: [imageOG(PHOTOS["lery-01"].src)],
   },
 };
 

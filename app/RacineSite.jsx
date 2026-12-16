@@ -9,6 +9,7 @@ import { company, serviceArea, services } from "@/components/data";
 import { sameAs } from "@/components/reviews";
 import { PHOTOS } from "@/components/photos";
 import { GOOGLE_ADS_ID } from "@/lib/google-ads";
+import { imageOG } from "@/lib/og";
 
 // Meta Pixel piloté par variable d'environnement. Absent = pixel inactif.
 // Voir .env.example — NEXT_PUBLIC_META_PIXEL_ID.
@@ -49,14 +50,14 @@ export const metadata = {
     siteName: company.name,
     title: "Installation de lumières de Noël | Solution Lumière de Noël",
     description: DESCRIPTION,
-    images: [PHOTOS["blainville-01"].src],
+    images: [imageOG(PHOTOS["blainville-01"].src)],
     locale: "fr_CA",
   },
   twitter: {
     card: "summary_large_image",
     title: "Installation de lumières de Noël | Solution Lumière de Noël",
     description: DESCRIPTION,
-    images: [PHOTOS["blainville-01"].src],
+    images: [imageOG(PHOTOS["blainville-01"].src)],
   },
   // L'ancien /favicon.svg reste volontairement retiré : un favicon SVG a
   // priorité sur le .ico dans les navigateurs modernes, il aurait donc

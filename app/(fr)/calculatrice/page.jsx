@@ -1,6 +1,8 @@
 import CalculatriceToiture from "@/components/CalculatriceToiture";
 import { SectionTag } from "@/components/ui";
 import { company, navy, ivory } from "@/components/data";
+import { PHOTOS } from "@/components/photos";
+import { imageOG } from "@/lib/og";
 
 export const metadata = {
   title: "Estimer mon projet",
@@ -11,6 +13,8 @@ export const metadata = {
     title: "Estimer mon projet | Solution Lumière de Noël",
     description: "Votre fourchette de départ, en deux minutes.",
     url: "/calculatrice",
+    // Sans image ici, l'openGraph de la page remplaçait celui du site : aucun aperçu au partage.
+    images: [imageOG(PHOTOS["blainville-01"].src)],
   },
 };
 

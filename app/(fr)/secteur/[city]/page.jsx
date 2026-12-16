@@ -12,6 +12,7 @@ import { PartenaireVilleMontreal, ArbresBrancheParBranche, RestaurantVieuxTerreb
 import { SectionTag, SectionTitle } from "@/components/ui";
 import { MARINE, MARINE_PROFOND } from "@/components/sections";
 import { cities, findCity, inCity, findService } from "@/components/data";
+import { imageOG } from "@/lib/og";
 
 export function generateStaticParams() {
   return cities.map((c) => ({ city: c.slug }));
@@ -28,7 +29,7 @@ export function generateMetadata({ params }) {
       title: `Installation de lumières de Noël ${inCity(c.name)} | Solution Lumière de Noël inc.`,
       description: c.metaDescription,
       url: `/secteur/${c.slug}`,
-      images: [cityHeroPhoto(c.slug).src],
+      images: [imageOG(cityHeroPhoto(c.slug).src)],
     },
   };
 }

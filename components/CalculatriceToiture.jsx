@@ -483,7 +483,7 @@ export default function CalculatriceToiture() {
             <div aria-hidden="true" style={{
               position: "absolute", top: "50%", left: "50%", width: 26, height: 26,
               transform: "translate(-50%,-50%)", pointerEvents: "none",
-              borderRadius: "var(--r-pilule)", border: `3px solid ${gold}`, boxShadow: "0 0 0 2px rgba(0,0,0,0.35)",
+              borderRadius: "var(--r-pilule)", border: `3px solid ${gold}`, boxShadow: "0 0 0 2px rgba(var(--ombre-teinte), 0.45)",
             }} />
             <div style={{
               position: "absolute", left: 12, top: 12, padding: "6px 12px", borderRadius: "var(--r-pilule)",

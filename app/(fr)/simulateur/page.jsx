@@ -1,4 +1,6 @@
 import Simulateur from "./Simulateur";
+import { PHOTOS } from "@/components/photos";
+import { imageOG } from "@/lib/og";
 
 export const metadata = {
   title: "Voyez votre maison illuminée",
@@ -12,6 +14,8 @@ export const metadata = {
     title: "Voyez votre maison illuminée",
     description: "Une photo, et vous voyez le résultat avant de décider.",
     url: "/simulateur",
+    // Sans image ici, l'openGraph de la page remplaçait celui du site : aucun aperçu au partage.
+    images: [imageOG(PHOTOS["blainville-01"].src)],
   },
 };
 

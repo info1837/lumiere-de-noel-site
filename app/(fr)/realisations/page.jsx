@@ -2,6 +2,7 @@ import { SectionTag, SectionTitle, CTAButton } from "@/components/ui";
 import GalerieRealisations from "@/components/GalerieRealisations";
 import { noelPage as p, navy, ivory, CHANTIERS, CATEGORIES_CHANTIERS } from "@/components/data";
 import { PHOTOS } from "@/components/photos";
+import { imageOG } from "@/lib/og";
 
 // ⚠️ CETTE PAGE A SON PROPRE TITRE ET SON PROPRE H1.
 // Elle portait ceux de l'accueil (« Installation de lumières de Noël | … »
@@ -19,7 +20,7 @@ export const metadata = {
     title: TITRE,
     description: "De vraies propriétés, de vraies installations — en photos.",
     url: "/realisations",
-    images: [PHOTOS["blainville-01"].src],
+    images: [imageOG(PHOTOS["blainville-01"].src)],
   },
 };
 

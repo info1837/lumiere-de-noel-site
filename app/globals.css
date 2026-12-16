@@ -84,6 +84,27 @@
   --section-y: 48px;
   --bouton-h: 52px;
   --bouton-espacement: 0.08em;
+
+  /* VOILES ET OMBRES (passe de finition 2, 2026-12-16).
+     · Légende posée sur une photo : dégradé ADOUCI à plusieurs arrêts,
+       qui s'éteint dans le MÊME marine à 0 d'opacité. Deux arrêts vers
+       `transparent` (= noir transparent) laissaient une ligne de coupure
+       et une bande grise au milieu du fondu.
+       --voile-legende : le standard. --voile-legende-fort : légendes en
+       crème posées sur un ciel clair (contraste AA, 2026-12-02).
+     · Ombres : teintées marine, jamais noir pur. Les lueurs dorées
+       restent à part, telles quelles. */
+  --voile-legende: linear-gradient(to top,
+    rgba(6, 14, 24, 0.9) 0%, rgba(6, 14, 24, 0.7) 25%, rgba(6, 14, 24, 0.4) 50%,
+    rgba(6, 14, 24, 0.15) 75%, rgba(6, 14, 24, 0) 100%);
+  --voile-legende-fort: linear-gradient(to top,
+    rgba(6, 14, 24, 0.94) 0%, rgba(6, 14, 24, 0.84) 25%, rgba(6, 14, 24, 0.62) 50%,
+    rgba(6, 14, 24, 0.28) 75%, rgba(6, 14, 24, 0) 100%);
+  --ombre-teinte: 3, 8, 16;               /* marine très profond, en r, g, b */
+  --ombre-s: 0 4px 14px rgba(var(--ombre-teinte), 0.3);
+  --ombre-m: 0 6px 20px rgba(var(--ombre-teinte), 0.5);
+  --ombre-l: 0 18px 44px rgba(var(--ombre-teinte), 0.5);
+  --ombre-xl: 0 24px 60px rgba(var(--ombre-teinte), 0.42);
 }
 @media (min-width: 768px) {
   :root { --t-4: 24px; --t-5: 44px; --t-6: 60px; --section-y: 84px; }
@@ -382,7 +403,7 @@ header > .container { max-width: 1320px; }
   min-width: 292px; padding: 18px 6px 12px;
   background: rgba(11,27,43,0.98);
   border: 1px solid rgba(233,220,192,0.18); border-radius: var(--r-carte);
-  box-shadow: 0 18px 44px rgba(0,0,0,0.45);
+  box-shadow: var(--ombre-l);
   opacity: 0; visibility: hidden; transform: translateY(-6px);
   transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
   z-index: 120;
@@ -430,7 +451,7 @@ header > .container { max-width: 1320px; }
   height: var(--entete-h);
   border-radius: var(--r-carte);
   border: 1px solid rgba(233, 220, 192, 0.18);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 40px rgba(var(--ombre-teinte), 0.42);
 }
 .entete-pilule .header-row { height: 100%; padding-inline: 20px; max-width: none; }
 /* Sur petit écran la pilule coûte 2 × encart + 2 × padding de largeur utile.
@@ -480,7 +501,7 @@ header > .container { max-width: 1320px; }
   white-space: nowrap;
   transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
 }
-.header-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.25); background: #fff; }
+.header-cta:hover { transform: translateY(-1px); box-shadow: var(--ombre-s); background: #fff; }
 .header-cta .cta-icon { flex-shrink: 0; }
 
 /* Sur très petit écran (<420px) on cache le label pour laisser la place à la pastille tél. */
@@ -509,7 +530,7 @@ header > .container { max-width: 1320px; }
   padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   background: rgba(11,27,43,0.97);
   border-top: 1px solid rgba(233,220,192,0.18);
-  box-shadow: 0 -6px 22px rgba(0,0,0,0.28);
+  box-shadow: 0 -6px 22px rgba(var(--ombre-teinte), 0.36);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
@@ -835,7 +856,7 @@ textarea:focus-visible,
   transform: translateY(-6px);
   border-color: rgba(233, 220, 192, 0.65) !important;
   background-color: #14283b;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45),
+  box-shadow: var(--ombre-l),
               0 0 26px rgba(233, 220, 192, 0.28),
               inset 0 0 0 1px rgba(233, 220, 192, 0.25);
 }
@@ -1087,7 +1108,7 @@ textarea:focus-visible,
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   /* Le liseré intérieur clair en haut est ce qui donne le « verre » :
      sans lui, le dégradé seul rend une carte mate. */
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 16px 40px rgba(0,0,0,0.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 16px 40px rgba(var(--ombre-teinte), 0.48);
   transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 /* Halo doré très faible en haut à gauche — la lumière vient du même côté
@@ -1100,7 +1121,7 @@ textarea:focus-visible,
 .trust-card:hover {
   transform: translateY(-4px);
   border-color: rgba(233,220,192,0.45);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 20px 48px rgba(0,0,0,0.45), 0 0 24px rgba(233,220,192,0.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 20px 48px rgba(var(--ombre-teinte), 0.52), 0 0 24px rgba(233,220,192,0.12);
 }
 .trust-badge {
   font-family: 'Bebas Neue', 'Bebas Repli', 'Nunito Sans', 'Nunito Repli', sans-serif;
@@ -1537,7 +1558,7 @@ form :is(input, select, textarea, button)[id] {
   background: #F0EADE;
   color: var(--encre);
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--ombre-m);
 }
 
 .revel-etiq {
@@ -1576,9 +1597,15 @@ form :is(input, select, textarea, button)[id] {
 }
 /* Le focus clavier doit se VOIR : l'input est masqué, donc c'est la
    poignée qui le montre. */
-.revel-curseur:focus-visible { outline: none; }
 .revel-cadre:has(.revel-curseur:focus-visible) .revel-poignee {
-  box-shadow: 0 0 0 3px #F0BA54, 0 6px 20px rgba(0, 0, 0, 0.45);
+  /* L'anneau doré du focus global (3 px, décalé de 2 px), sur la poignée. */
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  box-shadow: var(--ombre-m);
+}
+/* Navigateur sans :has() : la poignée s'allume quand le cadre a le focus. */
+@supports not selector(:has(*)) {
+  .revel-cadre:focus-within .revel-poignee { outline: 3px solid var(--gold); outline-offset: 3px; }
 }
 
 .revel-legende {
@@ -1842,7 +1869,7 @@ form :is(input, select, textarea, button)[id] {
   position: absolute;
   left: 0; right: 0; bottom: 0;
   padding: 36px 18px 15px;
-  background: linear-gradient(to top, rgba(6, 14, 24, 0.9), transparent);
+  background: var(--voile-legende);
   color: var(--texte);
   font-family: 'Bebas Neue', 'Bebas Repli', sans-serif;
   font-size: var(--t-4);
@@ -2148,7 +2175,7 @@ section:has(> .offre--cadre) { overflow: clip; }
   background: #0E1B2C;
   border: 1px solid rgba(240, 234, 222, 0.22);
   border-radius: var(--r-carte);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--ombre-l);
   max-height: 260px; overflow-y: auto;
 }
 .adresse-liste li {
@@ -2424,7 +2451,7 @@ html.mvt .rv.est-la {
 .defile-item figcaption {
   position: absolute; left: 0; right: 0; bottom: 0;
   padding: 34px 16px 13px;
-  background: linear-gradient(to top, rgba(6, 14, 24, 0.9), transparent);
+  background: var(--voile-legende);
   color: var(--texte);
   font-family: 'Bebas Neue', 'Bebas Repli', sans-serif;
   font-size: var(--t-3); letter-spacing: 0.07em; line-height: 1;
@@ -2508,7 +2535,7 @@ a[class*="cta"], button[class*="cta"], .sim-cta {
 .apropos-photo figcaption {
   position: absolute; left: 0; right: 0; bottom: 0;
   padding: 34px 16px 13px;
-  background: linear-gradient(to top, rgba(6, 14, 24, 0.9), transparent);
+  background: var(--voile-legende);
   color: var(--texte);
   font-family: 'Bebas Neue', 'Bebas Repli', sans-serif;
   font-size: var(--t-4); letter-spacing: 0.07em; line-height: 1;
@@ -2534,7 +2561,7 @@ a[class*="cta"], button[class*="cta"], .sim-cta {
 .lot3-photo figcaption {
   position: absolute; left: 0; right: 0; bottom: 0;
   padding: 34px 16px 13px;
-  background: linear-gradient(to top, rgba(6, 14, 24, 0.9), transparent);
+  background: var(--voile-legende);
   color: var(--texte);
   font-family: 'Bebas Neue', 'Bebas Repli', sans-serif;
   font-size: var(--t-4); letter-spacing: 0.07em; line-height: 1.1;
@@ -2713,7 +2740,7 @@ a[class*="cta"], button[class*="cta"], .sim-cta {
 .formulaire--sombre {
   background: #0F1E33;
   border: 1px solid rgba(240, 234, 222, 0.14);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--ombre-xl);
   color: var(--texte);
 }
 .formulaire--sombre label { color: var(--texte); }
@@ -2818,7 +2845,7 @@ a[class*="cta"], button[class*="cta"], .sim-cta {
 .chantier__etiquette {
   position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none;
   padding: 40px 16px 13px; text-align: left;
-  background: linear-gradient(to top, rgba(6, 14, 24, 0.92), transparent);
+  background: var(--voile-legende);
   color: var(--texte); font-family: 'Bebas Neue', 'Bebas Repli', sans-serif;
   font-size: var(--t-4); letter-spacing: 0.07em; line-height: 1.05;
 }
@@ -3829,7 +3856,7 @@ textarea { font-size: var(--t-3); }
    tenir le contraste AA même sur un ciel clair (2026-12-02). */
 .apropos-photo figcaption, .lot3-photo figcaption, .bande-photo figcaption {
   color: var(--texte);
-  background: linear-gradient(to top, rgba(6, 14, 24, 0.94), rgba(6, 14, 24, 0.72) 55%, transparent);
+  background: var(--voile-legende-fort);
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
   padding-top: 36px;
 }

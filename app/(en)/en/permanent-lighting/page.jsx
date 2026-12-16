@@ -7,6 +7,7 @@ import ContenuPermanent from "@/components/ContenuPermanent";
 import { PERMANENT_EN, URL_FR, URL_EN } from "@/data/eclairage-permanent";
 import { CTAButton, SectionTag, SectionTitle } from "@/components/ui";
 import LienTelephone from "@/components/LienTelephone";
+import { imageOG } from "@/lib/og";
 
 // Version anglaise COMPLÈTE de /services/eclairage-architectural-permanent
 // (2026-12-09). Même ordre de sections, mêmes photos, même FAQ (traduite) ;
@@ -28,11 +29,11 @@ export const metadata = {
     url: URL_EN,
     locale: "en_CA",
     alternateLocale: ["fr_CA"],
-    images: [findService(SLUG).heroImage],
+    images: [imageOG(findService(SLUG).heroImage, PERMANENT_EN.heroAlt)],
   },
   // Sans ça, la carte Twitter garde la description du layout (« à partir de
   // 1 000 $ », le prix des lumières saisonnières).
-  twitter: { card: "summary_large_image", title: PERMANENT_EN.titre, description: PERMANENT_EN.description, images: [findService(SLUG).heroImage] },
+  twitter: { card: "summary_large_image", title: PERMANENT_EN.titre, description: PERMANENT_EN.description, images: [imageOG(findService(SLUG).heroImage, PERMANENT_EN.heroAlt)] },
 };
 
 export default function PermanentLightingPage() {

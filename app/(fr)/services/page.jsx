@@ -7,6 +7,7 @@ import { BreadcrumbJsonLd } from "@/components/jsonld";
 import { services, navy, offWhite, ivory, gold, charcoal, goldText } from "@/components/data";
 import { PHOTOS } from "@/components/photos";
 import { carteService, cadre } from "@/components/photos";
+import { imageOG } from "@/lib/og";
 
 export const metadata = {
   title: "Nos services",
@@ -18,7 +19,7 @@ export const metadata = {
     description:
       "Lumières de Noël résidentielles et commerciales + éclairage architectural permanent. Service clé en main, retrait inclus.",
     url: "/services",
-    images: [PHOTOS["blainville-01"].src],
+    images: [imageOG(PHOTOS["blainville-01"].src)],
   },
 };
 

@@ -5,6 +5,7 @@ import { HeroPage } from "@/components/sections";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/jsonld";
 import { blogPosts, findPost } from "@/components/data";
 import { postBodies, BlogContent } from "../posts";
+import { imageOG } from "@/lib/og";
 
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
@@ -25,7 +26,7 @@ export function generateMetadata({ params }) {
       title: `${p.seoTitle || p.title} | Solution Lumière de Noël`,
       description: p.metaDescription || p.excerpt,
       url: `/blog/${p.slug}`,
-      images: [p.image],
+      images: [imageOG(p.image, p.imageAlt)],
       publishedTime: p.date,
     },
   };

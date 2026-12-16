@@ -1,5 +1,7 @@
 import { navy, ivory, gold, charcoal, offWhite, textMuted, company } from "@/components/data";
 import LienTelephone from "@/components/LienTelephone";
+import { PHOTOS } from "@/components/photos";
+import { imageOG } from "@/lib/og";
 
 // Politique de confidentialité — page légale exigée par la case de
 // consentement du formulaire (Loi 25 / LCAP). Elle existait déjà chez
@@ -19,6 +21,8 @@ export const metadata = {
     description:
       "Comment Solution Lumière de Noël inc. recueille, utilise et protège vos renseignements personnels — conforme à la Loi 25 (Québec).",
     url: "/confidentialite",
+    // Sans image ici, l'openGraph de la page remplaçait celui du site : aucun aperçu au partage.
+    images: [imageOG(PHOTOS["blainville-01"].src)],
   },
 };
 

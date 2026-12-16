@@ -3,6 +3,7 @@ import RenewalForm from "@/components/RenewalForm";
 import { SectionTag } from "@/components/ui";
 import { company, navy, ivory, gold } from "@/components/data";
 import { PHOTOS } from "@/components/photos";
+import { imageOG } from "@/lib/og";
 
 export const metadata = {
   title: "Renouvellement",
@@ -13,7 +14,7 @@ export const metadata = {
     title: "Renouvellement | Solution Lumière de Noël",
     description: "On connaît déjà votre propriété. Réservez votre date pour la saison 2026.",
     url: "/renouvellement",
-    images: [PHOTOS["blainville-01"].src],
+    images: [imageOG(PHOTOS["blainville-01"].src)],
   },
 };
 
