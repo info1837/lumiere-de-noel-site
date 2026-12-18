@@ -79,20 +79,22 @@ export default function Soumission({ searchParams }) {
           </div>
           <SectionTag dark>Réservation</SectionTag>
           <h1 style={{ color: ivory, marginBottom: 14 }}>
-            Réservez votre date
+            {serviceDemande === "commercial" ? "Soumission commerciale" : "Obtenir mon prix"}
           </h1>
           <p style={{ color: "var(--texte-2)", fontSize: "var(--t-3)", marginBottom: 26 }}>
             Nous confirmons votre place et votre prix après un court appel.
           </p>
-          {/* Deux avis courts, au-dessus du formulaire (data/avis-google.js). */}
+          {/* Note au-dessus du formulaire, avis détaillés après (data/avis-google.js). */}
           <div className="soumission-avis">
             <p className="avis-note avis-note--gauche">
               <span className="avis-etoiles" aria-hidden="true">★★★★★</span>{" "}
               {AVIS_GOOGLE.note} sur Google · {AVIS_GOOGLE.total} avis
             </p>
-            <ListeAvis avis={avisPar(AVIS_SOUMISSION)} />
           </div>
           <QuoteForm source={sourceFinale} serviceInitial={serviceInitial} prerempli={prerempli} variante="sombre" />
+          <div className="soumission-avis section-soumission-avis">
+            <ListeAvis avis={avisPar(AVIS_SOUMISSION)} />
+          </div>
         </div>
       </section>
 

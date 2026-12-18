@@ -61,7 +61,7 @@ export const MARINE_PROFOND = "#060E18";
 // `prixDepart={false}` : la ligne de faits sans « À partir de 1 000 $ » (ce prix
 // est celui des lumières SAISONNIÈRES ; le permanent est sur soumission).
 // `ligne` : remplace toute la ligne de faits (version anglaise).
-export function HeroPage({ photo, kicker, titre, phrase, filAriane = null, reserver = "#reserver", preuve = true, montage = false, boutons = null, confiance = true, ici = {}, prixDepart = true, ligne = null }) {
+export function HeroPage({ photo, kicker, titre, phrase, filAriane = null, reserver = "#reserver", preuve = true, montage = false, videoSurDemande = false, boutons = null, confiance = true, ici = {}, prixDepart = true, ligne = null }) {
   let affiches = null;
   const m = montage === true ? HERO_MONTAGES : montage || null;
   if (m) {
@@ -75,7 +75,7 @@ export function HeroPage({ photo, kicker, titre, phrase, filAriane = null, reser
           <source media={MEDIA_PORTRAIT} srcSet={srcSetPortrait} sizes="100vw" />
           <img {...img} style={{ ...img.style, objectFit: "cover" }} />
         </picture>
-        <HeroVideo montages={m} />
+        <HeroVideo montages={m} surDemande={videoSurDemande} />
       </>
     );
   }
@@ -112,7 +112,7 @@ export function HeroPage({ photo, kicker, titre, phrase, filAriane = null, reser
             <p className="hero-ligne" data-gabarit>
               {ligne ? ligne.map((t, i) => <span key={t} className={i === 0 ? "masque-mobile" : undefined}>{t}</span>) : (
                 <>
-                  <span className="masque-mobile">3e saison · résidentiel et commercial</span>
+                  <span className="masque-mobile">Équipe locale · résidentiel et commercial</span>
                   {prixDepart && <span>À partir de {company.priceFrom}</span>}
                   <span>Rive-Nord · Montréal · Rive-Sud</span>
                 </>

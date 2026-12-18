@@ -35,7 +35,11 @@ export function generateMetadata({ params }) {
     description: s.metaDescription,
     alternates: permanent
       ? { canonical: URL_FR, languages: { "fr-CA": URL_FR, "en-CA": URL_EN, "x-default": URL_FR } }
-      : { canonical: `/services/${s.slug}` },
+      : s.slug === "lumieres-de-noel-residentiel"
+        ? { canonical: `/services/${s.slug}`, languages: {
+            "fr-CA": `/services/${s.slug}`, "en-CA": "/en/christmas-light-installation", "x-default": `/services/${s.slug}`,
+          } }
+        : { canonical: `/services/${s.slug}` },
     openGraph: {
       title: s.titreAbsolu || `${s.seoTitle || s.h1 || s.title} | Solution Lumière de Noël`,
       ...(permanent ? { locale: "fr_CA", alternateLocale: ["en_CA"] } : {}),
@@ -113,9 +117,15 @@ export default function ServicePage({ params }) {
         ici={{ avis: residentiel, "ville-de-montreal": commercial }}
         // Le permanent est sur soumission : pas de « À partir de 1 000 $ »
         // (le prix des lumières saisonnières), et pas le simulateur de Noël.
-        prixDepart={!permanent}
-        ligne={permanent ? PERMANENT_FR.ligne : null}
-        boutons={permanent ? (
+        prixDepart={residentiel}
+        videoSurDemande={commercial}
+        ligne={permanent ? PERMANENT_FR.ligne : commercial ? ["Commerces et hôtels", "Sur soumission", "Grand Montréal"] : null}
+        boutons={commercial ? (
+          <>
+            <CTAButton href="/soumission?service=commercial" variant="creme">Demander une soumission</CTAButton>
+            <CTAButton href="#ville-de-montreal" variant="outlineCreme" className="bouton--lien-mobile">Voir nos installations</CTAButton>
+          </>
+        ) : permanent ? (
           <>
             <CTAButton href="#reserver" variant="creme">Réserver ma date</CTAButton>
             <CTAButton href="#application" variant="outlineCreme" className="bouton--lien-mobile">{PERMANENT_FR.boutonApp}</CTAButton>

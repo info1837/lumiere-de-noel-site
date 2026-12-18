@@ -4078,3 +4078,23 @@ textarea { font-size: var(--t-3); }
   .permanent-bref > div { grid-template-columns: 5.5rem 1fr; gap: var(--s-2); padding: var(--s-2) 0; }
   .permanent-bref dt { font-size: var(--t-1); padding-top: 3px; }
 }
+
+.hero-film {
+  position: absolute; z-index: 3; top: calc(var(--entete-total) + var(--s-4));
+  right: var(--gouttiere); color: var(--texte); background: var(--encre);
+  border: 1px solid var(--texte-2); border-radius: var(--r-pilule);
+  padding: var(--s-3) var(--s-4); font-size: var(--t-2); cursor: pointer;
+}
+@media (max-width: 767px) {
+  .bande-confiance ul { padding-inline: 0; justify-content: center; }
+  .bande-confiance li:not(:first-child) { display: none; }
+}
+
+.hero-h1 { text-wrap: balance; }
+.seasonal-project { color: var(--texte); scroll-margin-top: var(--entete-total); }
+.seasonal-project h2 { margin-block: var(--s-6) var(--s-3); color: var(--texte); }
+.seasonal-project h1 { color: var(--texte); }
+.seasonal-project .bloc-formulaire > p { color: var(--texte-2); margin-bottom: var(--s-4); }
+.seasonal-project figure { margin: var(--s-5) 0; }
+.seasonal-project figure img { display: block; width: 100%; height: auto; border-radius: var(--r-carte); }
+.seasonal-project figcaption { margin-top: var(--s-2); color: var(--texte-2); font-size: var(--t-1); }

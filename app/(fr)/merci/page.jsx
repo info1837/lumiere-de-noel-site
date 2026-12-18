@@ -25,7 +25,7 @@ const steps = [
   },
 ];
 
-export default function MerciPage() {
+export default function MerciPage({ searchParams }) {
   return (
     <>
       {/* Événement conversion — capté par n'importe quel outil (GA4, Vercel, Pixel)
@@ -63,6 +63,15 @@ export default function MerciPage() {
         `}
       </Script>
 
+      {searchParams?.src === "seasonal-en" ? (
+        <section lang="en" className="snowy seasonal-project" style={{ background: navy, paddingTop: 140, paddingBottom: 100 }}>
+          <div className="container">
+            <h1>Thank you for your request</h1>
+            <p>We’ll text you between 8 a.m. and 8:30 p.m. to arrange a short call with Yahir. You’ll receive a written price before you choose a date.</p>
+            <Link className="lien-texte" href="/en/christmas-light-installation">Back to Christmas lights</Link>
+          </div>
+        </section>
+      ) : <>
       <section className="snowy" style={{ background: navy, paddingTop: 140, paddingBottom: 100 }}>
         <div className="container" style={{ textAlign: "center", maxWidth: 780 }}>
           <div style={{
@@ -147,6 +156,7 @@ export default function MerciPage() {
           </div>
         </div>
       </section>
+      </>}
     </>
   );
 }

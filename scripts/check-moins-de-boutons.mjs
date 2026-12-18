@@ -3,7 +3,7 @@
 //   node scripts/check-moins-de-boutons.mjs
 //
 // À 390 px, le premier écran portait CINQ appels à l'action en même temps :
-// la pilule téléphone de l'entête, « Réserver ma date », « Appeler … », et
+// la pilule téléphone de l'entête, « Obtenir mon prix », « Appeler … », et
 // les deux de la barre du bas. Cinq portes côte à côte, ce n'est pas un
 // choix, c'est une hésitation.
 
@@ -46,8 +46,8 @@ console.log('\n--- 2. 🚨 DEUX portes dans le hero, jamais trois ---');
   // n'est plus au premier écran.
   const boutons = heroCode.match(/<CTAButton[^>]*href=/g) || [];
   t('🚨 exactement deux boutons', boutons.length === 2, `${boutons.length}`);
-  t('🚨 le primaire est « Réserver ma date », en crème',
-    /<CTAButton href="\/soumission" variant="creme">Réserver ma date<\/CTAButton>/.test(heroCode));
+  t('🚨 le primaire est « Obtenir mon prix », en crème',
+    /<CTAButton href="\/soumission" variant="creme">Obtenir mon prix<\/CTAButton>/.test(heroCode));
   t('🚨 le secondaire mène au simulateur, en contour',
     /<CTAButton href="\/simulateur" variant="outlineCreme"( className="bouton--lien-mobile")?>Voir ma maison illuminée<\/CTAButton>/.test(heroCode));
   t('🚨 les deux poids sont DIFFÉRENTS — sinon c\'est deux fois la même porte',

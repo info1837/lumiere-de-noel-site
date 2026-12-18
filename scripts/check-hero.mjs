@@ -28,10 +28,10 @@ const page = lire('app/(fr)/page.jsx');
 
 console.log('\n--- 1. 🚨 Le titre ---');
 {
-  t('🚨 « Votre maison, illuminée par des professionnels. »',
-    /Votre maison,<br \/>illuminée par des professionnels\./.test(heroCode));
+  t('🚨 « Installation de lumières de Noël dans le Grand Montréal »',
+    /Installation de lumières de Noël dans le Grand Montréal/.test(heroCode));
   t('🚨 plus de « sans monter dans l\'échelle »', !/monter dans l'échelle/.test(heroCode));
-  t('c\'est bien le h1', /<h1 className="hero-h1"[\s\S]{0,120}Votre maison/.test(heroCode));
+  t('c\'est bien le h1', /<h1 className="hero-h1"[\s\S]{0,120}Installation de lumières/.test(heroCode));
   t('un seul h1 dans le hero', (heroCode.match(/<h1/g) || []).length === 1);
 }
 
@@ -39,8 +39,8 @@ console.log('\n--- 2. Le sous-titre ---');
 {
   t('🚨 « Conception, installation, entretien et retrait. »',
     /Conception, installation, entretien et retrait\./.test(heroCode));
-  t('🚨 « Un nombre limité de propriétés chaque saison. »',
-    /Un nombre limité de\s+propriétés chaque saison\./.test(heroCode));
+  t('🚨 « Entreposage inclus après les Fêtes. »',
+    /Entreposage inclus après les Fêtes\./.test(heroCode));
   t('plus de « On s\'occupe de tout »', !/On s'occupe de tout/.test(heroCode));
 }
 
@@ -53,14 +53,14 @@ console.log('\n--- 3. 🚨 DEUX portes, et pas une troisième ---');
   // choix. L'argument était juste contre CINQ. Il ne l'est plus contre
   // DEUX, parce que les deux ne demandent pas la même chose :
   //
-  //   « Réserver ma date »          → pour qui est déjà décidé
+  //   « Obtenir mon prix »          → pour qui est déjà décidé
   //   « Voir ma maison illuminée »  → pour tous les autres
   //
   // C'est la décision de la refonte : le simulateur est la signature du
   // site, et une signature cachée dans la nav n'en est pas une. Le
   // troisième bouton, lui, reste interdit.
-  t('🚨 « Réserver ma date » en primaire crème',
-    /variant="creme">Réserver ma date</.test(heroCode));
+  t('🚨 « Obtenir mon prix » en primaire crème',
+    /variant="creme">Obtenir mon prix</.test(heroCode));
   t('🚨 « Voir ma maison illuminée » en secondaire, vers /simulateur',
     /href="\/simulateur" variant="outlineCreme"( className="bouton--lien-mobile")?>Voir ma maison illuminée</.test(heroCode));
   t('🚨 EXACTEMENT deux boutons — jamais trois',

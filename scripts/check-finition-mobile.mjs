@@ -153,7 +153,7 @@ console.log("\n--- 6. Avis Google : visibles, jamais en données structurées --
     ordre: [...document.querySelectorAll("main > section, main > nav")].map((s) => s.id || s.className.split(" ")[0]),
   }));
   t("bande de confiance : la note Google en tête, 5 éléments", r.bande.length === 5 && r.bande[0] === `5,0 ★ sur Google · ${AVIS_TOTAL} avis`, r.bande.join(" | "));
-  t("bande de confiance : seulement des noms déjà sur le site", ["Fier partenaire de la Ville de Montréal", "Hôtel Nelligan", "Hôtel Place d'Armes", "3e saison"].every((x) => r.bande.includes(x)));
+  t("bande de confiance : seulement des noms déjà sur le site", ["Fier partenaire de la Ville de Montréal", "Hôtel Nelligan", "Hôtel Place d'Armes", "Notre équipe"].every((x) => r.bande.includes(x)));
   t(`accueil : ${AVIS_TEXTES} cartes d'avis`, r.cartes === AVIS_TEXTES, String(r.cartes));
   t("« Voir tous les avis sur Google » ouvre la fiche dans un nouvel onglet", r.lien === "_blank");
   const iInclus = r.ordre.indexOf("inclus"), iAvis = r.ordre.indexOf("avis");

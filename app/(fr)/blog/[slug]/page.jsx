@@ -75,6 +75,9 @@ export default function BlogPost({ params }) {
           <div className="blog-grid">
             <article className="blog-article">
               <BlogContent blocks={body} />
+              {p.slug === "cout-installation-lumieres-de-noel-quebec" && (
+                <p><Link className="lien-texte" href="/calculatrice">Estimer le prix de ma ligne de toit →</Link></p>
+              )}
             </article>
 
             <div className="blog-reserver">

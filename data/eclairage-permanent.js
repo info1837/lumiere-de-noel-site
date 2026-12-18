@@ -57,7 +57,7 @@ export const PERMANENT_FR = {
   autreLangue: { href: URL_EN, texte: "This page in English", lang: "en" },
   boutonApp: "Voir l'application",
   // Ligne de faits du hero (la première est cachée au téléphone).
-  ligne: ["3e saison · garantie 10 ans sur les pièces", `Façade typique : environ ${P.prixTypique.fr}`, "Rive-Nord · Montréal · Rive-Sud"],
+  ligne: ["Garantie 10 ans sur les pièces", `Façade typique : environ ${P.prixTypique.fr}`, "Rive-Nord · Montréal · Rive-Sud"],
 
   essentiel: {
     tag: "Lumières permanentes",

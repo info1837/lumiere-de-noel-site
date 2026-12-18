@@ -38,7 +38,7 @@ const empty = { nom: "", telephone: "", adresse: "", ville: "", courriel: "", se
 // garde la variante claire, dans sa section crème.
 const adresseValide = (a) => /\d/.test(a || "") && (a || "").trim().length >= 6;
 
-export default function QuoteForm({ compact = false, source = "Formulaire de soumission (complet)", extraPayload = null, redirectSrc = "quote", serviceInitial = null, prerempli = null, variante = "claire" }) {
+export default function QuoteForm({ english = false, compact = false, source = "Formulaire de soumission (complet)", extraPayload = null, redirectSrc = "quote", serviceInitial = null, prerempli = null, variante = "claire" }) {
   // ⚠️ Le service PRÉSÉLECTIONNÉ, rien d'autre.
   //
   // Un gestionnaire d'immeuble qui clique « Réserver ma date »
@@ -152,22 +152,24 @@ export default function QuoteForm({ compact = false, source = "Formulaire de sou
       {/* L'indicateur d'avancement : téléphone seulement. */}
       <p className="formulaire__progression" aria-live="polite">
         <span className="formulaire__progression-barre" aria-hidden="true"><span style={{ transform: `scaleX(${etape === 1 ? 0.5 : 1})` }} /></span>
-        Étape {etape} sur 2 · {etape === 1 ? "Vos coordonnées" : "Votre projet"}
+        {english
+          ? `Step ${etape} of 2 · ${etape === 1 ? "Contact details" : "Your project"}`
+          : `Étape ${etape} sur 2 · ${etape === 1 ? "Vos coordonnées" : "Votre projet"}`}
       </p>
       <div className="formulaire__etape formulaire__etape--1">
       <div className="grid-2" style={{ gap: 16, alignItems: "start" }}>
         <div>
-          <label htmlFor="qf-nom">Nom *</label>
-          <input id="qf-nom" name="name" type="text" autoComplete="name" autoCapitalize="words" enterKeyHint="next" value={data.nom} onChange={set("nom")} placeholder="Votre nom" required aria-required="true" />
+          <label htmlFor="qf-nom">{english ? "Name *" : "Nom *"}</label>
+          <input id="qf-nom" name="name" type="text" autoComplete="name" autoCapitalize="words" enterKeyHint="next" value={data.nom} onChange={set("nom")} placeholder={english ? "Your name" : "Votre nom"} required aria-required="true" />
         </div>
         <div>
-          <label htmlFor="qf-tel">Téléphone *</label>
+          <label htmlFor="qf-tel">{english ? "Phone *" : "Téléphone *"}</label>
           <input id="qf-tel" name="tel" type="tel" inputMode="tel" autoComplete="tel" enterKeyHint="next" value={data.telephone} onChange={set("telephone")} placeholder="(514) 000-0000" required aria-required="true" />
         </div>
       </div>
 
       <div style={{ marginTop: 16 }}>
-        <label htmlFor="qf-adresse">Adresse de la propriété *</label>
+        <label htmlFor="qf-adresse">{english ? "Property address *" : "Adresse de la propriété *"}</label>
         <AdresseAutocomplete
           id="qf-adresse"
           valeur={data.adresse}
@@ -182,26 +184,27 @@ export default function QuoteForm({ compact = false, source = "Formulaire de sou
       </div>
       {erreurChamps && (
         <p role="alert" className="formulaire__erreur">
-          Il nous faut votre nom, votre téléphone et l&apos;adresse de la propriété (numéro et rue).
+          {english ? "Please enter your name, phone number and street address including the house number." : "Il nous faut votre nom, votre téléphone et l'adresse de la propriété (numéro et rue)."}
         </p>
       )}
       <div className="formulaire__continuer">
-        <CTAButton type="button" onClick={continuer} style={{ width: "100%" }}>Continuer</CTAButton>
+        <CTAButton type="button" onClick={continuer} style={{ width: "100%" }}>{english ? "Continue" : "Continuer"}</CTAButton>
       </div>
       </div>
 
       <div className="formulaire__etape formulaire__etape--2">
       <p className="formulaire__retour">
-        <button type="button" className="lien-texte" onClick={() => setEtape(1)}>← Vos coordonnées</button>
+        <button type="button" className="lien-texte" onClick={() => setEtape(1)}>{english ? "← Contact details" : "← Vos coordonnées"}</button>
       </p>
 
       <div style={{ marginTop: 16 }}>
-        <label htmlFor="qf-mail">Courriel <span className="facultatif">(facultatif)</span></label>
-        <input id="qf-mail" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="off" spellCheck={false} value={data.courriel} onChange={set("courriel")} placeholder="vous@exemple.com" />
+        <label htmlFor="qf-mail">{english ? "Email" : "Courriel"} <span className="facultatif">{english ? "(optional)" : "(facultatif)"}</span></label>
+        <input id="qf-mail" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="off" spellCheck={false} value={data.courriel} onChange={set("courriel")} placeholder={english ? "you@example.com" : "vous@exemple.com"} />
       </div>
 
       <div style={{ marginTop: 16 }}>
-        <label htmlFor="qf-service">Service <span className="facultatif">(facultatif)</span></label>
+        {english ? <p>Service · Residential Christmas lights</p> : <>
+        <label htmlFor="qf-service">Service <span className="facultatif">{english ? "(optional)" : "(facultatif)"}</span></label>
         <Select
           id="qf-service"
           value={data.service}
@@ -217,11 +220,12 @@ export default function QuoteForm({ compact = false, source = "Formulaire de sou
             <a href="/services/eclairage-architectural-permanent" style={{ textDecoration: "underline" }}>L&apos;éclairage permanent en détail</a>
           </p>
         )}
+        </>}
       </div>
 
       <div style={{ marginTop: 16 }}>
-        <label htmlFor="qf-msg">Détails <span className="facultatif">(facultatif)</span></label>
-        <textarea id="qf-msg" value={data.message} onChange={set("message")} placeholder="Type de propriété, hauteur, ce que vous aimeriez illuminer…" />
+        <label htmlFor="qf-msg">{english ? "Project details" : "Détails"} <span className="facultatif">{english ? "(optional)" : "(facultatif)"}</span></label>
+        <textarea id="qf-msg" value={data.message} onChange={set("message")} placeholder={english ? "Roofline, porch, trees, colours or other details…" : "Type de propriété, hauteur, ce que vous aimeriez illuminer…"} />
       </div>
 
       {/* Honeypot anti-bot — invisible, hors du flux de tabulation */}
@@ -232,18 +236,19 @@ export default function QuoteForm({ compact = false, source = "Formulaire de sou
 
       <div style={{ marginTop: 20 }}>
         {/* La case Loi 25 : décochée, obligatoire. Jamais préremplie. */}
-        <CaseConsentement id="qf-consent" checked={data.consent}
+        <CaseConsentement id="qf-consent" english={english} checked={data.consent}
           onChange={(v) => setData((p) => ({ ...p, consent: v }))}
-          erreur={erreurConsent ? "Votre consentement est requis pour vous répondre." : ""} />
+          erreur={erreurConsent ? (english ? "Please give consent so we can reply." : "Votre consentement est requis pour vous répondre.") : ""} />
         <div style={{ marginTop: 16 }}>
           <CTAButton type="submit" variant={sombre ? "creme" : "primary"} style={{ width: "100%" }}>
-            {status === "sending" ? "Envoi en cours…" : "Réserver ma date"}
+            {english ? (status === "sending" ? "Sending…" : "Request my quote")
+              : (status === "sending" ? "Envoi en cours…" : "Réserver ma date")}
           </CTAButton>
-          <NoteSoumission />
+          {english ? <p className="formulaire__petit">We’ll text you to arrange a short call.</p> : <NoteSoumission />}
         </div>
         {status === "error" && (
           <p role="alert" className="formulaire__erreur">
-            Une erreur est survenue. Réessayez ou appelez-nous directement.
+            {english ? "Something went wrong. Please try again or call us." : "Une erreur est survenue. Réessayez ou appelez-nous directement."}
           </p>
         )}
         {/* ⚠️ LE SEUL endroit du site où « gratuit » et « sans obligation »
@@ -255,7 +260,7 @@ export default function QuoteForm({ compact = false, source = "Formulaire de sou
             l'inverse — ils enlèvent la dernière hésitation de quelqu'un qui
             a DÉJÀ décidé de remplir le formulaire. */}
         <p className="formulaire__petit">
-          * Champs obligatoires. La consultation est gratuite et sans obligation.
+          {english ? "* Required fields. The consultation is free, with no obligation." : "* Champs obligatoires. La consultation est gratuite et sans obligation."}
         </p>
       </div>
       </div>
