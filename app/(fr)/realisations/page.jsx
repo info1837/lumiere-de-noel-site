@@ -1,6 +1,6 @@
 import { SectionTag, SectionTitle, CTAButton } from "@/components/ui";
 import GalerieRealisations from "@/components/GalerieRealisations";
-import { noelPage as p, navy, ivory, CHANTIERS, CATEGORIES_CHANTIERS } from "@/components/data";
+import { noelPage as p, navy, ivory, cities, CHANTIERS, CATEGORIES_CHANTIERS } from "@/components/data";
 import { PHOTOS } from "@/components/photos";
 import { imageOG } from "@/lib/og";
 
@@ -36,7 +36,11 @@ export default function Realisations() {
               {p.intro}
             </p>
           </header>
-          <GalerieRealisations chantiers={CHANTIERS} />
+          <GalerieRealisations chantiers={CHANTIERS} secteurs={{
+            ...Object.fromEntries(cities.map((c) => [c.name, `/secteur/${c.slug}`])),
+            "Vieux-Montréal": "/secteur/vieux-montreal",
+            "Ville de Montréal, Ahuntsic-Cartierville": "/secteur/montreal#ville-de-montreal",
+          }} />
         </div>
       </section>
 

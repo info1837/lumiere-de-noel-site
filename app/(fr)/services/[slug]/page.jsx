@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ServiceJsonLd, BreadcrumbJsonLd } from "@/components/jsonld";
 import AppDemo from "@/components/AppDemo";
@@ -132,6 +133,12 @@ export default function ServicePage({ params }) {
           </>
         ) : null}
       />
+
+      {residentiel && (
+        <p className="version-anglaise" lang="en">
+          <Link href="/en/christmas-light-installation">English version →</Link>
+        </p>
+      )}
 
       {/* Éclairage permanent : « En bref » (prix typique, garantie, délai,
           hiver, fixation) juste sous le hero (2026-12-09), puis « Tout savoir »

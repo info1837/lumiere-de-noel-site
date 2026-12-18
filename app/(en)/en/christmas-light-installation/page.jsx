@@ -42,12 +42,12 @@ export default function ChristmasLights() {
           <p>For this two-storey home, we followed the pitch of each gable with warm white bulbs and continued the line across the double garage. For a similar look on your West Island home, start with the front roofline. Tell us if you’d also like to frame the porch or light a favourite tree.</p>
           <figure>
             <Image sizes="(max-width: 768px) 100vw, 720px" src={PHOTOS["beaconsfield-26-07"].src} alt="Warm white Christmas lights on the gables, porch and garage in Beaconsfield" width="1600" height="900" loading="lazy" />
-            <figcaption>Beaconsfield, West Island · Christmas 2026</figcaption>
+            <figcaption><Link href="/secteur/beaconsfield" hrefLang="fr-CA">More Beaconsfield photos (French) →</Link></figcaption>
           </figure>
           <h2>What does installation cost?</h2>
           <p>Residential projects start at {price} CAD. The length and height of your roofline, access and the trees you choose affect the price. We provide commercial-grade LED lights, clips and timers. If a bulb goes out during the season, our team returns to fix it at no extra charge.</p>
           <h2>When should I book?</h2>
-          <p>Get in touch in early fall for the widest choice of installation dates. We serve Montreal, the West Island, Laval, the North Shore and the South Shore. After the holidays we take down the lights in January and store them for next season.</p>
+          <p>Get in touch in early fall for the widest choice of installation dates. We serve Montreal, the West Island, Laval, the North Shore and the South Shore. See our <Link href="/secteur/blainville" hrefLang="fr-CA">Blainville roofline project (French)</Link> for an example of how we light a three-gable home. After the holidays we take down the lights in January and store them for next season.</p>
           <p>Want to leave them up year-round? <Link href="/en/permanent-lighting" className="lien-texte">Explore permanent lighting →</Link></p>
         </div>
       </section>

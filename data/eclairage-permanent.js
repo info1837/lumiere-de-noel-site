@@ -306,7 +306,7 @@ export const PERMANENT_EN = {
     { q: "Can I change the colours myself?", a: "Yes. Everything is controlled from an app: colours, brightness, zones, animations, timers and scenes for every holiday." },
     { q: "Is it possible on a condo building?", a: "Yes. We quote based on the building, with a firm written price, and work at height is done by our own team, with a lift when needed." },
     { q: "What about a store or a restaurant?", a: "Yes: façades, storefronts and entrances. Installation is scheduled outside business hours, and pricing is by quote." },
-    { q: "Do you take the installation down in January?", a: "No. Unlike seasonal Christmas lights, permanent lighting stays in place all year: you switch it off or change its colours from the app." },
+    { q: "Do you take the installation down in January?", lien: { href: "/en/christmas-light-installation", texte: "Explore seasonal Christmas light installation" }, a: "No. Unlike seasonal Christmas lights, permanent lighting stays in place all year: you switch it off or change its colours from the app." },
   ],
 
   reservation: {
