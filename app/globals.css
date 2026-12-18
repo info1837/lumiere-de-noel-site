@@ -4098,3 +4098,13 @@ textarea { font-size: var(--t-3); }
 .seasonal-project figure { margin: var(--s-5) 0; }
 .seasonal-project figure img { display: block; width: 100%; height: auto; border-radius: var(--r-carte); }
 .seasonal-project figcaption { margin-top: var(--s-2); color: var(--texte-2); font-size: var(--t-1); }
+
+.version-anglaise {
+  margin: 0; max-width: none; padding: var(--s-2) var(--gouttiere);
+  background: var(--encre); text-align: center; font-size: var(--t-2);
+}
+.version-anglaise a, .apropos .offre-texte a, .seasonal-project a:not(.bouton) {
+  color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+}
+.galerie__secteur { text-decoration: none; }
+.galerie__secteur span, .galerie__secteur:hover { color: var(--accent); }

@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { flouDe } from "@/components/photos-flou";
 import AmbiancesPermanent from "@/components/AmbiancesPermanent";
 import PhotoCadree from "@/components/PhotoCadree";
@@ -125,7 +126,7 @@ export const FILTRES_REALISATIONS = [
 // voient, le téléphone ne les télécharge pas avant le clic.
 export const PAR_PAGE = 12;
 
-export default function GalerieRealisations({ chantiers }) {
+export default function GalerieRealisations({ chantiers, secteurs = {} }) {
   const [filtre, setFiltre] = useState("Tout");
   const [montres, setMontres] = useState(PAR_PAGE);
   const [vue, setVue] = useState(null);   // { c, p } : chantier et photo dans la visionneuse
@@ -246,7 +247,11 @@ export default function GalerieRealisations({ chantiers }) {
           <div key={g.cle} className="galerie__groupe" data-groupe={g.cle} hidden={toutCache}>
             {g.titre && (
               <h2 className="galerie__titre">
-                {g.titre}
+                {secteurs[g.titre] ? (
+                  <Link href={secteurs[g.titre]} prefetch={false} className="galerie__secteur">
+                    {g.titre} <span aria-hidden="true">→</span>
+                  </Link>
+                ) : g.titre}
                 <em>{g.items.length} chantier{g.items.length > 1 ? "s" : ""}</em>
               </h2>
             )}

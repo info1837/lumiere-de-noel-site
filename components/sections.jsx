@@ -353,8 +353,13 @@ export function AProposVille({ ville, fond = MARINE }) {
             debut={<p className="offre-texte">{ville.local[0]}</p>}
             suite={<>
               {ville.local.slice(1).map((l, i) => <p key={i} className="offre-texte">{l}</p>)}
-              <p className="offre-texte">{ville.body}</p>
-              {ville.langues && <p className="offre-texte service-langues" lang="fr">{company.serviceLangues}</p>}
+              <p className="offre-texte">{ville.slug === "rive-sud" ? (
+                <>
+                  À <Link href="/secteur/brossard">Brossard</Link>, on planifie la pose sur les vitrines du boulevard Taschereau en dehors des heures d’ouverture.
+                  À <Link href="/secteur/longueuil">Longueuil</Link> et à <Link href="/secteur/boucherville">Boucherville</Link>, on adapte le tracé aux corniches des maisons anciennes comme aux façades plus récentes.
+                </>
+              ) : ville.body}</p>
+              {ville.langues && <p className="offre-texte service-langues" lang="fr"><Link href="/en/christmas-light-installation">{company.serviceLangues} →</Link></p>}
             </>}
           />
         </div>
