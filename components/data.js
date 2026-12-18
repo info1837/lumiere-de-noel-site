@@ -219,6 +219,7 @@ export const whyUs = [
 export const faqHome = [
   {
     q: "Quand devrais-je réserver mon installation de lumières de Noël ?",
+    lien: { href: "/blog/quand-reserver-installation-lumieres-noel", texte: "Quand planifier la pose" },
     a: "Le plus tôt possible. Les agendas d'octobre et novembre se remplissent vite — réserver tôt garantit votre date avant les premières neiges.",
   },
   {
@@ -353,7 +354,7 @@ export const services = [
     faq: [
       { q: "Fournissez-vous les lumières?", a: "Oui, tout le matériel : lumières DEL de qualité commerciale, attaches et minuteries. Rien à acheter de votre côté." },
       { q: "Est-ce que vous montez sur le toit?", a: "Oui, c'est notre métier : le travail en hauteur est fait par notre propre équipe, avec harnais. Vous n'avez pas à sortir l'échelle." },
-      { q: "Combien ça coûte?", a: "À partir de 1 000 $ pour une résidence, pose, entretien et retrait inclus. Le prix dépend de la hauteur, de la longueur de toiture et du nombre d'arbres ; il est confirmé par écrit après un court appel." },
+      { q: "Combien ça coûte?", lien: { href: "/blog/cout-installation-lumieres-de-noel-quebec", texte: "Voir les exemples de prix" }, a: "À partir de 1 000 $ pour une résidence, pose, entretien et retrait inclus. Le prix dépend de la hauteur, de la longueur de toiture et du nombre d'arbres ; il est confirmé par écrit après un court appel." },
       { q: "Et si une lumière brûle en décembre?", a: "Un appel et on repasse sans frais, autant de fois qu'il le faut, de la pose au retrait." },
       { q: "Qui enlève les lumières après les Fêtes?", a: "Nous. Le retrait est inclus en janvier, et on entrepose le matériel jusqu'à la prochaine saison." },
     ],
@@ -503,7 +504,7 @@ const villesBrutes = [
     },
     faq: [
       { q: "Installez-vous à Blainville?", a: "Oui, partout à Blainville — Fontainebleau, Chambéry, le Plateau, Notre-Dame. On planifie Blainville avec Boisbriand et Sainte-Thérèse, dans la même tournée." },
-      { q: "Combien coûte une maison à Blainville?", a: "À partir de 1 000 $ pour une résidence, pose, entretien et retrait inclus. Un bungalow avec une ligne de toit simple reste près de ce tarif ; un cottage à deux étages ou un toit à plusieurs pignons demande plus de matériel et de temps. Le prix exact est confirmé après un court appel." },
+      { q: "Combien coûte une maison à Blainville?", lien: { href: "/calculatrice", texte: "Estimer ma ligne de toit" }, a: "À partir de 1 000 $ pour une résidence, pose, entretien et retrait inclus. Un bungalow avec une ligne de toit simple reste près de ce tarif ; un cottage à deux étages ou un toit à plusieurs pignons demande plus de matériel et de temps. Le prix exact est confirmé après un court appel." },
       { q: "Mon toit est plat. Est-ce que ça se fait?", a: "Oui. Sur un toit plat, on souligne la bordure de la toiture, et on illumine souvent les colonnes et les arbres de la façade pour donner du relief." },
       { q: "Quand faut-il réserver à Blainville?", a: "Idéalement en octobre. Comme Blainville se planifie avec Boisbriand et Sainte-Thérèse, réserver tôt vous laisse choisir votre date dans la tournée du secteur." },
     ],

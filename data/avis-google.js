@@ -1,6 +1,6 @@
 // =============================================================================
 // AVIS GOOGLE — la source unique (relevés sur la fiche Google Business le
-// 2026-12-08 par Yahir : 5,0 étoiles, 15 avis ; 10 textes fournis).
+// 2026-12-18 : 5,0 étoiles, 16 avis ; 10 textes fournis).
 // =============================================================================
 // Règles (Yahir, 2026-12-02) :
 //   · les textes sont COPIÉS tels qu'écrits, fautes comprises. On peut
@@ -13,12 +13,12 @@
 //     n'accepte pas les avis « autoproclamés » d'une entreprise locale.
 //     Contenu visible seulement. scripts/check-avis.mjs le vérifie.
 // Mettre à jour : changer `note`, `total`, `releve` et la liste ici, rien
-// d'autre. `total` compte TOUS les avis de la fiche (15) ; la liste n'en
+// d'autre. `total` compte TOUS les avis de la fiche (16) ; la liste n'en
 // contient que ceux dont on a le texte.
 export const AVIS_GOOGLE = {
   note: "5,0",
-  total: 15,
-  releve: "2026-12-08",
+  total: 16,
+  releve: "2026-12-18",
   url: "https://www.google.com/maps?cid=3327085805956900720",
   avis: [
     {

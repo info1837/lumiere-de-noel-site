@@ -29,11 +29,11 @@ function fichiers(dossier, filtre) {
   return out;
 }
 
-console.log("\n--- 1. La fiche (relevé du 2026-12-08) ---");
+console.log("\n--- 1. La fiche (relevé du 2026-12-18) ---");
 {
   t("🚨 5,0 étoiles", AVIS_GOOGLE.note === "5,0");
-  t("🚨 15 avis au total", AVIS_GOOGLE.total === 15, String(AVIS_GOOGLE.total));
-  t("🚨 relevé le 2026-12-08", AVIS_GOOGLE.releve === "2026-12-08", AVIS_GOOGLE.releve);
+  t("🚨 16 avis au total", AVIS_GOOGLE.total === 16, String(AVIS_GOOGLE.total));
+  t("🚨 relevé le 2026-12-18", AVIS_GOOGLE.releve === "2026-12-18", AVIS_GOOGLE.releve);
   t("pas plus de textes que d'avis sur la fiche", AVIS_GOOGLE.avis.length <= AVIS_GOOGLE.total);
   const ids = AVIS_GOOGLE.avis.map((a) => a.id);
   t("ids uniques", new Set(ids).size === ids.length);
@@ -95,7 +95,7 @@ if (process.argv.includes("--build")) {
   t(`🚨 chaque « N avis » construit dit ${AVIS_GOOGLE.total}`, faux.length === 0, faux.slice(0, 8).join(" ; "));
   t("🚨 aucun JSON-LD Review / AggregateRating construit", ld.length === 0, ld.slice(0, 5).join(", "));
   const accueil = fs.readFileSync(path.join(ROOT, ".next/server/app/index.html"), "utf8");
-  t("🚨 l'accueil affiche « 5,0 ★ sur Google · 15 avis »", accueil.includes(`5,0 ★ sur Google · ${AVIS_GOOGLE.total} avis`));
+  t("🚨 l'accueil affiche « 5,0 ★ sur Google · 16 avis »", accueil.includes(`5,0 ★ sur Google · ${AVIS_GOOGLE.total} avis`));
   t("🚨 l'accueil affiche le texte du Dr Jean-Francois T.", accueil.includes("Très bon service et belles décorations. Je recommande. Merci") && accueil.includes("Dr Jean-Francois T."));
 }
 

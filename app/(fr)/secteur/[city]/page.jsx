@@ -76,7 +76,6 @@ export default function CityPage({ params }) {
           SITUÉES ; t01 est aussi la carte commerciale de la page). */}
       {c.slug === "terrebonne" && <RestaurantVieuxTerrebonne />}
 
-      <AProposVille ville={c} />
 
       {/* Saison 2026 (2026-11-24) : les vraies images tournées DANS cette
           ville (drone et appareil photo), au format naturel. Rien quand on n'a
@@ -88,7 +87,7 @@ export default function CityPage({ params }) {
               <SectionTag dark>Saison 2026 — {c.name}</SectionTag>
               <SectionTitle light id="saison-ville" style={{ margin: "0 auto 14px" }}>Nos installations {inCity(c.name)}</SectionTitle>
               <p className="section-phrase" style={{ margin: "0 auto" }}>
-                Images tournées cet automne, au drone et à l&apos;appareil photo, sur des propriétés que nous avons décorées {inCity(c.name)}.
+                Images tournées à l’automne 2026, au drone et à l&apos;appareil photo, sur des propriétés que nous avons décorées {inCity(c.name)}.
               </p>
             </div>
             <GaleriePhotos photos={photosDeVille(c.slug)} colonnes={4} defile />
@@ -101,6 +100,8 @@ export default function CityPage({ params }) {
           une ville de l'île (photos SITUÉES, zone « montreal »). */}
       {c.slug === "montreal" && <PartenaireVilleMontreal />}
       {c.slug === "montreal" && <ArbresBrancheParBranche tag="Résidentiel à Montréal" />}
+
+      <AProposVille ville={c} />
 
       {/* Montréal : les commerces du Vieux-Montréal ont leur page. */}
       {c.slug === "montreal" && (

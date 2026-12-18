@@ -9,7 +9,7 @@ export const ELEMENTS_CONFIANCE = [
   { texte: "Fier partenaire de la Ville de Montréal", href: "/services/lumieres-de-noel-commercial#ville-de-montreal", ancre: "ville-de-montreal" },
   { texte: "Hôtel Nelligan", href: "/secteur/vieux-montreal#galerie-vieux-montreal" },
   { texte: "Hôtel Place d'Armes", href: "/secteur/vieux-montreal#cas-hotel-place-d-armes" },
-  { texte: "3e saison", href: "/#qui-on-est", ancre: "qui-on-est" },
+  { texte: "Notre équipe", href: "/#qui-on-est", ancre: "qui-on-est" },
 ];
 
 // `ici` : les sections présentes sur la page — le lien reste alors sur place.

@@ -15,9 +15,10 @@ import { imageOG } from "@/lib/og";
 // réservation, et garde le règlement officiel (#reglements, avec la mention
 // Meta). Ne jamais refaire de tirage d'ici : le gagnant est déjà choisi.
 const DESCRIPTION =
-  "Le concours 2026 de Solution Lumière de Noël est terminé : le tirage a eu lieu le 6 novembre 2026. Réservez votre installation pour cet hiver.";
+  "Le concours 2026 de Solution Lumière de Noël est terminé : le tirage a eu lieu le 6 novembre 2026. Découvrez nos installations.";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Concours 2026 — terminé",
   description: DESCRIPTION,
   alternates: { canonical: "/concours" },
@@ -57,7 +58,7 @@ export default function Concours() {
               <a href={company.social.instagram.href} target="_blank" rel="noopener noreferrer">Instagram ({company.social.instagram.handle})</a>.
               Merci à tous les participants!
             </p>
-            <p>Vous voulez quand même une maison illuminée cet hiver? Réservez votre date : pose, entretien et retrait inclus.</p>
+            <p>Vous préparez les prochaines Fêtes ? Demandez votre prix pour la pose, l’entretien et le retrait.</p>
             <p className="concours-termine__actions">
               <Link href="/soumission" className="concours-bouton">Réserver ma date</Link>
               <Link href="/realisations" className="concours-termine__lien">Voir nos réalisations →</Link>

@@ -74,17 +74,16 @@ export default function Hero() {
             Installation clé en main — pose, entretien et retrait inclus
           </div>
           <h1 className="hero-h1" style={{ color: ivory }}>
-            Votre maison,<br />illuminée par des professionnels.
+            Installation de lumières de Noël dans le Grand Montréal
           </h1>
           <p className="hero-phrase">
-            Conception, installation, entretien et retrait. Un nombre limité de
-            propriétés chaque saison.
+            Conception, installation, entretien et retrait. Entreposage inclus après les Fêtes.
           </p>
 
           {/* Deux boutons, deux poids. Le crème décide, le contour
               propose. Trois boutons n'auraient donné aucun choix. */}
           <div className="hero-boutons">
-            <CTAButton href="/soumission" variant="creme">Réserver ma date</CTAButton>
+            <CTAButton href="/soumission" variant="creme">Obtenir mon prix</CTAButton>
             {/* Bouton secondaire au bureau, lien texte au téléphone. */}
             <CTAButton href="/simulateur" variant="outlineCreme" className="bouton--lien-mobile">Voir ma maison illuminée</CTAButton>
           </div>
@@ -98,7 +97,7 @@ export default function Hero() {
           <p className="hero-ligne">
             {/* Téléphone : une seule ligne — la saison est dans la bande de
                 confiance, juste dessous. */}
-            <span className="masque-mobile">3e saison · résidentiel et commercial</span>
+            <span className="masque-mobile">Équipe locale · résidentiel et commercial</span>
             <span>À partir de {company.priceFrom}</span>
             <span>Rive-Nord · Montréal · Rive-Sud</span>
           </p>

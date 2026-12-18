@@ -21,7 +21,10 @@ import { MEDIA_PORTRAIT, HERO_MONTAGES } from "@/lib/hero-media";
 //     démarre sur l'image même de l'affiche (`debut`), rien ne bouge.
 //   · prefers-reduced-motion ou économie de données : rien ne se charge,
 //     l'affiche reste.
-export default function HeroVideo({ montages = HERO_MONTAGES }) {
+export default function HeroVideo({ montages = HERO_MONTAGES, surDemande = false }) {
+  const [manuel, setManuel] = useState(false);
+  const [pause, setPause] = useState(true);
+  const lancer = useRef(null);
   const ref = useRef(null);
   const [joue, setJoue] = useState(false);
   const [masquee, setMasquee] = useState(false);
@@ -62,7 +65,7 @@ export default function HeroVideo({ montages = HERO_MONTAGES }) {
       const bonFormat = (mq.matches ? "portrait" : "paysage") === choix;
       setMasquee(!bonFormat);
       if (!demarree) return;
-      if (bonFormat) v.play().catch(() => {});
+      if (bonFormat && !manuelPortrait) v.play().catch(() => {});
       else v.pause();
     };
     mq.addEventListener("change", suivre);
@@ -82,12 +85,21 @@ export default function HeroVideo({ montages = HERO_MONTAGES }) {
       v.load();
       setJoue(false);
     };
-    const revenir = (e) => { if (e.persisted && mq.matches === (choix === "portrait")) demarrer(); };
+    const manuelPortrait = surDemande && choix === "portrait";
+    setManuel(manuelPortrait);
+    lancer.current = () => {
+      if (!demarree) demarrer();
+      else if (v.paused) v.play().catch(() => {});
+      else v.pause();
+    };
+    const revenir = (e) => { if (!manuelPortrait && e.persisted && mq.matches === (choix === "portrait")) demarrer(); };
     window.addEventListener("pagehide", liberer);
     window.addEventListener("pageshow", revenir);
 
-    if (document.readyState === "complete") demarrer();
-    else window.addEventListener("load", demarrer, { once: true });
+    if (!manuelPortrait) {
+      if (document.readyState === "complete") demarrer();
+      else window.addEventListener("load", demarrer, { once: true });
+    }
     return () => {
       window.removeEventListener("load", demarrer);
       window.removeEventListener("pagehide", liberer);
@@ -95,9 +107,10 @@ export default function HeroVideo({ montages = HERO_MONTAGES }) {
       mq.removeEventListener("change", suivre);
       liberer();
     };
-  }, []); // le montage d'une page ne change pas
+  }, [montages, surDemande]);
 
   return (
+    <>
     <video
       ref={ref}
       className={`hero-video${joue && !masquee ? " est-active" : ""}`}
@@ -109,7 +122,15 @@ export default function HeroVideo({ montages = HERO_MONTAGES }) {
       preload="none"
       aria-hidden="true"
       tabIndex={-1}
-      onPlaying={() => setJoue(true)}
+      onPlaying={() => { setJoue(true); setPause(false); }}
+      onPause={() => setPause(true)}
+      onError={() => setJoue(false)}
     />
+    {manuel && !masquee && (
+      <button type="button" className="hero-film" onClick={() => lancer.current?.()}>
+        {pause ? "▶ Voir la vidéo" : "Ⅱ Pause"}
+      </button>
+    )}
+    </>
   );
 }

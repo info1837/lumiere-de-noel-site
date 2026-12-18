@@ -53,10 +53,18 @@ const desktopNav = [
   { label: "Estimer mon projet", href: "/calculatrice" },
 ];
 
+function quoteAction(pathname) {
+  if (pathname === "/en/christmas-light-installation") return { href: "#quote", label: "Get a quote", english: true };
+  if (pathname === "/services/lumieres-de-noel-commercial") return { href: "/soumission?service=commercial", label: "Soumission" };
+  if (pathname === "/") return { href: "/soumission", label: "Obtenir mon prix" };
+  return { href: "/soumission", label: "Réserver ma date" };
+}
+
 export function NavBar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const action = quoteAction(pathname);
   const hamburgerRef = useRef(null);
 
   // (Le ResizeObserver qui publiait --hauteur-entete / --hauteur-barre-bas
@@ -179,8 +187,8 @@ export function NavBar() {
           </a>
 
           {/* CTA header — visible à toutes les largeurs, label réduit sur très petit écran */}
-          <Link href="/soumission" className="header-cta">
-            <span className="cta-label">Réserver ma date</span>
+          <Link href={action.href} className="header-cta">
+            <span className="cta-label">{action.label}</span>
             <svg className="cta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
               <path d="M5 12h14M13 5l7 7-7 7" />
             </svg>
@@ -239,6 +247,7 @@ export function NavBar() {
 export function MobileBottomBar() {
   const [visible, setVisible] = useState(false);
   const pathname = usePathname();
+  const action = quoteAction(pathname);
 
   useEffect(() => {
     const cibles = document.querySelectorAll("[data-barre-ancre], [data-barre-masque]");
@@ -274,17 +283,17 @@ export function MobileBottomBar() {
     <div
       className={`mobile-bottom-bar${visible ? " est-visible" : ""}`}
       role="navigation"
-      aria-label="Actions rapides"
+      aria-label={action.english ? "Quick actions" : "Actions rapides"}
       aria-hidden={visible ? undefined : "true"}
     >
-      <a href={company.phoneHref} aria-label={company.phoneAria} className="bottom-bar-call" tabIndex={visible ? undefined : -1}>
+      <a href={company.phoneHref} aria-label={action.english ? `Call ${company.phoneDisplay}` : company.phoneAria} className="bottom-bar-call" tabIndex={visible ? undefined : -1}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.24 1.02z" />
         </svg>
-        Appeler
+        {action.english ? "Call" : "Appeler"}
       </a>
-      <Link href="/soumission" className="bottom-bar-quote" tabIndex={visible ? undefined : -1}>
-        Réserver ma date
+      <Link href={action.href} className="bottom-bar-quote" tabIndex={visible ? undefined : -1}>
+        {action.label}
       </Link>
     </div>
     </>

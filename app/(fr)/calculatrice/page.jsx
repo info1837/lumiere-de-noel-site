@@ -5,7 +5,7 @@ import { PHOTOS } from "@/components/photos";
 import { imageOG } from "@/lib/og";
 
 export const metadata = {
-  title: "Estimer mon projet",
+  title: { absolute: "Calculatrice de prix des lumières de Noël" },
   description:
     "Tracez votre ligne de toit sur l'image satellite et obtenez votre fourchette de départ. Installation, entretien, retrait et entreposage inclus.",
   alternates: { canonical: "/calculatrice" },
